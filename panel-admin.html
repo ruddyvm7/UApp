@@ -213,7 +213,9 @@
   const SUPABASE_KEY = "sb_publishable_XVNXhyYjebrrs0R0oKgLZw_9tBbDazZ";
   const BUCKET = "documentos";           // bucket público de Supabase Storage
   const MAX_MB = 20;
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  /* v2.8.3 · inicio de sesión con PKCE: Microsoft devuelve un código de un solo uso que solo este navegador puede canjear
+     (con un secreto que guardó al salir), en vez de dejar la sesión en la dirección de la página */
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce' } });
 
   const $ = id => document.getElementById(id);
   const gate = $('gate'), gateMsg = $('gateMsg'), panel = $('panel'), topbar = $('topbar');
@@ -273,11 +275,11 @@
   $('btnLogin').onclick = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider:'azure',
-      options:{ scopes:'email openid profile', redirectTo: location.href.split('#')[0] }
+      options:{ scopes:'email openid profile', redirectTo: location.origin + location.pathname }
     });
     if (error) show(gateMsg,'err', esc(explicar(error)));
   };
-  $('btnOut').onclick = async () => { await supabase.auth.signOut(); location.href = location.href.split('#')[0]; };
+  $('btnOut').onclick = async () => { await supabase.auth.signOut(); location.href = location.origin + location.pathname; };
 
   async function iniciar(session){
     miEmail = session.user.email;
@@ -720,6 +722,8 @@ function aFilasDB(r, jornadaPorDefecto){
 
   /* ---------- arranque ---------- */
   const { data:{ session } } = await supabase.auth.getSession();
+  /* el código de un solo uso ya se canjeó: se quita de la dirección para que no quede en el historial */
+  if (/[?&]code=/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   if (session) iniciar(session);
   supabase.auth.onAuthStateChange((_e,s)=>{ if(s) iniciar(s); });
 </script>

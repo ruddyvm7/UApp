@@ -1,0 +1,54 @@
+# Respaldo diario de los datos de la base (v2.8.3), cifrado, con GitHub Actions.
+# Corre _desarrollo/respaldo.sh y guarda el archivo cifrado (AES-256) como «artifact» de la ejecución por 35 días.
+# Necesita dos claves secretas del repositorio (Settings › Secrets and variables › Actions › New repository secret):
+#   SUPABASE_DB_URL  Supabase › Connect › Session pooler (la dirección completa, con la contraseña de la base)
+#   RESPALDO_CLAVE   una contraseña larga, guardada también fuera de GitHub: sin ella el respaldo no se abre
+# Mientras falten, el respaldo no corre y la ejecución lo dice en su resumen (sin marcar error).
+# Como el repositorio es público, cualquiera con cuenta de GitHub puede descargar el archivo: por eso va cifrado.
+# Para recuperar los datos: _desarrollo/restaurar.sh (ver _desarrollo/ESTRUCTURA.md).
+name: Respaldo
+on:
+  schedule:
+    - cron: "41 7 * * *"   # todos los días a las 7:41 UTC (4:41 en Chile con horario de verano)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: respaldo
+jobs:
+  respaldar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Están las claves?
+        id: claves
+        env:
+          URL: ${{ secrets.SUPABASE_DB_URL }}
+          CLAVE: ${{ secrets.RESPALDO_CLAVE }}
+        run: |
+          if [ -n "$URL" ] && [ -n "$CLAVE" ]; then echo "listas=1" >> "$GITHUB_OUTPUT"
+          else echo "Respaldo sin configurar: faltan las claves SUPABASE_DB_URL y RESPALDO_CLAVE (ver respaldo.yml)." >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Instalar pg_dump 17 (la versión de Supabase)
+        if: steps.claves.outputs.listas == '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+      - name: Respaldar y cifrar
+        if: steps.claves.outputs.listas == '1'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          RESPALDO_CLAVE: ${{ secrets.RESPALDO_CLAVE }}
+        run: |
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
+          bash _desarrollo/respaldo.sh respaldo | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar el archivo cifrado
+        if: steps.claves.outputs.listas == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: uapp-datos-${{ github.run_id }}
+          path: respaldo/*.gpg
+          retention-days: 35
+          if-no-files-found: error

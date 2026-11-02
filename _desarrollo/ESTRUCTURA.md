@@ -28,7 +28,9 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `_desarrollo/esquema.sql` | La estructura completa de la base de producción (tablas, funciones, políticas, permisos, depósito, tarea diaria), sin datos. Sirve para revisarla y para recrearla desde cero. |
 | `_desarrollo/exportar-esquema.sql` | Consulta que solo lee y devuelve el texto de `esquema.sql`. Después de cambiar algo en Supabase, se ejecuta y se reemplaza el archivo. |
 | `_desarrollo/monitoreo.sh` | Revisa miuapp.cl, sus archivos con versión, Supabase, el certificado y HSTS. |
+| `_desarrollo/respaldo.sh`, `_desarrollo/restaurar.sh` | Respaldo de los datos de la base, cifrado con AES-256, y cómo recuperarlo (ver «Respaldo de la base»). |
 | `.github/workflows/pruebas.yml` | Integración continua: en cada cambio, GitHub revisa versiones, corre todas las pruebas de la app y prueba la base en un PostgreSQL 17. |
+| `.github/workflows/respaldo.yml` | Cada día corre `respaldo.sh` y guarda el archivo cifrado 35 días en la ejecución (Actions › Respaldo › Artifacts). Necesita las claves secretas `SUPABASE_DB_URL` y `RESPALDO_CLAVE`. |
 | `.github/workflows/monitoreo.yml` | Cada hora corre `monitoreo.sh`; si algo falla dos veces seguidas abre un aviso («issue») en el repositorio y lo cierra solo cuando vuelve. GitHub pausa las tareas programadas tras 60 días sin cambios en el repositorio: basta un commit para reactivarlas. |
 | `_desarrollo/pruebas/` | Pruebas automáticas (ver más abajo). |
 
@@ -100,7 +102,7 @@ Hay otras claves menores (preferencias y avisos ya vistos); para verlas todas, b
 Cachés del navegador: `uapp-v7` (la app y la letra; `uapp-v5` hasta la v2.8 y `uapp-v6` en la v2.8.1) y `uapp-recursos` (archivos con versión, como `datos/tech.js`, y mazos de Estudiar).
 
 El respaldo copia las claves que empiezan con `jornada3_v1`, `insc_sec_`, `malla_`, `notas_`, `uapp_`, `tercera_v1` y
-`cierre_v1_`; deja fuera el RUT (`rut_v1`), el contador de visitas y la copia de evaluaciones. Al cargar un respaldo solo
+`cierre_v1_`; deja fuera el RUT (`rut_v1`; desde la v2.8.3 vive solo en `sessionStorage`, mientras la app está abierta), el contador de visitas y la copia de evaluaciones. Al cargar un respaldo solo
 se aceptan las claves que la app escribe (`FORMAS` en `respaldo/respaldo.js`) y, dentro de ellas, números, fechas y textos cortos sin los signos < > " ' ni acento grave ni barra invertida: un archivo editado a mano no puede meter código en la app. Si se agrega una clave nueva que el
 estudiante querría conservar, hay que sumarla a `PREFIJOS` **y** a `FORMAS`.
 El modo en vivo guarda en `sessionStorage` (solo mientras la pestaña está abierta) `ev_yo`: un código al azar que identifica
@@ -126,6 +128,15 @@ Una tabla nueva necesita las dos cosas: sus políticas **y** su `grant` a `anon`
 use (`select`, `insert`, `update` o `delete`). Sin el `grant`, la API responde «permission denied» (código 42501) aunque la
 política exista. RLS se activa sola en cada tabla nueva (disparador de eventos `ensure_rls`). Después de cualquier cambio
 en la base: ejecutar `exportar-esquema.sql`, reemplazar `esquema.sql` y correr las pruebas de la base.
+
+## Respaldo de la base
+
+Cada día, `respaldo.yml` respalda los datos del esquema `public` (no la estructura, que está en `esquema.sql`, ni los
+archivos del depósito) y los guarda cifrados. Para configurarlo, en GitHub › Settings › Secrets and variables › Actions:
+`SUPABASE_DB_URL` (Supabase › Connect › Session pooler, con la contraseña de la base) y `RESPALDO_CLAVE` (una contraseña
+larga, anotada también fuera de GitHub). Para recuperar: descargar el archivo de la ejecución (Actions › Respaldo ›
+Artifacts), descomprimir el .zip y correr `RESPALDO_CLAVE=… DESTINO_DB_URL=… bash _desarrollo/restaurar.sh <archivo>.gpg`
+en una base con `esquema.sql` cargado. `restaurar.sh` apaga los topes por minuto mientras carga y los vuelve a encender.
 
 ## Pruebas automáticas
 

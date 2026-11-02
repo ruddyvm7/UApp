@@ -84,10 +84,10 @@ const botonDe=(doc,txt)=>[...app(doc).querySelectorAll('.es-op')].find(b=>T(b.qu
   ok('  un archivo que no es respaldo se rechaza con un motivo claro', w.__respaldo.revisar({a:1}).motivo==='Este archivo no es un respaldo de UApp.'&&w.__respaldo.revisar({tipo:'uapp-respaldo',version:9,datos:{x:'1'}}).motivo.includes('más nueva'));
   w.close();
   /* otro teléfono: tenía otros datos; al cargar queda igual al primero */
-  d=abrir([2026,10,12,10,0],{'uapp_estudio_v1':'{"c":{},"h":{},"p":{},"n":{},"cfg":{},"r":[],"rep":{}}','malla_noajustada_v1':'{"9":true}','jornada3_v1':'diurno','rut_v1':'999'}); w=d.window; doc=w.document; await sleep(1100);
+  d=abrir([2026,10,12,10,0],{'uapp_estudio_v1':'{"c":{},"h":{},"p":{},"n":{},"cfg":{},"r":[],"rep":{}}','malla_noajustada_v1':'{"9":true}','jornada3_v1':'diurno','otra_pagina_v1':'999'}); w=d.window; doc=w.document; await sleep(1100);
   const r2=w.__respaldo.restaurar(o), L=w.localStorage;
   ok('Cargar el respaldo en otro teléfono deja sus datos iguales al primero', r2.ok&&L.getItem('uapp_estudio_v1')===LS.uapp_estudio_v1&&L.getItem('jornada3_v1')==='tech'&&L.getItem('malla_derecho_v4')==='{"1":true}'&&L.getItem('malla_noajustada_v1')===null);
-  ok('  sin tocar lo que no es parte del respaldo (el RUT de ese teléfono sigue)', L.getItem('rut_v1')==='999');
+  ok('  sin tocar lo que no es parte del respaldo (lo que guarda otra página en ese teléfono sigue)', L.getItem('otra_pagina_v1')==='999');
   w.close();
 }catch(e){ R.push('ERR '+e.message+' '+(e.stack||'').split('\n').slice(1,3).join(' | ')); }
 console.log(R.join('\n')); const f=R.filter(x=>!x.startsWith('✅')).length; console.log(f?'\n'+f+' con problemas':'\nTodo bien: '+R.length+' comprobaciones');

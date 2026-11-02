@@ -2475,8 +2475,11 @@ function _guardaTerceras(arr){
   try{ localStorage.setItem("tercera_v1",JSON.stringify(arr||[])); }catch(e){}
 }
 function esTercera(id){ return _tercerasGuardadas().indexOf(+id)>=0; }
-function _rutGuardado(){ try{ return localStorage.getItem("rut_v1")||""; }catch(e){ return ""; } }
-function _guardaRut(v){ try{ v=String(v||"").replace(/[^0-9kK]/g,""); if(v)localStorage.setItem("rut_v1",v); else localStorage.removeItem("rut_v1"); }catch(e){} }
+/* v2.8.3 · el RUT se recuerda solo mientras la app está abierta (sessionStorage): ya no queda guardado en el teléfono.
+   La copia que dejaban las versiones anteriores se borra al abrir la app */
+function _rutGuardado(){ try{ return sessionStorage.getItem("rut_v1")||""; }catch(e){ return ""; } }
+function _guardaRut(v){ try{ v=String(v||"").replace(/[^0-9kK]/g,""); if(v)sessionStorage.setItem("rut_v1",v); else sessionStorage.removeItem("rut_v1"); }catch(e){} }
+try{ localStorage.removeItem("rut_v1"); }catch(e){}
 function solicitudVigente(){
   if(!SOLICITUD.activo)return false;
   try{
@@ -2977,7 +2980,7 @@ function pintaSolicitud(){
     '<li><b>Envía la solicitud</b>: el formulario se abre con tus '+det.length+' ramo(s) ya marcados.</li>'+
     '<li><b>Adjunta el PDF</b> en el formulario y envía.</li></ol>'+
     _bloqueTerceras(det)+
-    '<label class="sb-rut" for="inpRut">Tu RUT <span>(sin puntos ni guión; se guarda en este teléfono y solo sale de él dentro del formulario de la Carrera, al enviar)</span></label>'+
+    '<label class="sb-rut" for="inpRut">Tu RUT <span>(sin puntos ni guión; se recuerda solo mientras la app está abierta y sale de ella únicamente dentro del formulario de la Carrera, al enviar)</span></label>'+
     '<input id="inpRut" class="sb-in" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ej.: 111111111" value="'+escHtml(_rutGuardado())+'">'+
     '<button type="button" class="mSwBtn sb-btn" id="btnSolic">📤 Enviar solicitud</button>'+
     '<div class="sb-n">Revisa que tu avance en <b>Avance Curricular</b> esté al día antes de enviar: el documento lo declara tal como lo marcaste.</div>'+

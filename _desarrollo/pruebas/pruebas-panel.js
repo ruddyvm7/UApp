@@ -67,10 +67,10 @@ function crearSupabase(sesion, base) {
   return { cliente, db: () => db, deposito, llamadas, fallas };
 }
 
-async function abrir(sesion, base) {
+async function abrir(sesion, base, url) {
   const sb = crearSupabase(sesion, base);
-  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://miuapp.cl/panel-admin.html', beforeParse(w) {
-    w.supabase = { createClient: () => sb.cliente };
+  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: url || 'https://miuapp.cl/panel-admin.html', beforeParse(w) {
+    w.supabase = { createClient: (u, k, o) => { w.__opciones = o || null; return sb.cliente; } };
     w.confirm = () => true; w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
   } });
   await pausa(60);
@@ -104,6 +104,11 @@ const BASE = {
   p.d.getElementById('btnLogin').click(); await pausa();
   const oa = p.sb.llamadas.find(x => x.op === 'oauth');
   ok('Sin sesión: se entra con la cuenta institucional (Microsoft) y se vuelve al panel', oa && oa.o.provider === 'azure' && oa.o.options.redirectTo === 'https://miuapp.cl/panel-admin.html');
+
+  /* ── inicio de sesión con PKCE (v2.8.3) ── */
+  p = await abrir(EDITORA, BASE, 'https://miuapp.cl/panel-admin.html?code=codigo-de-un-solo-uso');
+  ok('El panel inicia sesión con PKCE (código de un solo uso, no la sesión en la dirección)', p.w.__opciones && p.w.__opciones.auth && p.w.__opciones.auth.flowType === 'pkce');
+  ok('Después de entrar, el código se quita de la dirección', p.w.location.search === '' && p.w.location.pathname === '/panel-admin.html');
 
   /* ── editora ── */
   p = await abrir(EDITORA, BASE);
