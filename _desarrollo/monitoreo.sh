@@ -28,7 +28,7 @@ revisar() {
 
   local c
   c=$(pedir "$SITIO/" "$tmp/app.html")
-  if [ "$c" = 200 ] && grep -q "<title>" "$tmp/app.html" && grep -q "serviceWorker" "$tmp/app.html"; then bien "La app responde ($SITIO/)"
+  if [ "$c" = 200 ] && grep -q "<title>" "$tmp/app.html" && grep -q "app/sw-registro.js" "$tmp/app.html"; then bien "La app responde ($SITIO/)"
   else falla "La app no responde bien ($SITIO/ → código $c)"; fi
 
   c=$(pedir "$SITIO/sw.js" "$tmp/sw.js")
