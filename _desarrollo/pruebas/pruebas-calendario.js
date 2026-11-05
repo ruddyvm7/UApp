@@ -59,7 +59,8 @@ async function pru(url,insc,modo){
 
   /* ═══ 3 · «Mis ramos»: cada estudiante ve solo los suyos, sin cruzar planes ═══ */
   ({doc}=await pru("https://miuapp.cl/?derechotech",{23:"n6s1",21:"n6s1"},"mine"));
-  ok('Plan Ajustado con Bienes y DIP → ve esos dos', nombres(doc).join('|')==='Derecho Internacional Público|Bienes');
+  /* el orden depende de cuál tiene la próxima evaluación (cambia con la fecha): se comparan los ramos, no el orden */
+  ok('Plan Ajustado con Bienes y DIP → ve esos dos', nombres(doc).slice().sort().join('|')==='Bienes|Derecho Internacional Público');
   ok('  y de DIP solo la fecha de SU sección (S1)', /mar 13 oct/.test(T(card(doc,'Derecho Internacional Público'))) && !/mié 14 oct/.test(T(card(doc,'Derecho Internacional Público'))));
   ok('  la tarjeta indica su sección', /· S1/.test(T(card(doc,'Derecho Internacional Público'))));
 
