@@ -7,7 +7,8 @@ const R = []; const ok = (n, c) => R.push((c ? '✅' : '❌') + ' ' + n);
 const RAIZ = path.join(__dirname, '..', '..');
 /* la página carga la malla y los horarios desde ../datos/tech.js (el mismo archivo de la app): aquí se mete adentro */
 const HTML = fs.readFileSync(process.argv[2] || path.join(RAIZ, 'carga-2026', 'index.html'), 'utf8')
-  .replace(/<script src="\.\.\/(datos\/[a-z0-9-]+\.js)\?v=[0-9a-f]+"><\/script>/g, (m, r) => '<script>' + fs.readFileSync(path.join(RAIZ, r), 'utf8') + '</script>');
+  .replace(/<script src="\.\.\/(datos\/[a-z0-9-]+\.js)\?v=[0-9a-f]+"><\/script>/g, (m, r) => '<script>' + fs.readFileSync(path.join(RAIZ, r), 'utf8') + '</script>')
+  .replace(/<script src="(carga\.js)\?v=[0-9a-f]+"><\/script>/, (m, r) => '<script>' + (process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8') : fs.readFileSync(path.join(RAIZ, 'carga-2026', r), 'utf8')) + '</script>');
 
 function abrir() {
   const fuera = [];

@@ -13,7 +13,7 @@
    Se mantiene: los datos en vivo (Supabase) nunca se guardan en caché. */
 const CACHE = "uapp-v7";   /* v7 (v2.8.2): la letra Nunito sale del propio sitio; al activarse se borra la caché anterior, con las copias de Google Fonts */
 const RECURSOS = "uapp-recursos";
-const FUERA = /\/(panel-admin\.html|carga-2026\/)/;   /* páginas de la directiva y de la coordinación */
+const FUERA = /\/(panel-admin\.html|panel\/|carga-2026\/)/;   /* páginas de la directiva y de la coordinación (y el código del panel, v2.9) */
 
 /* ¿la respuesta es el archivo pedido? (no un error, una redirección ni una página HTML en lugar de un script) */
 function sirve(resp, html) {

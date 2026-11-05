@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 MAZOS = RAIZ / "estudiar" / "mazos"
 JS = RAIZ / "estudiar" / "estudiar.js"
 # páginas que cargan archivos con versión (?v=…); cada ruta se lee desde la carpeta de su página
-PAGINAS = [RAIZ / "index.html", RAIZ / "carga-2026" / "index.html"]
+PAGINAS = [RAIZ / "index.html", RAIZ / "carga-2026" / "index.html", RAIZ / "panel-admin.html"]
 INI, FIN = "  var INDICE={", "  /* FIN ÍNDICE */"
 ID_OK = re.compile(r"^[A-Za-z0-9_-]+$")
 # Igual que preguntasDeArticulos() en estudiar.js: una tarjeta que cita un único artículo se vuelve pregunta

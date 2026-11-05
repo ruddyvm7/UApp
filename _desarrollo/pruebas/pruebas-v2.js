@@ -86,7 +86,7 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
   const pi=doc.querySelector('#pru .pinfo'); if(pi) pi.click(); await sleep(80); const abre=pi&&pi.classList.contains('abierto'); if(pi) pi.click(); await sleep(80);
   ok('v2.1 · Notas: el recuadro del calendario se abre y se cierra', abre && !pi.classList.contains('abierto'));
   doc.body.classList.add('reduce-motion'); doc.querySelector('.tab[data-tab="hor"]').click(); await sleep(150);
-  ok('v2.1 · con «Menos movimiento», nada se anima', w.getComputedStyle(doc.querySelector('#hor .wrap > *')).animationName==='none' || /reduce-motion \*/.test(doc.getElementById('uapp2').textContent));
+  ok('v2.1 · con «Menos movimiento», nada se anima', w.getComputedStyle(doc.querySelector('#hor .wrap > *')).animationName==='none' || [...doc.querySelectorAll('style')].some(e=>/reduce-motion \*/.test(e.textContent)));
   /* ═══ v2.2 · malla compacta y requisitos a pedido ═══ */
   w=await inicio("https://miuapp.cl/?derechotech",[2026,9,13,19,40],TECH); doc=w.document;
   doc.querySelector('.tab[data-tab="malla"]').click(); await sleep(250);

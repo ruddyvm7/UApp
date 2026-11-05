@@ -1,0 +1,57 @@
+/* --- Prototipo: selector de jornada (3 opciones) --- */
+#jornadaOverlay.jov{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#3a3630,#211e1a);display:flex;align-items:center;justify-content:center;padding:24px}
+.doclink{display:inline-flex;align-items:center;gap:5px;background:var(--card,#fff);border:1px solid var(--gold,#c79a3e);color:var(--wine,#8b0c0c);font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;text-decoration:none}
+.doclink:hover{background:var(--gold,#c79a3e);color:#fff}
+.jov-card{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.jov-logo{width:68px;height:68px;margin:0 auto 10px;display:block;border-radius:14px}
+.jov-title{font-size:1.3rem;font-weight:800;color:#2c080a;margin:0}
+.jov-sub{font-size:.9rem;color:#6b6257;margin:8px 0 18px}
+.jov-opts{display:flex;flex-direction:column;gap:11px}
+.jov-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:13px 16px;border:2px solid #e6dcc9;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;font:inherit;width:100%}
+.jov-opt:hover{border-color:#c79a3e;background:#fbf4e9;transform:translateY(-1px)}
+.jov-op-name{font-size:1.02rem;font-weight:800;color:#8b0c0c}
+.jov-op-desc{font-size:.8rem;color:#7a6f57}
+/* cada opción muestra el color de su modalidad (vista previa de la paleta) */
+#jornadaOverlay [data-j="diurno"]{border-left:6px solid #4a9bd1}
+#jornadaOverlay [data-j="diurno"] .jov-op-name{color:#155d8f}
+#jornadaOverlay [data-j="diurno"]:hover{border-color:#4a9bd1;background:#eef5fb}
+#jornadaOverlay [data-j="vregular"]{border-left:6px solid #3aa17e}
+#jornadaOverlay [data-j="vregular"] .jov-op-name{color:#116a4e}
+#jornadaOverlay [data-j="vregular"]:hover{border-color:#3aa17e;background:#edf7f2}
+#jornadaOverlay [data-j="tech"]{border-left:6px solid #c79a3e}
+#jornadaOverlay [data-j="tech"] .jov-op-name{color:#8b0c0c}
+#jornadaOverlay [data-j="tech"]:hover{border-color:#c79a3e;background:#fbf4e9}
+body.dark #jornadaOverlay [data-j="diurno"] .jov-op-name{color:#79b8e2}
+body.dark #jornadaOverlay [data-j="vregular"] .jov-op-name{color:#6fcbaa}
+body.dark #jornadaOverlay [data-j="tech"] .jov-op-name{color:#e0806f}
+.jov-foot{font-size:.73rem;color:#9a927f;margin-top:16px;line-height:1.4}
+.jbar{display:none;align-items:center;gap:8px;font-size:.8rem;color:#7a6f57;background:#fbf4e9;border-bottom:1px solid #efe0c4;padding:7px 14px}
+.jbar .dot{width:8px;height:8px;border-radius:50%;background:#c79a3e;display:inline-block;flex:none}
+.jbar b{color:#8b0c0c}
+.jbar .chg{margin-left:auto;background:transparent;border:1px solid #d8cfba;color:#7a6f57;font:inherit;font-size:.75rem;font-weight:600;padding:3px 11px;border-radius:999px;cursor:pointer}
+.jbar .chg:hover{background:#fff}
+body.dark .jov-card{background:#241f1a}
+body.dark .jov-title{color:#f0e6d0}
+body.dark .jov-sub{color:#c9bfae}
+body.dark .jov-opt{background:#2b241d;border-color:#4d4338}
+body.dark .jov-opt:hover{background:#332a20}
+body.dark .jov-op-desc{color:#b6ab93}
+body.dark .jbar{background:rgba(199,154,62,.12);border-color:#5a4a2a;color:#d8c48a}
+body.dark .jbar .chg{border-color:#4d4338;color:#d8c48a}
+/* --- Paletas por jornada (re-tematizan toda la app vía variables) --- */
+body.j-diurno{--wine:#155d8f;--wine2:#0f466d;--gold:#4a9bd1;--gold2:#3579a8;--navy:#0b2f47;--bg:#f2f7fb;--lockbg:#edf2f8}
+body.j-vregular{--wine:#116a4e;--wine2:#0c4e3a;--gold:#3aa17e;--gold2:#2b8062;--navy:#06382a;--bg:#f1f8f5;--lockbg:#ecf4f0}
+body.dark.j-diurno{--wine:#5aa6d8;--wine2:#4489b8;--gold:#79b8e2;--gold2:#5f9ec9;--navy:#0a1720;--bg:#10161c;--card:#1a222b;--lockbg:#141b22}
+body.dark.j-vregular{--wine:#4dbd97;--wine2:#399e7c;--gold:#6fcbaa;--gold2:#54ab8c;--navy:#07211a;--bg:#0f1714;--card:#18211d;--lockbg:#121a16}
+.jbar .dot{background:var(--gold)}
+.jbar b{color:var(--wine)}
+body.j-diurno .jbar{background:#eef5fb;border-color:#d3e4f2}
+body.j-vregular .jbar{background:#edf7f2;border-color:#cfe7dc}
+body.dark.j-diurno .jbar{background:rgba(90,166,216,.12);border-color:#2b455c;color:#a9c9e2}
+body.dark.j-vregular .jbar{background:rgba(77,189,151,.12);border-color:#2a5245;color:#a6d8c4}
+/* --- Placeholder "pendiente de publicar" --- */
+section.pend-on .wrap>*:not(.mh):not(.pendCard){display:none!important}
+.pendCard{display:block;background:var(--card,#fff);border:1.5px dashed var(--gold,#c79a3e);border-radius:16px;padding:30px 20px;text-align:center;margin-top:14px}
+.pendCard .pi{font-size:1.7rem}
+.pendCard .pt{font-weight:800;color:var(--wine,#8b0c0c);font-size:1.04rem;margin-top:8px}
+.pendCard .pd{color:var(--muted,#8b8b88);font-size:.86rem;margin-top:7px;line-height:1.5;max-width:420px;margin-left:auto;margin-right:auto}

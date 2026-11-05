@@ -153,6 +153,7 @@ const texto = async r => (r ? r.text() : null);
 
   /* ── páginas fuera de la caché y pedidos que no son GET ── */
   ok('El panel de la directiva no pasa por la caché', (await pedir('/panel-admin.html', { mode: 'navigate', destination: 'document' })) === null);
+  ok('El código del panel (panel/panel.js) no pasa por la caché', (await pedir('/panel/panel.js?v=abc', { destination: 'script' })) === null);
   ok('La página de la coordinación no pasa por la caché', (await pedir('/carga-2026/', { mode: 'navigate', destination: 'document' })) === null);
   ok('Un envío (POST) no pasa por la caché', (await pedir(SUPA + '/rest/v1/consultas', { method: 'POST', mode: 'cors' })) === null);
   ok('Direcciones que no son http(s) no pasan por sw.js', (await pedir('chrome-extension://abc/x.js')) === null);

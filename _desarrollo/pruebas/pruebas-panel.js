@@ -8,11 +8,14 @@ const RAIZ = path.join(__dirname, '..', '..');
 const SB = 'https://pohrbljeamhfkcjxikct.supabase.co', PUB = SB + '/storage/v1/object/public/documentos/';
 
 /* El panel es un módulo con «await» al final: jsdom no corre módulos, así que se envuelve en una función async */
-let HTML = fs.readFileSync(process.argv[2] || path.join(RAIZ, 'panel-admin.html'), 'utf8')
+/* El panel es un módulo (panel/panel.js) con «await» al final: jsdom no corre módulos, así que se mete en la página
+   dentro de una función async. Un segundo argumento permite probar otra copia de panel.js */
+const PAGINA = fs.readFileSync(path.join(RAIZ, 'panel-admin.html'), 'utf8');
+const CODIGO = process.argv[2] ? fs.readFileSync(process.argv[2], 'utf8') : fs.readFileSync(path.join(RAIZ, 'panel', 'panel.js'), 'utf8');
+let HTML = PAGINA
   .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase[^>]*><\/script>/, '')
-  .replace('<script type="module">', '<script>(async () => { "use strict";');
-const fin = HTML.lastIndexOf('</script>');
-HTML = HTML.slice(0, fin) + '})().catch(e => { window.__error = e; });' + HTML.slice(fin);
+  .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
+  .replace(/<script type="module" src="panel\/panel\.js\?v=[0-9a-f]+"><\/script>/, () => '<script>(async () => { "use strict";\n' + CODIGO + '\n})().catch(e => { window.__error = e; });</script>');
 
 /* Supabase de mentira: tablas en memoria, depósito y registro de cada llamada */
 function crearSupabase(sesion, base) {

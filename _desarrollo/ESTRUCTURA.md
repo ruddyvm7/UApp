@@ -7,7 +7,8 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 
 | Ruta | Qué es |
 |---|---|
-| `index.html` | La app: todas las secciones menos Estudiar. HTML, CSS y JavaScript puro, sin compilar. |
+| `index.html` | La app: solo el HTML de las secciones (unas 460 líneas). Desde la v2.9 el diseño y el código están en `app/`. |
+| `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css` y `diseno-v2.css`. Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
 | `estudiar/estudiar.js` | Código de Estudiar, más el índice de los mazos (lo escribe `versionar.py`). |
 | `estudiar/estudiar.css` | Estilos de Estudiar. Todas sus clases empiezan con `es-`. |
 | `estudiar/mazos/<ramo>.json` | Contenido de cada ramo: tarjetas, preguntas y temas. Un archivo por ramo. |
@@ -17,8 +18,8 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `fuentes/` | Letras servidas desde el propio sitio (licencia OFL): Nunito para la app e IBM Plex Sans (un archivo variable, con su versión angosta) para la coordinación. Sin Google Fonts desde la v2.8.2. |
 | `sw.js` | Service worker: hace que la app funcione sin conexión (ver «Cómo llega la app al teléfono»). |
 | `manifest.json`, íconos, `logo-ccee.png` | Instalación como app y logo del CCEE. En la v2.8.2 se borraron cinco íconos que ya nadie usaba. |
-| `panel-admin.html` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa. |
-| `carga-2026/` | Página aparte de la coordinación (carga académica). El service worker no la guarda. Toma la malla y los horarios de `datos/tech.js`. |
+| `panel-admin.html`, `panel/panel.js` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa; desde la v2.9 su código está en `panel/panel.js` (un módulo) y el service worker no lo guarda. |
+| `carga-2026/` | Página aparte de la coordinación (carga académica), con su código en `carga.js`. El service worker no la guarda. Toma la malla y los horarios de `datos/tech.js`. |
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
@@ -73,6 +74,12 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
    regla de prerrequisitos es `prerrequisitosDe(ramo, malla)`. Hasta la v2.8.1 la coordinación tenía su propia copia de la
    regla y se había separado: nunca mostraba como inscribibles el Seminario, la Clínica ni el Taller de Integración III.
    Una prueba (`pruebas-coordinacion.js`) avisa si vuelve a aparecer una copia.
+
+8. **Sin código en línea (v2.9).** Las tres páginas traen una política de contenidos (CSP) que solo deja correr el
+   código de este sitio y de jsDelivr (con huella SRI): un texto con código que se cuele en un aviso o un respaldo no
+   se ejecuta. Por eso no se escribe `<script>` sin `src`, ni `onclick="…"`, ni enlaces `javascript:`: los botones se
+   conectan desde el código (`boton.onclick = …`). `pruebas-csp.js` lo revisa. Un servicio nuevo (otra biblioteca u
+   otro servidor de datos) hay que agregarlo a la política en la página.
 
 ## Agregar o corregir tarjetas
 
