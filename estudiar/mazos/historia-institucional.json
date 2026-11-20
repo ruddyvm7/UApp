@@ -1,0 +1,33 @@
+{
+  "ramo": "Historia Institucional de Chile",
+  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"hin01","t":"Gobernador y Capitán General","d":"Durante la Colonia, el gobernador de Chile reunía funciones de gobierno, de Capitán General (militares) y de presidente de la Real Audiencia.","r":"Historia institucional"},
+    {"id":"hin02","t":"Real Audiencia","d":"Tribunal superior de justicia indiano con funciones también de gobierno. En Chile funcionó primero en Concepción (1567) y luego se estableció en Santiago (1609).","r":"Historia institucional"},
+    {"id":"hin03","t":"Cabildo","d":"Órgano de gobierno local de las ciudades coloniales, integrado por alcaldes y regidores. En 1810 el Cabildo abierto de Santiago fue el escenario de la Primera Junta Nacional de Gobierno.","r":"Historia institucional"},
+    {"id":"hin04","t":"Primera Junta Nacional de Gobierno","d":"Se instaló el 18 de septiembre de 1810, presidida por Mateo de Toro y Zambrano, gobernando en nombre del rey Fernando VII.","r":"Historia institucional"},
+    {"id":"hin05","t":"Primer Congreso Nacional","d":"Se inauguró el 4 de julio de 1811.","r":"Historia institucional"},
+    {"id":"hin06","t":"Reglamento Constitucional de 1812","d":"Dictado bajo José Miguel Carrera, afirmó que ningún decreto o providencia emanado de autoridad fuera del territorio chileno tendría efecto alguno.","r":"Historia constitucional"},
+    {"id":"hin07","t":"Constitución de 1818","d":"Texto provisorio dictado bajo Bernardo O'Higgins, que concentró amplios poderes en el Director Supremo.","r":"Historia constitucional"},
+    {"id":"hin08","t":"Constitución de 1823","d":"Llamada moralista, fue redactada principalmente por Juan Egaña. Pretendía regular la vida moral de los ciudadanos y tuvo corta vigencia.","r":"Historia constitucional"},
+    {"id":"hin09","t":"Constitución de 1828","d":"De corte liberal, fue redactada con influencia de José Joaquín de Mora.","r":"Historia constitucional"},
+    {"id":"hin10","t":"Constitución de 1833","d":"Promovida por el grupo conservador en que influyó Diego Portales, estableció un Ejecutivo fuerte y rigió casi un siglo, hasta 1925.","r":"Historia constitucional"},
+    {"id":"hin11","t":"Guerra Civil de 1891","d":"Enfrentó al Presidente José Manuel Balmaceda con el Congreso. Tras la derrota de Balmaceda comenzó el período llamado parlamentario (1891-1925).","r":"Historia institucional"},
+    {"id":"hin12","t":"Constitución de 1925","d":"Impulsada por Arturo Alessandri, restableció un régimen presidencial y consagró la separación de la Iglesia y el Estado.","r":"Historia constitucional"},
+    {"id":"hin13","t":"Código Civil de Andrés Bello","d":"Fue promulgado el 14 de diciembre de 1855 y entró en vigencia el 1 de enero de 1857.","r":"Historia institucional"},
+    {"id":"hin14","t":"Códigos del siglo XIX","d":"El Código de Comercio se promulgó en 1865 y rigió desde 1867; el Código Penal, en 1874, y rigió desde 1875.","r":"Historia institucional"},
+    {"id":"hin15","t":"Plebiscito de 1988","d":"El 5 de octubre de 1988 triunfó la opción No, lo que dio paso a las elecciones presidenciales y parlamentarias de 1989 y a las reformas constitucionales de ese año.","r":"Historia institucional"},
+    {"id":"hin16","t":"Reforma constitucional de 2005","d":"La Ley 20.050, bajo el Presidente Ricardo Lagos, eliminó los senadores designados y vitalicios, redujo el período presidencial a cuatro años y amplió las atribuciones del Tribunal Constitucional.","r":"Historia constitucional"}
+  ],
+  "preguntas": [
+    {"id":"hinp1","q":"¿Dónde funcionó primero la Real Audiencia en Chile?","o":["Santiago","Concepción","La Serena","Valdivia"],"ok":1,"por":"En Concepción, desde 1567; luego en Santiago, desde 1609.","r":"Historia institucional"},
+    {"id":"hinp2","q":"¿Quién presidió la Primera Junta Nacional de Gobierno?","o":["Bernardo O'Higgins","José Miguel Carrera","Mateo de Toro y Zambrano","Juan Martínez de Rozas"],"ok":2,"por":"El conde de la Conquista la presidió el 18 de septiembre de 1810.","r":"Historia institucional"},
+    {"id":"hinp3","q":"La Constitución llamada moralista es la de:","o":["1818","1823","1828","1833"],"ok":1,"por":"La redactó principalmente Juan Egaña.","r":"Historia constitucional"},
+    {"id":"hinp4","q":"¿Qué Constitución rigió casi un siglo?","o":["1828","1833","1925","1980"],"ok":1,"por":"La de 1833 rigió hasta 1925.","r":"Historia constitucional"},
+    {"id":"hinp5","q":"¿Desde cuándo rige el Código Civil chileno?","o":["1 de enero de 1855","14 de diciembre de 1855","1 de enero de 1857","1 de marzo de 1875"],"ok":2,"por":"Se promulgó en 1855 y entró en vigencia el 1 de enero de 1857.","r":"Historia institucional"},
+    {"id":"hinp6","q":"La Guerra Civil de 1891 enfrentó a Balmaceda con:","o":["La Iglesia","El Congreso","Perú y Bolivia","La Corte Suprema"],"ok":1,"por":"Tras ella comenzó el período parlamentario.","r":"Historia institucional"},
+    {"id":"hinp7","q":"La separación de la Iglesia y el Estado se consagró en la Constitución de:","o":["1833","1925","1980","2005"],"ok":1,"por":"Fue una de las novedades de la Constitución de 1925.","r":"Historia constitucional"},
+    {"id":"hinp8","q":"¿Qué reforma eliminó los senadores designados y vitalicios?","o":["La de 1989","La de 2005 (Ley 20.050)","La de 2015 (Ley 20.840)","La de 2022 (Ley 21.481)"],"ok":1,"por":"La reforma de 2005, bajo el Presidente Lagos.","r":"Historia constitucional"}
+  ]
+}

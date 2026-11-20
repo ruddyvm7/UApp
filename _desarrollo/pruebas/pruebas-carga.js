@@ -70,7 +70,7 @@ async function recorrido(html,modo){
   /* ═══ 2. El índice coincide con los mazos ═══ */
   let d=abrir(NUEVO,[2026,9,13,10,0]), w=d.window, doc=w.document; await sleep(1100);
   const IX=w.__estudio.indice, ks=Object.keys(IX);
-  ok('El índice trae los 17 mazos en el orden de siempre', ks.length===17 && ks[0]==='acto-juridico' && ks.join()===Object.keys(w.__estudio.mazos).join());
+  ok('El índice trae los 40 mazos en el orden de siempre', ks.length===40 && ks[0]==='acto-juridico' && ks.join()===Object.keys(w.__estudio.mazos).join());
   const malEsq=ks.filter(k=>{ const M=w.__estudio.mazos[k], D=DATOS[k];
     const a=M.tarjetas.map(t=>t.id+':'+(t.u==null?'':t.u)).join(), b=D.tarjetas.map(t=>t.id+':'+(t.u==null?'':t.u)).join();
     const c=M.preguntas.map(t=>t.id+':'+(t.u==null?'':t.u)).join(), e=D.preguntas.map(t=>t.id+':'+(t.u==null?'':t.u)).join();
@@ -83,7 +83,7 @@ async function recorrido(html,modo){
   ok('  al cargar cada mazo llega completo', ks.every(k=>w.__estudio.listos[k] && w.__estudio.mazos[k].tarjetas.length===DATOS[k].tarjetas.length && !!w.__estudio.mazos[k].tarjetas[0].d));
   const malArt=ks.filter(k=>w.__estudio.articulos(k)!==IX[k].art);
   ok('  el conteo de «Artículos» del índice calza con el que calcula la app ('+ks.reduce((s,k)=>s+IX[k].art,0)+' reglas)', malArt.length===0);
-  ok('  cada descarga usa la versión del mazo (…json?v=)', w.__fetchLog.length===17 && w.__fetchLog.every(u=>{ const m=/mazos\/([a-z0-9-]+)\.json\?v=([0-9a-f]+)$/.exec(u); return m&&IX[m[1]].v===m[2]; }));
+  ok('  cada descarga usa la versión del mazo (…json?v=)', w.__fetchLog.length===40 && w.__fetchLog.every(u=>{ const m=/mazos\/([a-z0-9-]+)\.json\?v=([0-9a-f]+)$/.exec(u); return m&&IX[m[1]].v===m[2]; }));
   w.close();
 
   /* ═══ 3. Los ramos ya empezados se guardan solos para usarlos sin conexión ═══ */

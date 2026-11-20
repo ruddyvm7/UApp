@@ -106,7 +106,7 @@ function docRespaldo(){
     '<div class="nota">Avance <b>declarado por el estudiante</b> en la app. '+(mg.pref==="S"?"S = semestre":"N = nivel trimestral")+' · nombres abreviados por espacio; el detalle completo está en UApp.</div>';
   cuerpo+='<h2>2 · Ramos que solicita inscribir</h2>';
   if(!det.length){
-    cuerpo+='<div class="nota">El estudiante aún no seleccionó secciones en <b>Horarios</b>. Este documento debe generarse con la combinación elegida.</div>';
+    cuerpo+='<div class="nota">El estudiante aún no seleccionó secciones en <b>Horario</b>. Este documento debe generarse con la combinación elegida.</div>';
   }else{
     var filas="";det.forEach(function(r){
       var pr=(r.estado==="ok")?'<span class="tag alerta">✗ ya aprobado</span>'
@@ -786,7 +786,7 @@ function planProposeTECH(){
   let h="";
   if(chosen.length){
     h+=`<div class="hgrp serif">Ramos propuestos (${chosen.length})</div>`;
-    h+=`<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horarios las ${chosen.length} secciones propuestas.${extra.length?" Las que requieren solicitud no se marcan.":""}</div></div>`;
+    h+=`<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las ${chosen.length} secciones propuestas.${extra.length?" Las que requieren solicitud no se marcan.":""}</div></div>`;
     const pintaRamo=({c,o,topes})=>{
       const rep=S_[c.id]==="no"?' <span class="pflag">repite · obligatorio</span>':(c.t===anchor?' <span class="pflag2">nivel obligatorio</span>':'');
       const todas=offById[c.id]||[o];

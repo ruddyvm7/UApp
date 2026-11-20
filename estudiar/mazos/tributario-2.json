@@ -1,0 +1,33 @@
+{
+  "ramo": "Derecho Tributario II",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dt201","t":"Concepto de renta","d":"Renta son los ingresos que constituyen utilidades o beneficios que rinda una cosa o actividad y todos los beneficios, utilidades e incrementos de patrimonio que se perciban, devenguen o atribuyan, cualquiera sea su naturaleza, origen o denominación.","r":"Art. 2 DL 824"},
+    {"id":"dt202","t":"Renta mundial","d":"Toda persona domiciliada o residente en Chile paga impuestos sobre sus rentas de cualquier origen, sea que la fuente esté situada dentro o fuera del país; los no residentes, solo sobre sus rentas de fuente chilena.","r":"Art. 3 DL 824"},
+    {"id":"dt203","t":"Ingresos no constitutivos de renta","d":"La ley enumera ingresos que no constituyen renta, como las indemnizaciones por daño emergente y ciertas indemnizaciones por término de contrato de trabajo dentro de los límites legales.","r":"Art. 17 DL 824"},
+    {"id":"dt204","t":"Primera categoría","d":"El impuesto de primera categoría grava las rentas del capital y de las empresas comerciales, industriales, mineras y otras.","r":"Art. 20 DL 824"},
+    {"id":"dt205","t":"Segunda categoría","d":"Grava las rentas del trabajo: sueldos, salarios y pensiones (impuesto único) y los ingresos de profesiones liberales y ocupaciones lucrativas, como los honorarios.","r":"Art. 42 DL 824"},
+    {"id":"dt206","t":"Global complementario","d":"Es un impuesto personal y progresivo que grava anualmente el conjunto de las rentas de las personas naturales residentes en Chile.","r":"Art. 52 DL 824"},
+    {"id":"dt207","t":"Impuesto adicional","d":"Grava las rentas de fuente chilena de las personas no domiciliadas ni residentes en Chile.","r":"Art. 58 DL 824"},
+    {"id":"dt208","t":"IVA: hechos gravados básicos","d":"El DL 825 grava las ventas y servicios. Es venta toda convención que sirva para transferir a título oneroso el dominio de bienes corporales muebles o inmuebles de una empresa constructora.","r":"Art. 2 DL 825"},
+    {"id":"dt209","t":"Tasa del IVA","d":"La tasa del impuesto al valor agregado es de 19% sobre la base imponible.","r":"Art. 14 DL 825"},
+    {"id":"dt210","t":"Débito y crédito fiscal","d":"El débito fiscal es el IVA recargado en las ventas y servicios del período; el crédito fiscal, el IVA soportado en las compras. El contribuyente paga la diferencia entre ambos.","r":"Art. 20 DL 825"},
+    {"id":"dt211","t":"Impuesto de timbres y estampillas","d":"El DL 3.475 grava ciertos documentos que contienen operaciones de crédito de dinero, como pagarés, letras de cambio y mutuos.","r":"Art. 1 DL 3.475"},
+    {"id":"dt212","t":"Impuesto a las herencias y donaciones","d":"La Ley 16.271 grava las asignaciones por causa de muerte y las donaciones, con tasas progresivas según el monto y el parentesco.","r":"Art. 2 Ley 16.271"},
+    {"id":"dt213","t":"Impuesto territorial","d":"La Ley 17.235 grava los bienes raíces según su avalúo fiscal; lo que se paga se conoce como contribuciones.","r":"Art. 1 Ley 17.235"},
+    {"id":"dt214","t":"Devengado y percibido","d":"Una renta está devengada cuando existe un título o derecho sobre ella, aunque no sea actualmente exigible; está percibida cuando ingresa materialmente al patrimonio.","r":"Art. 2 DL 824"},
+    {"id":"dt215","t":"Impuestos directos e indirectos","d":"Los directos gravan una manifestación inmediata de capacidad contributiva, como la renta; los indirectos, una manifestación mediata, como el consumo, y suelen trasladarse al consumidor final.","r":"Doctrina"},
+    {"id":"dt216","t":"Facturación","d":"Los contribuyentes del IVA deben emitir facturas o boletas por sus operaciones, hoy en forma electrónica.","r":"Art. 52 DL 825"}
+  ],
+  "preguntas": [
+    {"id":"dt2p1","q":"¿Qué impuesto grava las rentas de fuente chilena de los no residentes?","o":["Global complementario","Impuesto adicional","Primera categoría","Impuesto único de segunda categoría"],"ok":1,"por":"Lo regula el art. 58 de la Ley sobre Impuesto a la Renta.","r":"Art. 58 DL 824"},
+    {"id":"dt2p2","q":"¿Cuál es la tasa del IVA en Chile?","o":["16%","18%","19%","21%"],"ok":2,"por":"Lo dispone el art. 14 del DL 825.","r":"Art. 14 DL 825"},
+    {"id":"dt2p3","q":"Los honorarios de un abogado independiente tributan en:","o":["Primera categoría","Segunda categoría","Impuesto adicional","No tributan"],"ok":1,"por":"Son rentas de profesiones liberales (art. 42 N° 2).","r":"Art. 42 DL 824"},
+    {"id":"dt2p4","q":"Una persona residente en Chile con inversiones en el extranjero tributa:","o":["Solo por sus rentas chilenas","Por sus rentas de cualquier origen","Solo por las rentas extranjeras","No tributa por inversiones"],"ok":1,"por":"Es el principio de renta mundial del art. 3.","r":"Art. 3 DL 824"},
+    {"id":"dt2p5","q":"El IVA es un impuesto:","o":["Directo y personal","Indirecto, que grava el consumo","Patrimonial","A la renta"],"ok":1,"por":"Grava ventas y servicios y se traslada al consumidor final.","r":"Doctrina"},
+    {"id":"dt2p6","q":"¿Qué ley regula el impuesto a las herencias?","o":["Ley 17.235","Ley 16.271","DL 3.475","DL 825"],"ok":1,"por":"La Ley 16.271 grava asignaciones y donaciones.","r":"Art. 2 Ley 16.271"},
+    {"id":"dt2p7","q":"El IVA a pagar en un período se calcula como:","o":["Débito fiscal más crédito fiscal","Débito fiscal menos crédito fiscal","19% de las compras","19% de las utilidades"],"ok":1,"por":"Se paga la diferencia entre el IVA de las ventas y el de las compras.","r":"Art. 20 DL 825"},
+    {"id":"dt2p8","q":"Una renta sobre la cual existe un título, aunque aún no se cobre, está:","o":["Percibida","Devengada","Exenta","Diferida"],"ok":1,"por":"Así define el art. 2 la renta devengada.","r":"Art. 2 DL 824"}
+  ]
+}

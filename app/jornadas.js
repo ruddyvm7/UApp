@@ -270,7 +270,7 @@
     var notas=loadNotas();
     var ids=Object.keys(insc);
     if(!ids.length){
-      host.innerHTML='<div class="ccempty">Aún no marcaste ramos en <b>Horarios</b>. Ve a Horarios, piquea tus ramos del trimestre y volverán aquí como calculadoras listas para usar.<br><br>También puedes abrir <b>Todas las calculadoras</b> para explorar cualquier esquema.</div>';
+      host.innerHTML='<div class="ccempty">Aún no marcaste ramos en <b>Horario</b>. Ve a Horario, piquea tus ramos del trimestre y volverán aquí como calculadoras listas para usar.<br><br>También puedes abrir <b>Todas las calculadoras</b> para explorar cualquier esquema.</div>';
       return;
     }
     var esTech=(curJornada==="tech");
@@ -473,7 +473,7 @@
     if(!hasHor)h+='<div class="pinfo">📌 Los horarios de esta jornada aún no están publicados: la propuesta considera malla, prerrequisitos y créditos, sin verificación de choques de horario.</div>';
     if(chosen.length){
       h+='<div class="hgrp serif">Ramos propuestos ('+chosen.length+')</div>';
-      if(hasHor) h+='<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horarios las '+chosen.length+' secciones propuestas.</div></div>';
+      if(hasHor) h+='<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las '+chosen.length+' secciones propuestas.</div></div>';
       h+='<div class="pleg"><span class="plg plg-red">Obligatorio</span><span class="plg plg-blue">Única sección</span><span class="plg plg-green">Varias secciones</span></div>';
       chosen.forEach(function(x){
         var c=x.c,o=x.o;

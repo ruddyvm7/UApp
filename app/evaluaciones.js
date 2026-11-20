@@ -127,7 +127,7 @@
         h+='</div>';
       });
     });
-    if(!personal) h+='<p class="sem-pie">Marca tus ramos en Horarios para ver solo los tuyos.</p>';
+    if(!personal) h+='<p class="sem-pie">Marca tus ramos en Horario para ver solo los tuyos.</p>';
     box.innerHTML=h; box.style.display="";
   }
 
@@ -260,7 +260,7 @@
   function alCalendario(){
     var r=eventosICS();
     if(!r.ev.length){ avisar("No hay evaluaciones próximas para agregar."); return; }
-    if(!r.personal && !confirm("Aún no marcas tus ramos en Horarios, así que se agregarían las "+r.ev.length+" evaluaciones de tu jornada.\n\n¿Continuar? (Para agregar solo las tuyas, marca primero tus ramos en Horarios.)")) return;
+    if(!r.personal && !confirm("Aún no marcas tus ramos en Horario, así que se agregarían las "+r.ev.length+" evaluaciones de tu jornada.\n\n¿Continuar? (Para agregar solo las tuyas, marca primero tus ramos en Horario.)")) return;
     var txt=armarICS(r.ev); window.__ultimoICS=txt;
     try{
       var url=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));

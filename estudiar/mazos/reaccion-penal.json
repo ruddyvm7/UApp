@@ -1,0 +1,33 @@
+{
+  "ramo": "Teoría de la Reacción Penal",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"rpe01","t":"Fines de la pena","d":"Las teorías absolutas ven en la pena una retribución por el delito; las relativas buscan prevenir: la prevención general actúa sobre la comunidad y la especial, sobre el condenado.","r":"Doctrina"},
+    {"id":"rpe02","t":"Irretroactividad y ley más favorable","d":"Ningún delito se castiga con otra pena que la que señale una ley promulgada con anterioridad a su perpetración; pero si después se dicta una ley que exima el hecho de pena o le aplique una menos rigurosa, el juzgamiento debe arreglarse a ella.","r":"Art. 18 CP"},
+    {"id":"rpe03","t":"Escala general de penas","d":"El Código distingue penas de crímenes, de simples delitos y de faltas, y penas comunes a las tres clases, como la multa y el comiso.","r":"Art. 21 CP"},
+    {"id":"rpe04","t":"Duración de las penas de presidio","d":"El presidio mayor dura de cinco años y un día a veinte años; el menor, de sesenta y un días a cinco años. La prisión dura de uno a sesenta días.","r":"Art. 25 CP"},
+    {"id":"rpe05","t":"Presidio perpetuo calificado","d":"Priva de libertad de por vida bajo un régimen especial; la libertad condicional no puede concederse sino una vez transcurridos cuarenta años de privación de libertad efectiva.","r":"Art. 32 bis CP"},
+    {"id":"rpe06","t":"Pena del autor de delito consumado","d":"A los autores de delito se impone la pena que para este se halle señalada por la ley.","r":"Art. 50 CP"},
+    {"id":"rpe07","t":"Pena del delito frustrado","d":"A los autores de crimen o simple delito frustrado se impone la pena inmediatamente inferior en grado a la señalada por la ley para el delito.","r":"Art. 51 CP"},
+    {"id":"rpe08","t":"Pena de la tentativa","d":"A los autores de tentativa de crimen o simple delito se impone la pena inferior en dos grados a la que señala la ley para el delito.","r":"Art. 52 CP"},
+    {"id":"rpe09","t":"Atenuantes","d":"Entre las circunstancias atenuantes están la irreprochable conducta anterior, procurar con celo reparar el mal causado y colaborar sustancialmente al esclarecimiento de los hechos.","r":"Art. 11 CP"},
+    {"id":"rpe10","t":"Agravantes","d":"Entre las circunstancias agravantes están cometer el delito con alevosía, mediante precio o promesa, y cometerlo por motivos discriminatorios.","r":"Art. 12 CP"},
+    {"id":"rpe11","t":"Concurso real","d":"Al culpable de dos o más delitos se le imponen todas las penas correspondientes a las diversas infracciones (acumulación material).","r":"Art. 74 CP"},
+    {"id":"rpe12","t":"Concurso ideal y medial","d":"Cuando un solo hecho constituye dos o más delitos, o uno es el medio necesario para cometer el otro, se impone la pena mayor asignada al delito más grave.","r":"Art. 75 CP"},
+    {"id":"rpe13","t":"Extinción de la responsabilidad penal","d":"Se extingue, entre otras causas, por la muerte del responsable, el cumplimiento de la condena, la amnistía, el indulto, el perdón del ofendido en delitos de acción privada y la prescripción.","r":"Art. 93 CP"},
+    {"id":"rpe14","t":"Prescripción de la acción penal","d":"Prescribe en 15 años respecto de los crímenes con pena perpetua; en 10 años los demás crímenes; en 5 años los simples delitos; y en 6 meses las faltas.","r":"Art. 94 CP"},
+    {"id":"rpe15","t":"Penas sustitutivas","d":"La Ley 18.216 contempla la remisión condicional, la reclusión parcial, la libertad vigilada, la libertad vigilada intensiva, la expulsión y la prestación de servicios en beneficio de la comunidad.","r":"Art. 1 Ley 18.216"},
+    {"id":"rpe16","t":"Responsabilidad penal adolescente","d":"Los mayores de catorce y menores de dieciocho años responden conforme a la Ley 20.084, con sanciones y procedimientos propios orientados a su reinserción social.","r":"Art. 10 CP"}
+  ],
+  "preguntas": [
+    {"id":"rpep1","q":"¿Qué pena corresponde al delito frustrado?","o":["La misma del consumado","La inmediatamente inferior en grado","La inferior en dos grados","Una multa"],"ok":1,"por":"Lo dispone el art. 51 del Código Penal.","r":"Art. 51 CP"},
+    {"id":"rpep2","q":"¿Qué pena corresponde a la tentativa?","o":["La inferior en dos grados","La inferior en tres grados","La misma del frustrado","No se castiga"],"ok":0,"por":"Lo dispone el art. 52 del Código Penal.","r":"Art. 52 CP"},
+    {"id":"rpep3","q":"¿En cuánto tiempo prescribe la acción penal de un simple delito?","o":["6 meses","5 años","10 años","15 años"],"ok":1,"por":"Según el art. 94, los simples delitos prescriben en 5 años.","r":"Art. 94 CP"},
+    {"id":"rpep4","q":"Un solo disparo mata a una persona y hiere a otra. Se trata de un:","o":["Concurso real","Concurso ideal","Delito continuado necesariamente","Concurso aparente"],"ok":1,"por":"Un solo hecho constituye dos delitos: se aplica la pena mayor del más grave (art. 75).","r":"Art. 75 CP"},
+    {"id":"rpep5","q":"¿Cuánto dura el presidio menor?","o":["1 a 60 días","61 días a 5 años","5 años y un día a 20 años","3 a 10 años"],"ok":1,"por":"Así lo fija el art. 25.","r":"Art. 25 CP"},
+    {"id":"rpep6","q":"Si después del delito se dicta una ley que lo castiga con menos pena:","o":["Se aplica siempre la ley vigente al cometerse","Se aplica la ley más favorable","El juez elige libremente","Se suspende el juicio"],"ok":1,"por":"Es la retroactividad de la ley penal más favorable del art. 18.","r":"Art. 18 CP"},
+    {"id":"rpep7","q":"¿Qué ley regula las penas sustitutivas a las privativas de libertad?","o":["Ley 20.084","Ley 18.216","Ley 20.000","Ley 19.696"],"ok":1,"por":"La Ley 18.216 regula la remisión condicional, la libertad vigilada y las demás.","r":"Art. 1 Ley 18.216"},
+    {"id":"rpep8","q":"La teoría que justifica la pena por su efecto disuasivo sobre la comunidad es la:","o":["Retribución","Prevención general","Prevención especial","Expiación"],"ok":1,"por":"La prevención general actúa sobre todos los potenciales infractores.","r":"Doctrina"}
+  ]
+}

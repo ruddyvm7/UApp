@@ -411,7 +411,7 @@ function _mallaGrid(){
 function docHorario(){
   var det=_inscritosDetalle();
   if(!det.length){ imprimirDoc("Mi horario semanal",_jLabel(),
-    '<div class="nota">Aún no has seleccionado ramos. Ve a <b>Horarios</b>, toca las secciones que vas a cursar y vuelve a generar este documento.</div>'); return; }
+    '<div class="nota">Aún no has seleccionado ramos. Ve a <b>Horario</b>, toca las secciones que vas a cursar y vuelve a generar este documento.</div>'); return; }
   var conClase=det.filter(function(r){return !sinClases(r.ses);});
   var autonomos=det.filter(function(r){return sinClases(r.ses);});
   var dias=["L","M","X","J","V","S"].filter(function(d){
@@ -479,7 +479,7 @@ function docPruebas(){
   }
   var cuerpo;
   if(lista.length<=8){
-    cuerpo=(mios?'<div class="nota">Mostrando <b>solo tus ramos inscritos</b> en Horarios ('+lista.length+'). El calendario completo está en la app.</div>':"")+
+    cuerpo=(mios?'<div class="nota">Mostrando <b>solo tus ramos inscritos</b> en Horario ('+lista.length+'). El calendario completo está en la app.</div>':"")+
       '<div class="pgrid">'+lista.map(tarjeta).join("")+"</div>";
   }else{
     var filas="";

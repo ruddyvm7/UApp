@@ -37,7 +37,7 @@
     function boton(f,v,txt){ var on=eleccion[f.id]===v;
       return '<button type="button" class="ci-op'+(on?' on':'')+'" data-id="'+f.id+'" data-v="'+v+'" aria-pressed="'+on+'">'+txt+'</button>'; }
     box.innerHTML='<div class="ci-t">Terminó tu período anterior</div>'+
-      '<p class="ci-p">¿Cómo te fue en los ramos que tenías inscritos? Al guardarlo, tu avance se actualiza y Horarios te muestra lo que puedes tomar ahora.</p>'+
+      '<p class="ci-p">¿Cómo te fue en los ramos que tenías inscritos? Al guardarlo, tu avance se actualiza y Horario te muestra lo que puedes tomar ahora.</p>'+
       d.filas.map(function(f){ return '<div class="ci-row"><div class="ci-n">'+esc(f.n)+'<span>Nivel '+f.t+'</span></div>'+
         '<div class="ci-ops" role="group" aria-label="'+esc(f.n)+'">'+boton(f,"ok","Aprobé")+boton(f,"no","Reprobé")+boton(f,"skip","No la cursé")+'</div></div>'; }).join("")+
       '<div class="ci-acts"><button type="button" class="ci-save" id="ciGuardar">Actualizar mi avance</button>'+

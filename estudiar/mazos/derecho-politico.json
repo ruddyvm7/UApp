@@ -1,0 +1,33 @@
+{
+  "ramo": "Derecho Político",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dpo01","t":"Elementos del Estado","d":"La doctrina clásica (Jellinek) distingue tres elementos: un pueblo o población, un territorio y un poder político soberano que se ejerce sobre ellos.","r":"Doctrina"},
+    {"id":"dpo02","t":"Nación y Estado","d":"La nación es una comunidad humana unida por vínculos históricos, culturales o de origen; el Estado es la organización jurídico-política de una sociedad sobre un territorio. Puede haber naciones sin Estado y Estados con varias naciones.","r":"Doctrina"},
+    {"id":"dpo03","t":"Soberanía según Bodin","d":"Jean Bodin la definió como el poder absoluto y perpetuo de una república: no reconoce un poder superior en lo interno ni en lo externo.","r":"Doctrina"},
+    {"id":"dpo04","t":"Chile, Estado unitario","d":"El Estado de Chile es unitario. Su administración es funcional y territorialmente descentralizada, o desconcentrada en su caso, conforme a la ley.","r":"Art. 3 CPR"},
+    {"id":"dpo05","t":"Forma de gobierno de Chile","d":"Chile es una república democrática.","r":"Art. 4 CPR"},
+    {"id":"dpo06","t":"Dónde reside la soberanía","d":"La soberanía reside esencialmente en la Nación. Su ejercicio se realiza por el pueblo a través del plebiscito y de elecciones periódicas y, también, por las autoridades que la Constitución establece.","r":"Art. 5 CPR"},
+    {"id":"dpo07","t":"Límite de la soberanía","d":"El ejercicio de la soberanía reconoce como limitación el respeto a los derechos esenciales que emanan de la naturaleza humana.","r":"Art. 5 CPR"},
+    {"id":"dpo08","t":"Estado federal y confederación","d":"En el Estado federal los estados miembros ceden la soberanía a un Estado central y conservan autonomía constitucional; en la confederación, Estados soberanos se unen por un tratado y conservan su soberanía.","r":"Doctrina"},
+    {"id":"dpo09","t":"Formas puras e impuras (Aristóteles)","d":"Aristóteles distinguió monarquía, aristocracia y politeia, que buscan el bien común, de sus desviaciones: tiranía, oligarquía y demagogia, que buscan el interés de quien gobierna.","r":"Doctrina"},
+    {"id":"dpo10","t":"Separación de poderes","d":"Montesquieu, en El espíritu de las leyes (1748), propuso distribuir las funciones legislativa, ejecutiva y judicial en órganos distintos para que el poder frene al poder.","r":"Doctrina"},
+    {"id":"dpo11","t":"Contrato social","d":"Hobbes, Locke y Rousseau explican el origen de la sociedad política en un pacto. Para Rousseau, el pacto crea una voluntad general, que es la fuente de la ley.","r":"Doctrina"},
+    {"id":"dpo12","t":"Tipos de dominación (Weber)","d":"Max Weber distingue la dominación tradicional, la carismática y la legal-racional; esta última descansa en la creencia en la legalidad de normas impersonales.","r":"Doctrina"},
+    {"id":"dpo13","t":"Presidencialismo y parlamentarismo","d":"En el presidencialismo el jefe de Estado es también jefe de gobierno y no depende de la confianza del Parlamento; en el parlamentarismo el gobierno nace de la mayoría parlamentaria y puede caer por una censura.","r":"Doctrina"},
+    {"id":"dpo14","t":"Sistemas electorales","d":"Los mayoritarios dan el cargo a quien obtiene más votos en cada distrito; los proporcionales reparten escaños según la votación de cada lista, por ejemplo con el método D'Hondt, que usa Chile para diputados y senadores.","r":"Doctrina"},
+    {"id":"dpo15","t":"Partidos políticos","d":"Son asociaciones voluntarias que buscan participar en el proceso político y acceder al poder. En Chile, la Constitución exige que su funcionamiento interno sea democrático y una ley regula su financiamiento.","r":"Art. 19 N° 15 CPR"},
+    {"id":"dpo16","t":"Grupos intermedios","d":"El Estado reconoce y ampara a los grupos intermedios a través de los cuales se organiza la sociedad y les garantiza la adecuada autonomía para cumplir sus propios fines específicos.","r":"Art. 1 CPR"}
+  ],
+  "preguntas": [
+    {"id":"dpop1","q":"¿Cuáles son los elementos del Estado según la doctrina clásica?","o":["Nación, gobierno y Constitución","Población, territorio y poder soberano","Territorio, idioma y religión","Pueblo, partidos y elecciones"],"ok":1,"por":"Jellinek enumera población, territorio y poder político soberano.","r":"Doctrina"},
+    {"id":"dpop2","q":"Según la Constitución, Chile es un Estado:","o":["Federal","Confederado","Unitario","Regional autónomo"],"ok":2,"por":"El art. 3 de la Constitución dice que el Estado de Chile es unitario.","r":"Art. 3 CPR"},
+    {"id":"dpop3","q":"¿Qué límite reconoce el ejercicio de la soberanía?","o":["La voluntad de la mayoría","Los tratados comerciales","El respeto a los derechos esenciales que emanan de la naturaleza humana","Las resoluciones del Senado"],"ok":2,"por":"Lo establece el art. 5 inciso 2 de la Constitución.","r":"Art. 5 CPR"},
+    {"id":"dpop4","q":"¿Quién propuso la separación de los poderes legislativo, ejecutivo y judicial en El espíritu de las leyes?","o":["Rousseau","Hobbes","Montesquieu","Bodin"],"ok":2,"por":"Montesquieu la formuló en 1748 para que el poder frene al poder.","r":"Doctrina"},
+    {"id":"dpop5","q":"Para Aristóteles, la desviación de la monarquía es:","o":["La oligarquía","La tiranía","La demagogia","La aristocracia"],"ok":1,"por":"La tiranía es la monarquía que gobierna en interés del gobernante.","r":"Doctrina"},
+    {"id":"dpop6","q":"La dominación que descansa en la creencia en normas impersonales y en la legalidad es, para Weber:","o":["Tradicional","Carismática","Legal-racional","Teocrática"],"ok":2,"por":"Es la forma típica del Estado moderno con burocracia profesional.","r":"Doctrina"},
+    {"id":"dpop7","q":"En un régimen parlamentario, el gobierno:","o":["Es elegido directamente por el pueblo y no puede ser removido","Depende de la confianza de la mayoría parlamentaria","Es designado por el Poder Judicial","Lo ejerce siempre un monarca absoluto"],"ok":1,"por":"El gabinete nace de la mayoría del Parlamento y puede caer por censura.","r":"Doctrina"},
+    {"id":"dpop8","q":"¿Qué método de reparto proporcional se usa en Chile para elegir diputados?","o":["Binominal","D'Hondt","Mayoría simple uninominal","Voto único transferible"],"ok":1,"por":"Desde la reforma de 2015 (Ley 20.840) se usa el sistema proporcional con método D'Hondt.","r":"Doctrina"}
+  ]
+}

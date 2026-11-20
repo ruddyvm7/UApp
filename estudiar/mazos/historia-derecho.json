@@ -1,0 +1,33 @@
+{
+  "ramo": "Historia del Derecho",
+  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"hde01","t":"Ley de las XII Tablas","d":"Fue la primera codificación escrita del derecho romano (hacia 451-450 a. C.), redactada por los decenviros para dar certeza al derecho frente a la interpretación de los patricios.","r":"Historia del derecho"},
+    {"id":"hde02","t":"Ius civile y ius gentium","d":"El ius civile era el derecho propio de los ciudadanos romanos; el ius gentium, el que Roma aplicaba también a los extranjeros y que se consideraba común a todos los pueblos.","r":"Historia del derecho"},
+    {"id":"hde03","t":"El pretor","d":"Magistrado romano encargado de la jurisdicción. Mediante su edicto creó el derecho honorario, que ayudaba, suplía o corregía el ius civile.","r":"Historia del derecho"},
+    {"id":"hde04","t":"Corpus Iuris Civilis","d":"Compilación ordenada por el emperador Justiniano en el siglo VI. Comprende las Instituciones, el Digesto o Pandectas, el Código y las Novelas.","r":"Historia del derecho"},
+    {"id":"hde05","t":"Digesto","d":"Es la parte del Corpus que reúne fragmentos de las obras de los jurisconsultos clásicos, como Ulpiano, Paulo y Papiniano. Se promulgó en 533.","r":"Historia del derecho"},
+    {"id":"hde06","t":"Los glosadores","d":"Escuela de Bolonia (siglos XII y XIII), iniciada por Irnerio, que estudió el Corpus mediante glosas o notas. La Glosa Magna de Accursio sintetizó su trabajo.","r":"Historia del derecho"},
+    {"id":"hde07","t":"Los comentaristas","d":"Escuela de los siglos XIV y XV que adaptó el derecho romano a la práctica de su tiempo. Su figura principal fue Bartolo de Sassoferrato.","r":"Historia del derecho"},
+    {"id":"hde08","t":"Derecho canónico","d":"Es el derecho de la Iglesia. Hacia 1140 Graciano compiló el Decreto, base del Corpus Iuris Canonici, que influyó en el matrimonio, los testamentos y el proceso.","r":"Historia del derecho"},
+    {"id":"hde09","t":"Ius commune","d":"Es el derecho común europeo formado por el derecho romano justinianeo y el derecho canónico, estudiado en las universidades y aplicado en subsidio de los derechos locales.","r":"Historia del derecho"},
+    {"id":"hde10","t":"Las Siete Partidas","d":"Obra jurídica de Alfonso X de Castilla (siglo XIII), inspirada en el ius commune. Tuvo larga vigencia en América y en Chile hasta la codificación.","r":"Historia del derecho"},
+    {"id":"hde11","t":"Derecho indiano","d":"Es el derecho aplicado en las Indias durante la dominación española. La Recopilación de Leyes de los Reinos de las Indias se promulgó en 1680; el derecho castellano se aplicaba en subsidio.","r":"Historia del derecho"},
+    {"id":"hde12","t":"La codificación","d":"Movimiento de los siglos XVIII y XIX que buscó reunir el derecho en códigos sistemáticos, generales y escritos. Su modelo más influyente fue el Código Civil francés de 1804.","r":"Historia del derecho"},
+    {"id":"hde13","t":"Código Civil francés","d":"Promulgado en 1804 bajo Napoleón, consagró la propiedad, la libertad contractual y la igualdad civil. Influyó en Bello y en los códigos de Europa y América.","r":"Historia del derecho"},
+    {"id":"hde14","t":"Polémica Thibaut-Savigny","d":"En 1814 Thibaut propuso un código civil para Alemania; Savigny, fundador de la Escuela Histórica, se opuso: el derecho surge del espíritu del pueblo y no debe imponerse por un legislador.","r":"Historia del derecho"},
+    {"id":"hde15","t":"BGB alemán","d":"El Código Civil alemán entró en vigor en 1900. Es obra de la pandectística y destaca por su parte general y su técnica conceptual.","r":"Historia del derecho"},
+    {"id":"hde16","t":"Common law","d":"Sistema jurídico de origen inglés basado en precedentes judiciales vinculantes (stare decisis), a diferencia del derecho continental, basado en la ley codificada.","r":"Historia del derecho"}
+  ],
+  "preguntas": [
+    {"id":"hdep1","q":"¿Qué emperador ordenó la compilación del Corpus Iuris Civilis?","o":["Augusto","Constantino","Justiniano","Teodosio"],"ok":2,"por":"Justiniano, en el siglo VI.","r":"Historia del derecho"},
+    {"id":"hdep2","q":"La parte del Corpus que reúne fragmentos de los jurisconsultos clásicos es:","o":["Las Instituciones","El Digesto","El Código","Las Novelas"],"ok":1,"por":"También se llama Pandectas.","r":"Historia del derecho"},
+    {"id":"hdep3","q":"¿Quién inició la escuela de los glosadores en Bolonia?","o":["Bartolo","Irnerio","Graciano","Savigny"],"ok":1,"por":"Irnerio, a fines del siglo XI y comienzos del XII.","r":"Historia del derecho"},
+    {"id":"hdep4","q":"Las Siete Partidas fueron obra de:","o":["Fernando el Católico","Alfonso X de Castilla","Carlos V","Felipe II"],"ok":1,"por":"Alfonso X el Sabio, en el siglo XIII.","r":"Historia del derecho"},
+    {"id":"hdep5","q":"¿En qué año se promulgó la Recopilación de Leyes de Indias?","o":["1567","1680","1810","1855"],"ok":1,"por":"Durante el reinado de Carlos II.","r":"Historia del derecho"},
+    {"id":"hdep6","q":"¿Quién se opuso a la codificación alemana en 1814?","o":["Thibaut","Savigny","Jhering","Windscheid"],"ok":1,"por":"Savigny sostuvo que el derecho nace del espíritu del pueblo.","r":"Historia del derecho"},
+    {"id":"hdep7","q":"¿Cuál fue el modelo más influyente de la codificación decimonónica?","o":["El BGB","El Código Civil francés de 1804","Las Siete Partidas","El Digesto"],"ok":1,"por":"El Code Napoléon influyó en Bello y en buena parte de Europa y América.","r":"Historia del derecho"},
+    {"id":"hdep8","q":"El ius commune europeo se formó con:","o":["Derecho germánico y consuetudinario","Derecho romano justinianeo y derecho canónico","Derecho indiano y castellano","Common law y equity"],"ok":1,"por":"Se enseñaba en las universidades y regía en subsidio.","r":"Historia del derecho"}
+  ]
+}

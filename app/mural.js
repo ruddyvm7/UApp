@@ -1,11 +1,8 @@
-/* ===== Avisos locales: solo se usan si no hay conexión con Supabase (los del panel no se pudieron leer) =====
-   v2.8.2: se quitaron los que ya habían vencido (julio a septiembre). Un aviso con «hasta» deja de verse solo */
-const AVISOS=[
-  {tipo:"Encuesta", nivel:"importante",
-   titulo:"Encuesta de Evaluación de la Docencia",
-   texto:"Muy pronto estará disponible. <b>Atento/a:</b> es importante responderla, porque si no la completas podrías quedar con <b>bloqueo para la toma de carga</b> de asignaturas del próximo período.",
-   badge:"🔜 Próximamente"}
-];
+/* ===== Avisos locales: solo se usan si no hay conexión con Supabase (los del panel no se pudieron leer)
+   v2.9.1: se quitó el último (la encuesta docente, sin fecha de término y con <b> que se veía como texto).
+   Si se agrega uno, el texto va sin HTML (se muestra tal cual) y con «hasta» (AAAA-MM-DD) para que venza solo:
+   {tipo:"Aviso", nivel:"importante", titulo:"…", texto:"…", hasta:"2027-03-15"} */
+const AVISOS=[];
 /* Conexión a Supabase (llave pública) para leer avisos en vivo */
 const SB_URL="https://pohrbljeamhfkcjxikct.supabase.co";
 const SB_KEY="sb_publishable_XVNXhyYjebrrs0R0oKgLZw_9tBbDazZ";
@@ -125,6 +122,7 @@ async function renderMural(){
     }catch(e){}
   }
   /* Respaldo si no hay conexión: avisos locales (solo en TECH); otras jornadas quedan vacías */
+  const sinConexion=(source===null);
   if(source===null){ source = (jornada==="tech") ? AVISOS : []; }
   const today=new Date(); today.setHours(0,0,0,0);
   const NIV={importante:{c:"#8b0c0c",bg:"#fdeaea"},info:{c:"#1d4ed8",bg:"#e9f0fd"},evento:{c:"#9a6b00",bg:"#fbf3df"},normal:{c:"#6c0909",bg:"#fffdf8"}};
@@ -148,7 +146,9 @@ async function renderMural(){
   window.__muralPast=vencidos.length;
   /* Sin avisos vigentes: se avisa, pero igual se ofrece el historial si hay vencidos */
   if(!items.length){
-    box.innerHTML='<div class="muralempty">No hay avisos por ahora 🎉</div>';
+    box.innerHTML=sinConexion
+      ? '<div class="muralempty">No pudimos cargar los avisos: revisa tu conexión y vuelve a abrir UApp.</div>'
+      : '<div class="muralempty">No hay avisos por ahora 🎉</div>';
     if(vencidos.length){
       box.insertAdjacentHTML("beforeend",
         '<button type="button" class="archbtn" id="archBtn">🗄️ Ver avisos anteriores ('+vencidos.length+')</button>');

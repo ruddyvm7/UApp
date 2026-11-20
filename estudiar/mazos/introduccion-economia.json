@@ -1,0 +1,33 @@
+{
+  "ramo": "Introducción a la Economía",
+  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"iec01","t":"Escasez","d":"Es el problema económico básico: las necesidades humanas son ilimitadas y los recursos para satisfacerlas, limitados. Por eso hay que elegir.","r":"Doctrina"},
+    {"id":"iec02","t":"Costo de oportunidad","d":"Es el valor de la mejor alternativa a la que se renuncia al tomar una decisión.","r":"Doctrina"},
+    {"id":"iec03","t":"Ley de la demanda","d":"Manteniendo lo demás constante, cuando sube el precio de un bien, la cantidad demandada disminuye.","r":"Doctrina"},
+    {"id":"iec04","t":"Ley de la oferta","d":"Manteniendo lo demás constante, cuando sube el precio de un bien, la cantidad ofrecida aumenta.","r":"Doctrina"},
+    {"id":"iec05","t":"Equilibrio de mercado","d":"Es el precio en que la cantidad demandada iguala a la ofrecida. Sobre él hay exceso de oferta; bajo él, exceso de demanda.","r":"Doctrina"},
+    {"id":"iec06","t":"Elasticidad precio de la demanda","d":"Mide cuánto cambia porcentualmente la cantidad demandada ante un cambio porcentual del precio. Es inelástica si la cantidad cambia proporcionalmente menos que el precio.","r":"Doctrina"},
+    {"id":"iec07","t":"Bienes sustitutos y complementarios","d":"Son sustitutos si al subir el precio de uno aumenta la demanda del otro (té y café); complementarios si al subir el precio de uno cae la demanda del otro (auto y bencina).","r":"Doctrina"},
+    {"id":"iec08","t":"Producto Interno Bruto","d":"Es el valor de mercado de todos los bienes y servicios finales producidos dentro de un país en un período determinado.","r":"Doctrina"},
+    {"id":"iec09","t":"Inflación","d":"Es el aumento sostenido y generalizado del nivel de precios. En Chile se mide principalmente con el Índice de Precios al Consumidor (IPC), que calcula el INE.","r":"Doctrina"},
+    {"id":"iec10","t":"Objetivo del Banco Central","d":"El Banco Central tiene por objeto velar por la estabilidad de la moneda y el normal funcionamiento de los pagos internos y externos.","r":"Art. 3 Ley 18.840"},
+    {"id":"iec11","t":"Meta de inflación","d":"El Banco Central de Chile conduce su política monetaria para que la inflación anual del IPC se ubique en torno a 3% en un horizonte de dos años, con un rango de tolerancia de más o menos un punto.","r":"Doctrina"},
+    {"id":"iec12","t":"Monopolio","d":"Es un mercado con un solo oferente de un bien sin sustitutos cercanos; el monopolista fija precios más altos y produce menos que en competencia.","r":"Doctrina"},
+    {"id":"iec13","t":"Libre competencia en Chile","d":"El DL 211 sanciona los hechos, actos o convenciones que impidan, restrinjan o entorpezcan la libre competencia, como la colusión. Investiga la Fiscalía Nacional Económica y resuelve el Tribunal de Defensa de la Libre Competencia.","r":"Art. 3 DL 211"},
+    {"id":"iec14","t":"Externalidades","d":"Son efectos de una actividad sobre terceros que no se reflejan en los precios. La contaminación es una externalidad negativa; la vacunación, una positiva.","r":"Doctrina"},
+    {"id":"iec15","t":"Bienes públicos","d":"Son no rivales (el uso de uno no reduce el de otros) y no excluibles (no se puede impedir su uso), como la defensa nacional o el alumbrado público.","r":"Doctrina"},
+    {"id":"iec16","t":"Análisis económico del derecho","d":"Estudia las normas jurídicas con herramientas económicas, por ejemplo cómo las reglas de responsabilidad incentivan la prevención de accidentes. Uno de sus fundadores es Ronald Coase.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"iecp1","q":"El valor de la mejor alternativa a la que se renuncia al elegir se llama:","o":["Costo marginal","Costo de oportunidad","Costo hundido","Costo fijo"],"ok":1,"por":"Es la noción central para analizar cualquier decisión.","r":"Doctrina"},
+    {"id":"iecp2","q":"Si sube el precio del café y aumenta la demanda de té, ambos bienes son:","o":["Complementarios","Sustitutos","Inferiores","Públicos"],"ok":1,"por":"Al encarecerse uno, se consume más del otro.","r":"Doctrina"},
+    {"id":"iecp3","q":"Si el precio está por debajo del equilibrio, habrá:","o":["Exceso de oferta","Exceso de demanda","Equilibrio","Deflación"],"ok":1,"por":"A ese precio se demanda más de lo que se ofrece.","r":"Doctrina"},
+    {"id":"iecp4","q":"¿Qué institución calcula el IPC en Chile?","o":["El Banco Central","El INE","El SII","La CMF"],"ok":1,"por":"El Instituto Nacional de Estadísticas.","r":"Doctrina"},
+    {"id":"iecp5","q":"La meta de inflación del Banco Central de Chile es:","o":["0%","Alrededor de 3% en dos años","Alrededor de 6% anual","No tiene meta"],"ok":1,"por":"En torno a 3%, con un rango de más o menos un punto.","r":"Doctrina"},
+    {"id":"iecp6","q":"La defensa nacional es un ejemplo de bien:","o":["Privado","Público","Inferior","De lujo"],"ok":1,"por":"Es no rival y no excluible.","r":"Doctrina"},
+    {"id":"iecp7","q":"¿Qué órgano resuelve los casos de colusión en Chile?","o":["La Fiscalía Nacional Económica","El Tribunal de Defensa de la Libre Competencia","El Banco Central","El SERNAC"],"ok":1,"por":"La FNE investiga y acusa; el TDLC resuelve.","r":"Art. 3 DL 211"},
+    {"id":"iecp8","q":"Una fábrica que contamina un río sin pagar por ello genera:","o":["Una externalidad positiva","Una externalidad negativa","Un bien público","Un monopolio natural"],"ok":1,"por":"El costo lo soportan terceros y no se refleja en el precio.","r":"Doctrina"}
+  ]
+}

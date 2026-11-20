@@ -28,7 +28,7 @@ PAGINAS = [RAIZ / "index.html", RAIZ / "carga-2026" / "index.html", RAIZ / "pane
 INI, FIN = "  var INDICE={", "  /* FIN ÍNDICE */"
 ID_OK = re.compile(r"^[A-Za-z0-9_-]+$")
 # Igual que preguntasDeArticulos() en estudiar.js: una tarjeta que cita un único artículo se vuelve pregunta
-ART = re.compile(r"Art\. (\d+) (CC|CPC|COT|CPP|CT)", re.ASCII)
+ART = re.compile(r"Art\. (\d+) (CC|CPC|COT|CPP|CT|CPR|CP|CCom|CTrib)$", re.ASCII)
 
 
 def huella(datos: bytes) -> str:

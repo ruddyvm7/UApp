@@ -39,7 +39,7 @@ const DIURNO=[
   let w=d.window, doc=w.document, box=doc.getElementById('semanaBox');
   { const tit=[...doc.querySelectorAll('#mural .mh')].find(x=>/Mural/.test(x.textContent));
     ok('«Esta semana» aparece antes que el Mural', vis(box) && tit && !!(box.compareDocumentPosition(tit) & 4)); }
-  ok('  sin ramos marcados: todas las de la jornada', /Evaluaciones de tu jornada/.test(T(box)) && /Marca tus ramos en Horarios/.test(T(box)));
+  ok('  sin ramos marcados: todas las de la jornada', /Evaluaciones de tu jornada/.test(T(box)) && /Marca tus ramos en Horario/.test(T(box)));
   ok('  «Mañana» con hora, modalidad, sala y docente', /Mañana/.test(T(box)) && /Derecho Político/.test(T(box)) && /08:00 · escrita · sala A-42 · Gabriela Silva P\./.test(T(box)));
   /* busca el ramo dentro del día indicado (el calendario real puede traer el mismo ramo otro día) */
   const enDia=(dia,n)=>{ let d='',hit=null; [...box.children].forEach(x=>{ if(x.classList.contains('sem-dia')) d=T(x).trim(); else if(!hit&&d===dia&&x.classList.contains('sem-it')&&T(x.querySelector('.sem-n')).trim()===n) hit=x; }); return hit; };

@@ -1,0 +1,33 @@
+{
+  "ramo": "Teoría del Delito",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"tde01","t":"Concepto legal de delito","d":"Es delito toda acción u omisión voluntaria penada por la ley.","r":"Art. 1 CP"},
+    {"id":"tde02","t":"Presunción de voluntariedad","d":"Las acciones u omisiones penadas por la ley se reputan siempre voluntarias, a no ser que conste lo contrario.","r":"Art. 1 CP"},
+    {"id":"tde03","t":"Cuasidelito","d":"Las acciones u omisiones que, cometidas con dolo o malicia, importarían un delito, constituyen cuasidelito si solo hay culpa en el que las comete.","r":"Art. 2 CP"},
+    {"id":"tde04","t":"Crímenes, simples delitos y faltas","d":"Los delitos, atendida su gravedad, se dividen en crímenes, simples delitos y faltas, y se califican de tales según la pena que les está asignada en la escala general.","r":"Art. 3 CP"},
+    {"id":"tde05","t":"Elementos del delito","d":"La doctrina define el delito como una acción (u omisión) típica, antijurídica y culpable. Cada elemento se analiza en ese orden.","r":"Doctrina"},
+    {"id":"tde06","t":"Frustración y tentativa","d":"Hay delito frustrado cuando el delincuente pone de su parte todo lo necesario para la consumación y esta no se verifica por causas independientes de su voluntad; hay tentativa cuando da principio a la ejecución por hechos directos, pero faltan uno o más para su complemento.","r":"Art. 7 CP"},
+    {"id":"tde07","t":"Legítima defensa propia","d":"Está exento de responsabilidad quien obra en defensa de su persona o derechos si concurren agresión ilegítima, necesidad racional del medio empleado para impedirla o repelerla y falta de provocación suficiente de parte del que se defiende.","r":"Art. 10 CP"},
+    {"id":"tde08","t":"Estado de necesidad justificante","d":"Está exento quien, para evitar un mal, ejecuta un hecho que produzca daño en la propiedad ajena, si el mal que se evita es mayor que el causado y no hay otro medio practicable y menos perjudicial para impedirlo.","r":"Art. 10 CP"},
+    {"id":"tde09","t":"Cumplimiento de un deber","d":"Está exento de responsabilidad criminal el que obra en cumplimiento de un deber o en el ejercicio legítimo de un derecho, autoridad, oficio o cargo.","r":"Art. 10 CP"},
+    {"id":"tde10","t":"Inimputabilidad por enajenación","d":"Está exento el loco o demente, a no ser que haya obrado en un intervalo lúcido, y el que, por cualquier causa independiente de su voluntad, se halla privado totalmente de razón.","r":"Art. 10 CP"},
+    {"id":"tde11","t":"Fuerza irresistible y miedo insuperable","d":"Está exento de responsabilidad el que obra violentado por una fuerza irresistible o impulsado por un miedo insuperable. La doctrina las ubica como causas de inexigibilidad de otra conducta.","r":"Art. 10 CP"},
+    {"id":"tde12","t":"Autores","d":"Son autores quienes toman parte en la ejecución del hecho de manera inmediata y directa o impidiendo que se evite; quienes fuerzan o inducen directamente a otro a ejecutarlo; y quienes, concertados, facilitan los medios o lo presencian sin tomar parte inmediata.","r":"Art. 15 CP"},
+    {"id":"tde13","t":"Cómplices","d":"Son cómplices los que, no hallándose comprendidos entre los autores, cooperan a la ejecución del hecho por actos anteriores o simultáneos.","r":"Art. 16 CP"},
+    {"id":"tde14","t":"Dolo directo y eventual","d":"Hay dolo directo cuando el autor persigue el resultado o lo sabe seguro; hay dolo eventual cuando se representa el resultado como posible y lo acepta o se conforma con él.","r":"Doctrina"},
+    {"id":"tde15","t":"Error de tipo y error de prohibición","d":"El error de tipo recae sobre un elemento del hecho descrito en la ley y excluye el dolo; el de prohibición recae sobre la ilicitud de la conducta y, si es invencible, excluye la culpabilidad.","r":"Doctrina"},
+    {"id":"tde16","t":"Omisión impropia","d":"En los delitos de comisión por omisión responde por el resultado quien no lo evitó teniendo una posición de garante, es decir, un deber jurídico especial de evitarlo.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"tdep1","q":"¿Qué artículo del Código Penal define el delito?","o":["Art. 1","Art. 3","Art. 7","Art. 10"],"ok":0,"por":"Es toda acción u omisión voluntaria penada por la ley.","r":"Art. 1 CP"},
+    {"id":"tdep2","q":"El autor dispara a la víctima, que se salva por la rápida atención médica. El delito quedó:","o":["Consumado","Frustrado","En tentativa","En actos preparatorios impunes"],"ok":1,"por":"Puso de su parte todo lo necesario y la consumación no ocurrió por causas independientes de su voluntad.","r":"Art. 7 CP"},
+    {"id":"tdep3","q":"¿Cuál NO es requisito de la legítima defensa propia?","o":["Agresión ilegítima","Necesidad racional del medio empleado","Falta de provocación suficiente","Que el agresor sea mayor de edad"],"ok":3,"por":"Los tres requisitos están en el art. 10 N° 4.","r":"Art. 10 CP"},
+    {"id":"tdep4","q":"Los delitos se clasifican en crímenes, simples delitos y faltas según:","o":["El bien jurídico protegido","La pena asignada","El tribunal competente","La intención del autor"],"ok":1,"por":"El art. 3 atiende a la pena de la escala general del art. 21.","r":"Art. 3 CP"},
+    {"id":"tdep5","q":"Quien se representa la muerte de la víctima como posible y la acepta actúa con:","o":["Culpa consciente","Dolo eventual","Culpa inconsciente","Caso fortuito"],"ok":1,"por":"En el dolo eventual el autor acepta o se conforma con el resultado posible.","r":"Doctrina"},
+    {"id":"tdep6","q":"Quien coopera a la ejecución por actos anteriores o simultáneos, sin ser autor, es:","o":["Encubridor","Cómplice","Coautor","Inductor"],"ok":1,"por":"Lo define el art. 16.","r":"Art. 16 CP"},
+    {"id":"tdep7","q":"El error invencible sobre la ilicitud de la conducta:","o":["Excluye la tipicidad","Excluye la culpabilidad","Agrava la pena","No tiene efectos"],"ok":1,"por":"Es un error de prohibición: el autor no pudo conocer que actuaba ilícitamente.","r":"Doctrina"},
+    {"id":"tdep8","q":"Si una acción que con dolo sería delito se comete solo con culpa, constituye:","o":["Una falta","Un cuasidelito","Un delito frustrado","Un hecho impune siempre"],"ok":1,"por":"Así lo dispone el art. 2; el cuasidelito se castiga solo en los casos que la ley señala.","r":"Art. 2 CP"}
+  ]
+}

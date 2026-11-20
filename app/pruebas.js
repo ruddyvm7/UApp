@@ -258,7 +258,7 @@ function renderPru(mode,dest){
     pruMode=mode;
     if(mode==="mine"){
       ib.style.display="";
-      ib.innerHTML=ids.length?`<div class="ititle">Mostrando <b>tus ramos inscritos</b>. Para cambiarlos, ve a <b>Horarios</b> y toca tus ramos.</div>`:`<div class="ititle">Aún no marcas ramos. Ve a <b>Horarios</b>, toca los que inscribiste y vuelve aquí. Mientras tanto, mira <b>“Todas las pruebas”</b> arriba.</div>`;
+      ib.innerHTML=ids.length?`<div class="ititle">Mostrando <b>tus ramos inscritos</b>. Para cambiarlos, ve a <b>Horario</b> y toca tus ramos.</div>`:`<div class="ititle">Aún no marcas ramos. Ve a <b>Horario</b>, toca los que inscribiste y vuelve aquí. Mientras tanto, mira <b>“Todas las pruebas”</b> arriba.</div>`;
     } else {ib.style.display="none";ib.innerHTML="";}
   }
   let list=EVALS.slice().sort((a,b)=>(a.alt?1:0)-(b.alt?1:0)||a.niv-b.niv||pruEarliest(a).localeCompare(pruEarliest(b)));

@@ -187,10 +187,14 @@ body.dark{--u2-ok:#16301F;--u2-okb:#2C5A3A;--u2-okt:#8FD3A6;--u2-no:#3A1F1C;--u2
 #pru .inscbox b{color:var(--ink)!important}
 .pinfo{background:var(--card)!important;border:0!important;border-radius:18px!important;box-shadow:var(--u2-sombra);color:var(--ink)!important;font-size:13px!important;line-height:1.5}
 #pru .pinfo{position:relative;max-height:64px;overflow:hidden;cursor:pointer;padding:12px 16px!important;transition:max-height .35s ease}
-#pru .pinfo::after{content:"Ver más";position:absolute;left:0;right:0;bottom:0;height:32px;display:flex;align-items:flex-end;justify-content:flex-end;
-  padding:0 16px 8px;background:linear-gradient(transparent,var(--card) 65%);color:var(--wine);font-weight:800;font-size:13px}
+/* v2.9.1 · el degradado (::before) y la etiqueta «Ver más» (::after, con fondo propio) van separados: antes la etiqueta
+   quedaba encima de la última línea visible y se leían montadas */
+#pru .pinfo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+#pru .pinfo::after{content:"Ver más";position:absolute;right:0;bottom:0;padding:6px 16px 8px 14px;border-radius:14px 0 18px 0;
+  background:var(--card);color:var(--wine);font-weight:800;font-size:13px;line-height:1.2}
+#pru .pinfo.abierto::before{display:none}
 #pru .pinfo.abierto{max-height:640px}
-#pru .pinfo.abierto::after{content:"Ver menos";position:static;height:auto;background:none;padding:6px 0 0}
+#pru .pinfo.abierto::after{content:"Ver menos";position:static;display:block;text-align:right;background:none;padding:6px 0 0;border-radius:0}
 .ecard{background:var(--card)!important;border:0!important;border-radius:24px!important;box-shadow:var(--u2-sombra);padding:16px!important;margin-bottom:14px!important}
 .ehead b{color:var(--ink)!important;font-size:16px!important;font-weight:800!important}
 .eniv{color:var(--muted)!important;font-size:12px!important}

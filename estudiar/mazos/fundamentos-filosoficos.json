@@ -1,0 +1,33 @@
+{
+  "ramo": "Fundamentos Filosóficos del Derecho",
+  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"ffd01","t":"Iusnaturalismo","d":"Sostiene que existe un derecho natural, superior al positivo y accesible a la razón; una norma positiva que lo contradiga gravemente no es derecho o pierde su fuerza obligatoria.","r":"Doctrina"},
+    {"id":"ffd02","t":"Las leyes en Tomás de Aquino","d":"Distingue la ley eterna (razón divina que gobierna el universo), la ley natural (participación de la criatura racional en la ley eterna), la ley humana y la ley divina revelada.","r":"Doctrina"},
+    {"id":"ffd03","t":"Positivismo jurídico","d":"Sostiene que el derecho es el puesto por autoridades humanas y que su existencia y validez no dependen de su justicia: hay que separar el derecho que es del que debe ser.","r":"Doctrina"},
+    {"id":"ffd04","t":"Austin y los mandatos","d":"John Austin definió el derecho como el conjunto de mandatos del soberano respaldados por la amenaza de una sanción.","r":"Doctrina"},
+    {"id":"ffd05","t":"Kelsen y la Teoría Pura","d":"Hans Kelsen buscó una ciencia del derecho libre de elementos morales, sociológicos y políticos. La validez de cada norma descansa en otra superior, y en última instancia en la norma fundamental hipotética (Grundnorm).","r":"Doctrina"},
+    {"id":"ffd06","t":"Hart: reglas primarias y secundarias","d":"H. L. A. Hart describe el derecho como la unión de reglas primarias, que imponen deberes, y secundarias, que confieren potestades: de reconocimiento, de cambio y de adjudicación.","r":"Doctrina"},
+    {"id":"ffd07","t":"Regla de reconocimiento","d":"Para Hart es la regla social, aceptada por los funcionarios, que fija los criterios para identificar qué normas pertenecen al sistema jurídico.","r":"Doctrina"},
+    {"id":"ffd08","t":"Dworkin: reglas y principios","d":"Ronald Dworkin criticó a Hart: además de reglas, que se aplican a todo o nada, el derecho contiene principios, que tienen una dimensión de peso y orientan las decisiones en los casos difíciles.","r":"Doctrina"},
+    {"id":"ffd09","t":"Alexy y la ponderación","d":"Robert Alexy concibe los principios como mandatos de optimización: ordenan que algo se realice en la mayor medida posible. Cuando chocan, se ponderan según su peso en el caso concreto.","r":"Doctrina"},
+    {"id":"ffd10","t":"Fórmula de Radbruch","d":"Gustav Radbruch sostuvo, tras la Segunda Guerra Mundial, que la ley positiva extremadamente injusta deja de ser derecho válido.","r":"Doctrina"},
+    {"id":"ffd11","t":"Realismo jurídico","d":"Corriente que pone el acento en lo que hacen los tribunales: el derecho es la predicción de lo que los jueces decidirán (Holmes). Alf Ross representa la vertiente escandinava.","r":"Doctrina"},
+    {"id":"ffd12","t":"Definición de justicia de Ulpiano","d":"La justicia es la constante y perpetua voluntad de dar a cada uno su derecho.","r":"Doctrina"},
+    {"id":"ffd13","t":"Justicia conmutativa y distributiva","d":"Aristóteles distingue la justicia conmutativa, que rige los intercambios con igualdad aritmética, de la distributiva, que reparte bienes y cargas según el mérito o la necesidad con igualdad proporcional.","r":"Doctrina"},
+    {"id":"ffd14","t":"Rawls y el velo de ignorancia","d":"John Rawls propone elegir los principios de justicia en una posición original, tras un velo de ignorancia que impide saber qué lugar se ocupará en la sociedad.","r":"Doctrina"},
+    {"id":"ffd15","t":"Imperativo categórico","d":"Para Kant, se debe obrar solo según una máxima que se pueda querer como ley universal, y tratar a la humanidad siempre como un fin y nunca solo como un medio.","r":"Doctrina"},
+    {"id":"ffd16","t":"Utilitarismo","d":"Jeremy Bentham sostuvo que lo correcto es lo que produce la mayor felicidad para el mayor número; la ley debe juzgarse por sus consecuencias.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"ffdp1","q":"La norma fundamental hipotética (Grundnorm) es un concepto de:","o":["Hart","Kelsen","Dworkin","Austin"],"ok":1,"por":"Kelsen la presupone como fundamento último de validez del sistema.","r":"Doctrina"},
+    {"id":"ffdp2","q":"La regla de reconocimiento es un concepto de:","o":["Hart","Kelsen","Radbruch","Rawls"],"ok":0,"por":"Es la regla secundaria que identifica las normas del sistema.","r":"Doctrina"},
+    {"id":"ffdp3","q":"Para Dworkin, los principios se diferencian de las reglas porque:","o":["Se aplican a todo o nada","Tienen una dimensión de peso","Solo los dicta el legislador","No sirven en casos difíciles"],"ok":1,"por":"Las reglas operan a todo o nada; los principios, por su peso.","r":"Doctrina"},
+    {"id":"ffdp4","q":"Los principios como mandatos de optimización son una idea de:","o":["Alexy","Austin","Bentham","Tomás de Aquino"],"ok":0,"por":"Robert Alexy, en su teoría de los derechos fundamentales.","r":"Doctrina"},
+    {"id":"ffdp5","q":"La tesis de que la ley extremadamente injusta no es derecho se conoce como:","o":["Fórmula de Radbruch","Regla de reconocimiento","Velo de ignorancia","Navaja de Hume"],"ok":0,"por":"Radbruch la formuló en 1946.","r":"Doctrina"},
+    {"id":"ffdp6","q":"¿Quién definió la justicia como la constante y perpetua voluntad de dar a cada uno su derecho?","o":["Aristóteles","Ulpiano","Kant","Rawls"],"ok":1,"por":"Es la definición del jurista romano Ulpiano.","r":"Doctrina"},
+    {"id":"ffdp7","q":"El velo de ignorancia pertenece a la teoría de:","o":["Bentham","Rawls","Kelsen","Holmes"],"ok":1,"por":"Rawls lo plantea en Teoría de la justicia (1971).","r":"Doctrina"},
+    {"id":"ffdp8","q":"Para el realismo jurídico de Holmes, el derecho es:","o":["La voluntad del soberano","La predicción de lo que harán los tribunales","La razón divina","La norma fundamental"],"ok":1,"por":"El foco está en la conducta de los jueces.","r":"Doctrina"}
+  ]
+}

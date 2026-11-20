@@ -26,13 +26,13 @@ const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !
   ok('  «Estudiar» abre su sección y Notas sigue marcada', vis(doc.getElementById('estudio')) && doc.querySelector('.tabbar .tab.active').dataset.tab==='pru');
   const tiles=[...doc.querySelectorAll('#estudioApp .es-lin')], nombres=tiles.map(b=>T(b.querySelector('b')));
   ok('Estudiar parte con un botón por línea: '+nombres.join(', '), nombres.join('|')==='Civil|Procesal|Constitucional|Penal|Comercial|Laboral|Administrativo|Económico y tributario|Historia y fundamentos' && !doc.querySelector('#estudioApp .es-ramo'));
-  ok('  Civil (9 ramos) y Procesal (8) tienen material; las demás dicen «Próximamente»', /^9 ramos · 1\.289 tarjetas$/.test(T(tiles[0].querySelector('small'))) && /^8 ramos/.test(T(tiles[1].querySelector('small'))) && !tiles[0].classList.contains('pronto') && !tiles[1].classList.contains('pronto') && tiles.slice(2).every(b=>b.classList.contains('pronto')&&/Próximamente/.test(T(b))));
+  ok('  las 9 líneas tienen material (Civil: 9 ramos · 1.289 tarjetas) y ninguna dice «Próximamente»', /^9 ramos · 1\.289 tarjetas$/.test(T(tiles[0].querySelector('small'))) && /^8 ramos/.test(T(tiles[1].querySelector('small'))) && tiles.every(b=>!b.classList.contains('pronto')&&!/Próximamente/.test(T(b))));
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(100);
   const civ=doc.querySelector('#estudioApp .es-lista'), ramosCiv=[...civ.querySelectorAll('button.es-ramo b')].map(T);
   ok('  la línea civil abre con sus 9 ramos en orden de malla, todos disponibles', T(doc.querySelector('#estudioApp h1'))==='Línea civil' && civ.children.length===9 && ramosCiv.length===9 && !civ.querySelector('.pronto') && /Nivel 2 ·/.test(T(civ.querySelector('small'))));
   ok('  entre ellos Teoría (627 tarjetas) y Fuentes de las Obligaciones (536)', ramosCiv.indexOf('Teoría de las Obligaciones')===4 && ramosCiv.indexOf('Fuentes de las Obligaciones')===5 && /627 tarjetas y 171 preguntas/.test(T(civ.children[4])) && /536 tarjetas y 130 preguntas/.test(T(civ.children[5])));
   clic(doc,'[data-es="lineas"]'); await sleep(60); clic(doc,'[data-es="linea"][data-v="penal"]'); await sleep(60);
-  ok('  una línea sin material muestra sus ramos como «Próximamente»', T(doc.querySelector('#estudioApp h1'))==='Línea penal' && doc.querySelectorAll('#estudioApp .es-ramo.pronto').length===4 && !doc.querySelector('#estudioApp button.es-ramo'));
+  ok('  la línea penal muestra sus 4 ramos disponibles, empezando por Teoría del Delito', T(doc.querySelector('#estudioApp h1'))==='Línea penal' && doc.querySelectorAll('#estudioApp button.es-ramo').length===4 && !doc.querySelector('#estudioApp .es-ramo.pronto') && T(doc.querySelector('#estudioApp button.es-ramo b'))==='Teoría del Delito');
   clic(doc,'[data-es="lineas"]'); await sleep(60); clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(60);
   clic(doc,'[data-es="abrir"][data-v="acto-juridico"]'); await sleep(150);
   ok('  el ramo vuelve a su línea con «‹ Línea civil»', T(doc.querySelector('#estudioApp .es-volver'))==='‹ Línea civil');

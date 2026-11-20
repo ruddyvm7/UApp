@@ -90,6 +90,8 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 - **Nunca cambiar el `id` de una tarjeta que ya existe**: el avance de cada estudiante está guardado con ese código.
 - Ramo nuevo: crear el archivo con `"ramo"` escrito igual que en la malla. Aparece solo en su línea.
 - Después, correr `python3 _desarrollo/versionar.py`: revisa todo y avisa si algo está mal antes de cambiar nada.
+- Los 23 mazos iniciales de la v2.9.1 (Constitucional, Penal, Comercial, Laboral, Administrativo, Económico y tributario, Historia y fundamentos) se generan desde `_desarrollo/mazos-nuevos/*.py` (uno por línea): para corregirlos, cambiar el `.py` y correrlo (`python3 constitucional.py`), así el archivo y su fuente no se separan.
+- Las fuentes con `CC`, `CPC`, `COT`, `CPP`, `CT`, `CPR`, `CP`, `CCom` o `CTrib` enlazan al código en LeyChile, y las tarjetas con `Art. N <código>` alimentan el modo Artículos.
 
 ## Lo que guarda cada teléfono
 

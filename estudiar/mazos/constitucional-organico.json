@@ -1,0 +1,33 @@
+{
+  "ramo": "Derecho Constitucional Orgánico",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"cor01","t":"Gobierno y administración del Estado","d":"El gobierno y la administración del Estado corresponden al Presidente de la República, quien es el Jefe del Estado.","r":"Art. 24 CPR"},
+    {"id":"cor02","t":"Período presidencial","d":"El Presidente dura cuatro años en el ejercicio de sus funciones y no puede ser reelegido para el período siguiente.","r":"Art. 25 CPR"},
+    {"id":"cor03","t":"Elección presidencial y segunda vuelta","d":"El Presidente se elige por votación directa y por mayoría absoluta de los sufragios válidamente emitidos. Si nadie la alcanza, hay una segunda votación entre las dos primeras mayorías.","r":"Art. 26 CPR"},
+    {"id":"cor04","t":"Potestad reglamentaria","d":"Es atribución especial del Presidente ejercer la potestad reglamentaria en todas las materias que no sean propias del dominio legal, y dictar los reglamentos, decretos e instrucciones para la ejecución de las leyes.","r":"Art. 32 CPR"},
+    {"id":"cor05","t":"Ministros de Estado","d":"Son los colaboradores directos e inmediatos del Presidente en el gobierno y administración del Estado.","r":"Art. 33 CPR"},
+    {"id":"cor06","t":"Congreso Nacional","d":"El Congreso Nacional se compone de dos ramas: la Cámara de Diputados y el Senado. Ambas concurren a la formación de las leyes.","r":"Art. 46 CPR"},
+    {"id":"cor07","t":"Cámara de Diputados","d":"Está integrada por miembros elegidos en votación directa por distritos electorales. Su número lo fija la ley orgánica constitucional sobre votaciones populares: hoy son 155.","r":"Art. 47 CPR"},
+    {"id":"cor08","t":"Acusación constitucional","d":"Es atribución exclusiva de la Cámara de Diputados declarar si han o no lugar las acusaciones contra el Presidente, ministros, magistrados de tribunales superiores, Contralor y otras autoridades.","r":"Art. 52 CPR"},
+    {"id":"cor09","t":"El Senado conoce de las acusaciones","d":"Es atribución exclusiva del Senado conocer de las acusaciones que entable la Cámara de Diputados y resolver como jurado si el acusado es o no culpable.","r":"Art. 53 CPR"},
+    {"id":"cor10","t":"Materias de ley","d":"La Constitución enumera las materias de ley: solo son materias de ley las que ella señala (dominio legal máximo).","r":"Art. 63 CPR"},
+    {"id":"cor11","t":"Iniciativa exclusiva del Presidente","d":"Corresponde al Presidente la iniciativa exclusiva de los proyectos de ley sobre, entre otras materias, imponer, suprimir o modificar tributos y crear nuevos servicios públicos o empleos rentados.","r":"Art. 65 CPR"},
+    {"id":"cor12","t":"Función jurisdiccional","d":"La facultad de conocer de las causas civiles y criminales, de resolverlas y de hacer ejecutar lo juzgado pertenece exclusivamente a los tribunales establecidos por la ley.","r":"Art. 76 CPR"},
+    {"id":"cor13","t":"Superintendencia de la Corte Suprema","d":"La Corte Suprema tiene la superintendencia directiva, correccional y económica de todos los tribunales de la Nación, salvo las excepciones que la Constitución señala.","r":"Art. 82 CPR"},
+    {"id":"cor14","t":"Tribunal Constitucional","d":"Está integrado por diez miembros: tres designados por el Presidente, cuatro elegidos por el Congreso y tres elegidos por la Corte Suprema.","r":"Art. 92 CPR"},
+    {"id":"cor15","t":"Contraloría General de la República","d":"Es un organismo autónomo que ejerce el control de la legalidad de los actos de la Administración y fiscaliza el ingreso y la inversión de los fondos del Fisco y de los demás organismos que determine la ley.","r":"Art. 98 CPR"},
+    {"id":"cor16","t":"Banco Central","d":"Existe un organismo autónomo, con patrimonio propio, de carácter técnico, denominado Banco Central, cuya composición, organización y funciones determina una ley orgánica constitucional.","r":"Art. 108 CPR"}
+  ],
+  "preguntas": [
+    {"id":"corp1","q":"¿Cuánto dura el período presidencial?","o":["Cuatro años, sin reelección inmediata","Seis años, sin reelección","Cuatro años, con una reelección inmediata","Cinco años, sin reelección"],"ok":0,"por":"Lo fija el art. 25 desde la reforma de 2005.","r":"Art. 25 CPR"},
+    {"id":"corp2","q":"¿Qué órgano declara si ha o no lugar una acusación constitucional?","o":["El Senado","La Corte Suprema","La Cámara de Diputados","El Tribunal Constitucional"],"ok":2,"por":"Es atribución exclusiva de la Cámara (art. 52); luego el Senado resuelve como jurado (art. 53).","r":"Art. 52 CPR"},
+    {"id":"corp3","q":"¿Cuántos diputados integran la Cámara?","o":["120","138","155","50"],"ok":2,"por":"La Constitución remite el número a la ley orgánica sobre votaciones populares (Ley 18.700), que fija 155 diputados.","r":"Ley 18.700"},
+    {"id":"corp4","q":"La potestad reglamentaria autónoma del Presidente se ejerce en:","o":["Todas las materias, incluidas las de ley","Las materias que no son propias del dominio legal","Solo materias tributarias","Solo en estados de excepción"],"ok":1,"por":"Así lo dispone el art. 32 N° 6.","r":"Art. 32 CPR"},
+    {"id":"corp5","q":"¿Cuántos miembros tiene el Tribunal Constitucional?","o":["Siete","Nueve","Diez","Quince"],"ok":2,"por":"Tres los designa el Presidente, cuatro el Congreso y tres la Corte Suprema.","r":"Art. 92 CPR"},
+    {"id":"corp6","q":"Un proyecto para crear un nuevo tributo solo puede iniciarse por:","o":["Moción de cualquier diputado","Mensaje del Presidente de la República","Iniciativa popular","La Contraloría"],"ok":1,"por":"Es materia de iniciativa exclusiva del Presidente según el art. 65.","r":"Art. 65 CPR"},
+    {"id":"corp7","q":"¿Qué órgano ejerce el control de legalidad de los actos de la Administración?","o":["El Consejo para la Transparencia","La Contraloría General de la República","El Senado","El Tribunal Constitucional"],"ok":1,"por":"Lo establece el art. 98, y lo ejerce, entre otras vías, con la toma de razón.","r":"Art. 98 CPR"},
+    {"id":"corp8","q":"La superintendencia directiva, correccional y económica sobre los tribunales corresponde a:","o":["El Ministerio de Justicia","La Corte Suprema","El Tribunal Constitucional","Las Cortes de Apelaciones"],"ok":1,"por":"Lo dispone el art. 82, con las excepciones que la propia Constitución señala.","r":"Art. 82 CPR"}
+  ]
+}

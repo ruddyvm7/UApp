@@ -1,0 +1,33 @@
+{
+  "ramo": "Introducción al Derecho",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"ide01","t":"Caracteres de la norma jurídica","d":"La doctrina destaca su bilateralidad (frente al obligado hay alguien facultado para exigir), heteronomía (la impone un tercero), exterioridad (regula conductas externas) y coercibilidad (puede imponerse por la fuerza).","r":"Doctrina"},
+    {"id":"ide02","t":"Derecho y moral","d":"La moral es unilateral, autónoma, interior e incoercible; el derecho es bilateral, heterónomo, exterior y coercible.","r":"Doctrina"},
+    {"id":"ide03","t":"Derecho objetivo y subjetivo","d":"El derecho objetivo es el conjunto de normas que rigen la conducta; el derecho subjetivo, la facultad que esas normas reconocen a una persona para exigir algo de otra.","r":"Doctrina"},
+    {"id":"ide04","t":"Derecho público y privado","d":"El derecho público regula la organización del Estado y sus relaciones con los particulares cuando actúa con poder; el privado, las relaciones entre particulares en un plano de igualdad.","r":"Doctrina"},
+    {"id":"ide05","t":"Fuentes formales y materiales","d":"Las fuentes formales son los modos en que se manifiesta el derecho (ley, costumbre, jurisprudencia, actos jurídicos); las materiales, los factores sociales, económicos o históricos que inspiran su contenido.","r":"Doctrina"},
+    {"id":"ide06","t":"Normas imperativas, prohibitivas y permisivas","d":"Según lo que ordenan, las normas imperativas mandan hacer algo, las prohibitivas impiden hacerlo en toda circunstancia y las permisivas facultan para actuar. El Código Civil sanciona con nulidad los actos que prohíbe la ley.","r":"Art. 10 CC"},
+    {"id":"ide07","t":"Elementos de la costumbre","d":"La costumbre jurídica requiere un elemento material, la repetición constante y uniforme de una conducta, y uno psicológico, la convicción de que esa conducta es jurídicamente obligatoria (opinio iuris).","r":"Doctrina"},
+    {"id":"ide08","t":"Efecto relativo de las sentencias","d":"Las sentencias judiciales no tienen fuerza obligatoria sino respecto de las causas en que actualmente se pronunciaren.","r":"Art. 3 CC"},
+    {"id":"ide09","t":"Promulgación y publicación","d":"La ley no obliga sino una vez promulgada en conformidad a la Constitución y publicada de acuerdo con los preceptos que siguen.","r":"Art. 6 CC"},
+    {"id":"ide10","t":"La jurisprudencia como fuente","d":"En Chile la jurisprudencia no es fuente formal general, porque las sentencias solo obligan en la causa en que se dictan; pero los fallos reiterados de los tribunales superiores orientan la interpretación de la ley.","r":"Doctrina"},
+    {"id":"ide11","t":"Elementos de interpretación de Savigny","d":"Savigny distinguió los elementos gramatical, lógico, histórico y sistemático, que deben usarse en conjunto para fijar el sentido de una norma.","r":"Doctrina"},
+    {"id":"ide12","t":"La equidad en la sentencia","d":"La sentencia definitiva debe contener la enunciación de las leyes y, en su defecto, de los principios de equidad con arreglo a los cuales se pronuncia el fallo.","r":"Art. 170 CPC"},
+    {"id":"ide13","t":"Pirámide normativa","d":"El ordenamiento se organiza jerárquicamente: la Constitución, luego las leyes y normas con rango de ley, después los reglamentos y decretos, y en la base los actos jurídicos y sentencias.","r":"Doctrina"},
+    {"id":"ide14","t":"Antinomias","d":"Son contradicciones entre normas. Se resuelven con los criterios jerárquico (la superior prevalece), cronológico (la posterior deroga a la anterior) y de especialidad (la especial prevalece sobre la general).","r":"Doctrina"},
+    {"id":"ide15","t":"Lagunas e inexcusabilidad","d":"Reclamada su intervención en forma legal y en negocios de su competencia, los tribunales no pueden excusarse de ejercer su autoridad ni aun por falta de ley que resuelva la contienda.","r":"Art. 76 CPR"},
+    {"id":"ide16","t":"Validez y eficacia","d":"Una norma es válida si fue creada conforme a las normas superiores del sistema, y eficaz si es efectivamente obedecida o aplicada.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"idep1","q":"La característica de la norma jurídica por la cual frente al obligado hay alguien facultado para exigir es la:","o":["Heteronomía","Bilateralidad","Coercibilidad","Exterioridad"],"ok":1,"por":"La moral, en cambio, es unilateral.","r":"Doctrina"},
+    {"id":"idep2","q":"La costumbre jurídica requiere, además de la repetición de una conducta:","o":["Que la apruebe un juez","La convicción de su obligatoriedad (opinio iuris)","Que conste por escrito","Que tenga más de 100 años"],"ok":1,"por":"Es su elemento psicológico.","r":"Doctrina"},
+    {"id":"idep3","q":"Los elementos gramatical, lógico, histórico y sistemático de interpretación se atribuyen a:","o":["Kelsen","Savigny","Bello","Hart"],"ok":1,"por":"Savigny los formuló en el siglo XIX.","r":"Doctrina"},
+    {"id":"idep4","q":"Si una ley especial y una general se contradicen, prevalece:","o":["Siempre la más antigua","La especial","La general","La que elija el juez libremente"],"ok":1,"por":"Es el criterio de especialidad.","r":"Doctrina"},
+    {"id":"idep5","q":"Las sentencias judiciales obligan:","o":["A todos los tribunales","Solo respecto de las causas en que se pronuncian","A toda la población","Al legislador"],"ok":1,"por":"Es el efecto relativo del art. 3.","r":"Art. 3 CC"},
+    {"id":"idep6","q":"Si no hay ley que resuelva el caso, el juez:","o":["Debe abstenerse","No puede excusarse de resolver","Debe consultar al Congreso","Debe esperar una nueva ley"],"ok":1,"por":"Es el principio de inexcusabilidad del art. 76 de la Constitución.","r":"Art. 76 CPR"},
+    {"id":"idep7","q":"Según el art. 170 N° 5 del CPC, a falta de ley el juez funda su fallo en:","o":["La costumbre extranjera","Los principios de equidad","Su opinión personal","La doctrina mayoritaria"],"ok":1,"por":"La equidad integra las lagunas legales.","r":"Art. 170 CPC"},
+    {"id":"idep8","q":"Las fuentes materiales del derecho son:","o":["La ley y la costumbre","Los factores que inspiran el contenido de las normas","Las sentencias","Los tratados"],"ok":1,"por":"Las formales son las formas en que el derecho se manifiesta.","r":"Doctrina"}
+  ]
+}
