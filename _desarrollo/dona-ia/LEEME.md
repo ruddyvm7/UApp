@@ -25,9 +25,10 @@ de IA (Res. 220/2023) y Bibliotecas (Res. 54/2009).
 
 ## Instalación en Supabase (una vez)
 
-1. **Clave de la API (la hace el responsable de la app, nunca otra persona):** en claude.ai › Settings › Billing ›
-   API credits › «Link organization»; luego, en platform.claude.com › API Keys, crear una clave. Sin medio de pago ni
-   recarga automática: así los créditos mensuales son el tope.
+1. **Clave de la API:** en claude.ai › Settings › Billing › API credits › «Link organization». En platform.claude.com,
+   la clave va en un espacio de trabajo propio («UApp») con **límite de gasto mensual** (Gastos y uso › Límites de
+   gasto). Sin medio de pago ni recarga automática. Instalada el 4 de diciembre de 2026: espacio «UApp», tope de
+   US$ 10 al mes, clave `dona-uapp-tope10`, vence el 30 de junio de 2027 (hay que renovarla antes).
 2. Supabase › Edge Functions › Secrets: secreto `ANTHROPIC_API_KEY` con esa clave.
 3. Supabase › SQL Editor: ejecutar `dona-ia.sql` y después `articulos.sql`.
 4. Supabase › Edge Functions › «Deploy a new function» › Via Editor: nombre `dona`, pegar `funcion/index.ts`,
@@ -42,5 +43,8 @@ de IA (Res. 220/2023) y Bibliotecas (Res. 54/2009).
   quien preguntó le sirvió; `citas`, qué artículos usó; `tokens_*` y `cache_*`, cuánto costó.
 - **Cambiar un reglamento:** corregir su `.txt`, correr `python3 _desarrollo/dona-ia/armar-articulos.py` y volver a
   ejecutar `articulos.sql` en Supabase. La función recarga los artículos cada 30 minutos.
-- **Costo de referencia (precios del 3 de diciembre de 2026):** con los reglamentos en caché, cerca de US$ 0,0005
-  por respuesta; la primera pregunta después de 5 minutos sin uso vuelve a guardar la caché (cerca de US$ 0,005).
+- **Costo medido el 4 de diciembre de 2026:** instrucciones y reglamentos suman 53.411 tokens. Con ellos en caché, una
+  respuesta cuesta cerca de US$ 0,0008 (unos 280 tokens de entrada y 400 de salida). La primera pregunta después de
+  5 minutos sin uso vuelve a guardar la caché: cerca de US$ 0,007. Con el tope de US$ 10 alcanzan, en el peor caso,
+  unas 1.400 respuestas al mes, y unas 12.000 si la caché se aprovecha.
+- **Instalación en producción:** 4 de diciembre de 2026. Las respuestas 1 a 12 de `dona_ia_respuestas` son pruebas.

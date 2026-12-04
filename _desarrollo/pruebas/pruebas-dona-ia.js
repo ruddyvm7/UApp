@@ -79,6 +79,8 @@ const TEL = '0f8e2c1a-3b4d-4e5f-8a9b-0c1d2e3f4a5b';
     const tu = input => ({ content: [{ type: 'tool_use', name: 'responder', input }] });
     const l1 = F.leer(tu({ estado: 'respondida', respuesta: 'Sí, con **aviso**.', citas: ['ia-08', 'pregrado-99', 'ia-08', 'ia-10'] }), porId);
     ok('Solo acepta artículos que existen, sin repetir', l1.citas.join(',') === 'ia-08,ia-10');
+    const l4 = F.leer(tu({ estado: 'respondida', respuesta: 'x', citas: ['ia-01', 'ia-07', 'ia-08', 'ia-10', 'pregrado-28'] }), porId);
+    ok('Muestra hasta 4 artículos', l4.citas.length === 4 && F.HERRAMIENTA.input_schema.properties.citas.maxItems === 4);
     ok('Quita el markdown de la respuesta', l1.respuesta === 'Sí, con aviso.');
     const l2 = F.leer(tu({ estado: 'respondida', respuesta: 'Seguro que sí.', citas: ['inventado-1'] }), porId);
     ok('Una respuesta sin artículos que la respalden se cambia por «no lo sé»', l2.estado === 'sin_base' && l2.respuesta === F.SIN_RESPALDO && !l2.citas.length);
