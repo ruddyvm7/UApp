@@ -30,7 +30,7 @@
 <!-- v2.8.2 · la letra Nunito se sirve desde el propio sitio (fuentes/, licencia OFL): sin Google Fonts, nada frena el
      primer pintado ni se le avisa a otro servidor cada vez que alguien abre la app. Fraunces, Inter y Plex Mono se quitaron -->
 <link rel="preload" href="fuentes/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app/base.css?v=7e766f2449d7">
+<link rel="stylesheet" href="app/base.css?v=890d959f5349">
 </head>
 <body>
 <link rel="stylesheet" href="app/complementos.css?v=3f51570cd653">
@@ -301,10 +301,11 @@
     <button type="button" class="legal-x" id="legalX" aria-label="Cerrar Términos y Privacidad">✕</button>
     <h2 class="serif" id="legalTit">Privacidad</h2>
     <p>UApp es una herramienta gratuita creada por el Centro de Estudiantes de Derecho Vespertino TECH. Tu avance, notas, ramos inscritos, progreso en Estudiar y RUT se guardan <b>únicamente en este teléfono</b> (en el navegador): no se envían a nuestra base de datos ni los vemos nosotros. Tu RUT sale del teléfono solo si abres la <b>solicitud de toma de carga</b>: va dentro del formulario de la Carrera. Ese formulario y el de reportes son de Microsoft y se rigen por sus propias políticas.</p>
-    <p>Para saber cuánto se usa la app, UApp anota sin tu nombre ni RUT: una <b>visita</b> por día y teléfono (con tu jornada y si la app está instalada) y qué secciones y acciones se usan. Además, Cloudflare Web Analytics cuenta las visitas sin cookies.</p>
-    <p>Las preguntas que escribes al asistente <b>Dona Tech</b> y los <b>reportes de error</b> de las tarjetas se guardan sin tu identidad (solo el texto y tu jornada) para mejorar las respuestas y el contenido. Los lee la directiva del CCEE que administra la app. Por eso te pedimos <b>no escribir datos personales</b> en el asistente ni en los reportes.</p>
+    <p>Para saber cuánto se usa la app, UApp anota sin tu nombre ni RUT: una <b>visita</b> por día y teléfono (con tu jornada y si la app está instalada) y qué secciones y acciones se usan.</p>
+    <p>Las preguntas que escribes al asistente <b>Dona Tech</b> y los <b>reportes de error</b> de las tarjetas se guardan sin tu identidad (solo el texto y tu jornada) para mejorar las respuestas y el contenido. Los lee la directiva del CCEE que administra la app. Por eso te pedimos <b>no escribir datos personales</b> en el asistente ni en los reportes; si Dona detecta un RUT, un correo o un teléfono, no guarda ni envía la pregunta.</p>
+    <p><b>Dona con IA.</b> Cuando Dona no tiene una respuesta guardada, envía tu pregunta y tu jornada a <b>Claude</b>, un modelo de inteligencia artificial de la empresa <b>Anthropic</b>, que la procesa en Estados Unidos y responde usando solo los reglamentos de la Universidad. Anthropic declara que no usa estos datos para entrenar sus modelos. La pregunta, la respuesta y si te sirvió se guardan hasta 90 días para revisar la calidad, sin tu nombre ni RUT. Para limitar cuántas preguntas se hacen al día, tu teléfono se identifica con un código al azar, y la base guarda solo un resumen de ese código que cambia cada día. Las respuestas generadas con IA llevan esa etiqueta y muestran el artículo en que se basan: revisa siempre el texto del reglamento.</p>
     <p>En el <b>modo en vivo</b> solo se envía la alternativa que eliges, junto a un código al azar de tu teléfono: nunca tu nombre. Las salas se borran al día siguiente. Un <b>desafío</b> lleva tu resultado en el enlace, no tu nombre. El <b>respaldo</b> es un archivo que queda en tu teléfono: UApp no lo recibe y no incluye tu RUT.</p>
-    <p>Dónde están los datos: avisos, evaluaciones, visitas, preguntas y salas en vivo se guardan en <b>Supabase</b>, con servidores en São Paulo (Brasil). La app se publica en GitHub Pages a través de Cloudflare y descarga dos bibliotecas desde jsDelivr: como en cualquier sitio web, esos servicios reciben la dirección IP de tu conexión al cargar la página.</p>
+    <p>Dónde están los datos: avisos, evaluaciones, visitas, preguntas, respuestas de Dona y salas en vivo se guardan en <b>Supabase</b>, con servidores en São Paulo (Brasil). La app se publica en GitHub Pages a través de Cloudflare y descarga dos bibliotecas desde jsDelivr: como en cualquier sitio web, esos servicios reciben la dirección IP de tu conexión al cargar la página.</p>
     <h2 class="serif">Términos de uso</h2>
     <p>UApp es una <b>herramienta de apoyo referencial</b> hecha por estudiantes; no es un sistema oficial de la Universidad. La información (fechas, horarios, calendario, oferta de ramos y reglamento) puede cambiar: confirma siempre con las fuentes oficiales (Registro Curricular y la Dirección de Carrera) antes de tomar decisiones. El uso de la app es de tu responsabilidad.</p>
   </div>
@@ -321,13 +322,13 @@
 <div id="chatPanel" class="chatpanel" style="display:none" role="dialog" aria-modal="true" aria-labelledby="chatTit" aria-describedby="chatSub">
   <div class="chathead">
     <h2 class="chatname serif" id="chatTit">Dona <span class="ia">Tech</span></h2>
-    <div class="chatsub" id="chatSub">Asistente de preguntas frecuentes</div>
+    <div class="chatsub" id="chatSub">Preguntas frecuentes y reglamentos de la UA</div>
     <button type="button" id="chatClose" aria-label="Cerrar Dona">✕</button>
   </div>
   <div id="chatMsgs" class="chatmsgs" role="log" aria-live="polite" aria-label="Conversación con Dona"></div>
   <div id="chatChips" class="chatchips" role="group" aria-label="Temas sugeridos"></div>
   <div class="chatinput">
-    <input id="chatIn" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu pregunta para Dona">
+    <input id="chatIn" type="text" maxlength="300" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu pregunta para Dona">
     <button type="button" id="chatSend" aria-label="Enviar pregunta">➤</button>
   </div>
 </div>
@@ -448,7 +449,7 @@
 <script src="app/horarios.js?v=b4b5827cfece"></script>
 <script src="app/pruebas.js?v=659cd5d4c465"></script>
 <script src="app/mural.js?v=5a2adc749587"></script>
-<script src="app/dona.js?v=c934b32b97ef"></script>
+<script src="app/dona.js?v=534add7ed481"></script>
 <script src="app/sw-registro.js?v=85f19586b653"></script>
 <script src="app/accesibilidad.js?v=30dbc372b0d7"></script>
 <script src="app/jornadas.js?v=6d7340650df6"></script>

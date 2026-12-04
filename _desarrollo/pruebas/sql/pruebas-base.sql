@@ -8,7 +8,7 @@
 set client_min_messages = notice;
 
 create schema prueba;
-grant usage on schema prueba to anon, authenticated;
+grant usage on schema prueba to anon, authenticated, service_role;
 
 -- ¿La instrucción funciona (espera = 'ok') o falla con ese código? 42501 = sin permiso; P0001 = tope o dato rechazado
 create function prueba.hace(nombre text, sentencia text, espera text default 'ok') returns void
@@ -40,7 +40,7 @@ begin
   else raise notice '❌ % (se esperaba «%», resultó «%»)', nombre, coalesce(esperado, 'null'), coalesce(obtenido, 'null');
   end if;
 end $$;
-grant execute on all functions in schema prueba to anon, authenticated;
+grant execute on all functions in schema prueba to anon, authenticated, service_role;
 
 -- ── Datos de prueba (inventados) ──
 insert into public.editores (email, nombre, rol) values ('editora@prueba.cl', 'Editora de prueba', 'editor');
@@ -194,6 +194,69 @@ select prueba.da('Editora: borra un archivo del depósito (como lo pide el panel
 select prueba.da('Editora: no borra archivos de otros depósitos', $q$with b as (delete from storage.objects where bucket_id = 'otro' returning 1) select count(*)::text from b$q$, '0');
 select prueba.hace('Editora: borra un aviso', $q$delete from public.avisos where titulo = 'Aviso nuevo'$q$);
 select prueba.da('Editora: el aviso borrado ya no está', $q$select count(*)::text from public.avisos where titulo = 'Aviso nuevo'$q$, '0');
+
+-- ══ Dona con IA (v2.10) ══
+-- La app no toca nada de esto: solo la función «dona» de Supabase, que entra con la clave secreta (service_role)
+reset role;
+select set_config('request.jwt.claims', '{"role":"anon"}', false);
+set role anon;
+select prueba.hace('Dona con IA · visitante: no lee los artículos directo', 'select * from public.dona_articulos', '42501');
+select prueba.hace('Dona con IA · visitante: no lee las respuestas guardadas', 'select * from public.dona_ia_respuestas', '42501');
+select prueba.hace('Dona con IA · visitante: no cambia los topes', 'update public.dona_ia_config set tope_dia = 5000', '42501');
+select prueba.hace('Dona con IA · visitante: no llama a la función de topes', $q$select * from public.dona_ia_permitir(repeat('a', 64))$q$, '42501');
+select prueba.hace('Dona con IA · visitante: no guarda respuestas', $q$select * from public.dona_ia_guardar('¿pregunta?', 'tech', 'respondida', 'x', '{}', 1, 'm', 1, 1, 0, 0, null)$q$, '42501');
+reset role;
+select set_config('request.jwt.claims', '{"role":"authenticated","email":"editora@prueba.cl"}', false);
+set role authenticated;
+select prueba.hace('Dona con IA · editora: tampoco lee las respuestas desde la API', 'select * from public.dona_ia_respuestas', '42501');
+reset role;
+select set_config('request.jwt.claims', '{"role":"service_role"}', false);
+set role service_role;
+select prueba.da('Dona con IA · función: recibe los 210 artículos', 'select count(*)::text from public.dona_ia_articulos()', '210');
+select prueba.da('Dona con IA · función: los artículos llegan siempre en el mismo orden',
+  $q$select string_agg(id, ',') from (select id from public.dona_ia_articulos() limit 3) a$q$, 'pregrado-01,pregrado-02,pregrado-03');
+select prueba.da('Dona con IA · el artículo 21 del Reglamento del Estudiante es el de la Res. 283/2024 (TECH: 50% presencial)',
+  $q$select (texto like '%vespertinos TECH deberán cumplir con una asistencia mínima presencial en aula del 50%%')::text from public.dona_ia_articulos() where id = 'pregrado-21'$q$, 'true');
+select prueba.da('Dona con IA · función: un teléfono nuevo puede preguntar', $q$select permitido::text from public.dona_ia_permitir(repeat('a', 64))$q$, 'true');
+select prueba.hace('Dona con IA · función: un teléfono que no es un resumen SHA-256 se rechaza', $q$select * from public.dona_ia_permitir('mi-telefono')$q$, 'P0001');
+reset role;
+update public.dona_ia_config set tope_telefono = 3, tope_dia = 5;
+set role service_role;
+select prueba.da('Dona con IA · topes: la 2ª y 3ª pregunta del teléfono pasan',
+  $q$select string_agg(p::text, ',') from (select (public.dona_ia_permitir(repeat('a', 64))).permitido p from generate_series(1, 2)) x$q$, 'true,true');
+select prueba.da('Dona con IA · topes: la 4ª pregunta del mismo teléfono en el día se rechaza',
+  $q$select (r).motivo from (select public.dona_ia_permitir(repeat('a', 64)) r) x$q$, 'tope_telefono');
+select prueba.da('Dona con IA · topes: otros teléfonos siguen hasta el tope del día (5) y la 6ª se rechaza',
+  $q$select string_agg(coalesce((r).motivo, 'ok'), ',') from (select public.dona_ia_permitir(repeat('b', 64)) r union all select public.dona_ia_permitir(repeat('c', 64)) union all select public.dona_ia_permitir(repeat('c', 64))) x$q$, 'ok,ok,tope_dia');
+reset role;
+update public.dona_ia_config set activa = false;
+set role service_role;
+select prueba.da('Dona con IA · interruptor: apagada no deja preguntar', $q$select (r).motivo from (select public.dona_ia_permitir(repeat('d', 64)) r) x$q$, 'apagada');
+reset role;
+update public.dona_ia_config set activa = true, tope_telefono = 20, tope_dia = 400;
+select prueba.da('Dona con IA · el conteo no guarda el teléfono ni la IP: solo «total» y resúmenes de 64 letras',
+  $q$select count(*)::text from public.dona_ia_uso where clave <> 'total' and clave !~ '^[0-9a-f]{64}$'$q$, '0');
+set role service_role;
+do $$
+declare r record; ok boolean;
+begin
+  select * into r from public.dona_ia_guardar('¿Puedo usar ChatGPT en una prueba?', 'tech', 'respondida', 'Respuesta de prueba',
+                                              array['ia-08', 'ia-10'], 1200, 'claude-haiku-5-5', 900, 120, 30000, 0, null);
+  if r.id is not null and r.token is not null then raise notice '✅ Dona con IA · función: guarda la pregunta y devuelve número y clave';
+  else raise notice '❌ Dona con IA · función: no devolvió número y clave'; end if;
+  ok := public.dona_ia_valorar(r.id, gen_random_uuid(), true);
+  if not ok then raise notice '✅ Dona con IA · valorar: sin la clave de quien preguntó no se valora';
+  else raise notice '❌ Dona con IA · valorar: se valoró con otra clave'; end if;
+  ok := public.dona_ia_valorar(r.id, r.token, false);
+  if ok then raise notice '✅ Dona con IA · valorar: con su clave, quien preguntó marca si le sirvió';
+  else raise notice '❌ Dona con IA · valorar: no se pudo valorar con la clave correcta'; end if;
+exception when others then raise notice '❌ Dona con IA · guardar y valorar falló (% %)', sqlstate, sqlerrm;
+end $$;
+select prueba.hace('Dona con IA · guardar: un estado desconocido se rechaza',
+  $q$select * from public.dona_ia_guardar('¿pregunta?', 'tech', 'inventado', 'x', '{}', 1, 'm', 1, 1, 0, 0, null)$q$, '23514');
+reset role;
+select prueba.da('Dona con IA · la limpieza diaria está programada', $q$select schedule from cron.job where jobname = 'uapp-dona-limpieza'$q$, '23 7 * * *');
+select prueba.hace('Dona con IA · la limpieza diaria funciona', (select command from cron.job where jobname = 'uapp-dona-limpieza'));
 
 -- ══ Estructura ══
 reset role;

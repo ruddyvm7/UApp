@@ -33,6 +33,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `.github/workflows/pruebas.yml` | Integración continua: en cada cambio, GitHub revisa versiones, corre todas las pruebas de la app y prueba la base en un PostgreSQL 17. |
 | `.github/workflows/respaldo.yml` | Cada día corre `respaldo.sh` y guarda el archivo cifrado 35 días en la ejecución (Actions › Respaldo › Artifacts). Necesita las claves secretas `SUPABASE_DB_URL` y `RESPALDO_CLAVE`. |
 | `.github/workflows/monitoreo.yml` | Cada hora corre `monitoreo.sh`; si algo falla dos veces seguidas abre un aviso («issue») en el repositorio y lo cierra solo cuando vuelve. GitHub pausa las tareas programadas tras 60 días sin cambios en el repositorio: basta un commit para reactivarlas. |
+| `_desarrollo/dona-ia/` | Dona con IA (v2.10): los seis reglamentos por artículo, las tablas y funciones de Supabase y la función «dona» que llama a Claude. Instalación y mantención en `_desarrollo/dona-ia/LEEME.md`. |
 | `_desarrollo/pruebas/` | Pruebas automáticas (ver más abajo). |
 
 ## Cómo llega la app al teléfono
@@ -106,6 +107,7 @@ Nada de esto viaja a Supabase: queda solo en el teléfono del estudiante (`local
 | `uapp_estudio_v1` | Estudiar: estado de cada tarjeta (`c`), actividad por día (`h`), rondas de preguntas (`p`), nuevas por día (`n`), ajustes (`cfg`), registro de respuestas (`r`) y errores reportados (`rep`). Al cargarse se revisa campo por campo (`sanear()` en `estudiar.js`): lo que no tiene la forma esperada se descarta. |
 | `evdet_v1_<jornada>` | Copia de las evaluaciones publicadas (hora y sala), para verlas sin conexión. |
 | `visita_v1` | Último día en que se contó la visita (contador anónimo). |
+| `dona_tel_v1` | Código al azar del teléfono para el tope diario de Dona con IA. No va en el respaldo; la base guarda solo un resumen que cambia cada día. |
 
 Hay otras claves menores (preferencias y avisos ya vistos); para verlas todas, buscar `localStorage` en el código.
 Cachés del navegador: `uapp-v7` (la app y la letra; `uapp-v5` hasta la v2.8 y `uapp-v6` en la v2.8.1) y `uapp-recursos` (archivos con versión, como `datos/tech.js`, y mazos de Estudiar).
@@ -131,6 +133,7 @@ ya con los ajustes de `seguridad-v282.sql`:
 | `evaluaciones` | Lee todas | Lee y edita (permisos arreglados el 30 de octubre con `permisos-evaluaciones.sql`) |
 | `editores` | Nada | Cada editor ve solo su fila |
 | `vivo_salas`, `vivo_respuestas` | Nada directo: solo las funciones `vivo_*` (con topes desde la v2.8.1) | — |
+| `dona_articulos`, `dona_ia_config`, `dona_ia_uso`, `dona_ia_respuestas` | Nada: solo la función «dona» de Supabase, con la clave secreta, a través de las funciones `dona_ia_*` | — (se revisan en el panel de Supabase) |
 | Depósito `documentos` | Lee los archivos públicos | Sube PDF, Office e imágenes (sin HTML ni SVG desde `seguridad-v281.sql`); desde `seguridad-v282.sql` también los ve y los borra |
 
 Una tabla nueva necesita las dos cosas: sus políticas **y** su `grant` a `anon`/`authenticated`, solo con lo que la app

@@ -51,7 +51,7 @@ async function dona(doc,q){ doc.getElementById('abrirDona').click(); await sleep
   const n0=doc.querySelectorAll('#chatMsgs .cmsg').length;
   g.querySelector('.guia-q').click(); await sleep(700);
   const ms=[...doc.querySelectorAll('#chatMsgs .cmsg')];
-  ok('  tocar una pregunta abre Dona y la responde', vis(doc.getElementById('chatPanel')) && ms.length>=n0+2 && /asistencia/i.test(T(ms[ms.length-2])) && /70%/.test(T(ms[ms.length-1])));
+  ok('  tocar una pregunta abre Dona y la responde', vis(doc.getElementById('chatPanel')) && ms.length>=n0+2 && /asistencia/i.test(T(ms[ms.length-2])) && /50%/.test(T(ms[ms.length-1])));
   /* ═══ Diurno: la fuente del régimen semestral ═══ */
   d=abrir("https://miuapp.cl/?derechodiurno",[2026,9,5,10,0]); w=d.window; doc=w.document; await sleep(1200);
   m=await dona(doc,'¿Cuánta asistencia necesito?');

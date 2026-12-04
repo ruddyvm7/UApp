@@ -2,7 +2,8 @@
 # UApp · Pruebas de la base de datos (v2.8.2)
 # Arma una base vacía con lo mínimo de Supabase (supabase-simulado.sql), le carga _desarrollo/esquema.sql y:
 #   1. la vuelve a exportar con exportar-esquema.sql y compara: esquema.sql describe toda la base, sin piezas sueltas;
-#   2. le aplica los ajustes de seguridad (seguridad-v*.sql) y corre pruebas-base.sql con cada rol de la API.
+#   2. le aplica los ajustes de seguridad (seguridad-v*.sql) y Dona con IA (dona-ia/), y corre pruebas-base.sql
+#      con cada rol de la API.
 # Necesita PostgreSQL 16 o más nuevo y un usuario con permisos de administrador (crea y borra la base «uapp_prueba»).
 # La integración continua (.github/workflows/pruebas.yml) usa PostgreSQL 17, como Supabase. En un computador:
 #   PGHOST=localhost PGUSER=postgres PGPASSWORD=… bash _desarrollo/pruebas/sql/correr.sh
@@ -37,6 +38,13 @@ fi
 
 for f in "$des"/seguridad-v*.sql; do
   if filtro < "$f" | cargar 2>&1; then echo "✅ $(basename "$f") se aplica sin errores"
+  else echo "❌ $(basename "$f") falló"; mal=$((mal + 1)); fi
+done
+
+# Dona con IA (v2.10): sus permisos para la clave secreta (service_role) no salen en la exportación, así que se
+# vuelve a ejecutar su archivo (no borra nada) y se cargan los artículos, que las pruebas revisan
+for f in "$des/dona-ia/dona-ia.sql" "$des/dona-ia/articulos.sql"; do
+  if cargar -f "$f" 2>&1; then echo "✅ $(basename "$f") se aplica sin errores"
   else echo "❌ $(basename "$f") falló"; mal=$((mal + 1)); fi
 done
 

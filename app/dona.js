@@ -50,7 +50,7 @@
    // Reglamento General del Estudiante de Pregrado
    {c:"📖 Reglamento",q:"¿Con qué nota apruebo un ramo?",k:"nota aprobar aprobacion minima cuatro paso aprueba calificacion aprobar ramo",a:"La nota mínima de aprobación es <b>4,0</b> (las notas van de 1,0 a 7,0). Para obtener un 4,0 se exige un nivel de logro mínimo del <b>60%</b>. El syllabus puede pedir una nota de aprobación más alta."},
    {c:"📖 Reglamento",q:"¿Qué es el examen de repetición y cuándo lo puedo dar?",k:"examen repeticion recuperativo segunda oportunidad reprobado 3.5 promedio recuperar",a:"Si en un ramo <b>teórico</b> tu promedio final queda <b>entre 3,5 y 3,9</b> y cumpliste la asistencia, puedes rendir el <b>examen de repetición</b> (en las fechas del calendario). Si obtienes 4,0 o más, tu nota final será 4,0; si no, mantienes la nota que tenías."},
-   {c:"📖 Reglamento",q:"¿Cuánta asistencia necesito?",k:"asistencia minima faltar inasistencia porcentaje asistir cuanta falta",a:"Asistencia mínima: <b>70% en primer año</b> y <b>60% en cursos superiores</b>. En componentes prácticos (talleres, laboratorios) es 100%. En vespertino TECH cuenta tu participación remota sincrónica o presencial.",j:"tech"},
+   {c:"📖 Reglamento",q:"¿Cuánta asistencia necesito?",k:"asistencia minima faltar inasistencia porcentaje asistir cuanta falta",a:"En Vespertino TECH debes asistir <b>presencialmente en aula al 50%</b> de las actividades teóricas de cada asignatura, y al <b>100%</b> en talleres, laboratorios o prácticas (art. 21, texto de la Res. de Rectoría N°283/2024, vigente desde 2025). El syllabus puede fijar otras formas de verificar tu participación.",j:"tech"},
    {c:"📖 Reglamento",q:"¿Cómo se calcula la nota final del ramo?",k:"nota final calculo ponderacion porcentaje acumulativa evaluaciones promedio ponderado como se calcula",a:"En ramos trimestrales: <b>2 evaluaciones regulares = 70%</b> y <b>1 evaluación acumulativa</b> (foros, quiz, trabajos) <b>= 30%</b>. La nota final es ese promedio ponderado, salvo que el syllabus indique otro sistema.",j:"tech"},
    {c:"📖 Reglamento",q:"¿Qué pasa si falto a una prueba?",k:"falto falte no asisti prueba evaluacion ausente justificar uno ausencia",a:"Si no asistes a una evaluación, se califica con <b>1,0</b> (lo mismo si hay copia o fraude). Si tuviste una causa justificada, debes presentar la solicitud de excepción en la Dirección de Carrera dentro de los plazos."},
    {c:"📖 Reglamento",q:"¿Cuándo me entregan las notas y cómo pido recorrección?",k:"notas plazo entrega recorreccion revision recorregir reclamar dias publican",a:"El docente informa la nota en un máximo de <b>10 días corridos</b> tras la evaluación. Desde que se publica, tienes <b>3 días corridos</b> para pedirle la revisión de tu evaluación."},
@@ -85,7 +85,7 @@
    {c:"📖 Reglamento",q:"¿Cuántas veces puedo reprobar un ramo antes de que me eliminen?",k:"reprobar reprobado veces eliminan eliminacion elimina tres oportunidades cuantas",a:"Puedes cursar una asignatura hasta <b>3 veces</b>. Te eliminan de la carrera si (art. 44):<br>• repruebas <b>3 veces la misma asignatura</b>, o<br>• repruebas el <b>50% de las asignaturas cursadas al término del 6º nivel</b> (régimen semestral).<br>Si te eliminan, puedes pedir continuación de estudios a la Comisión de Gracia de Sede dentro de los plazos del calendario académico.",j:"sem"},
    {c:"📖 Reglamento",q:"¿Cuántos niveles puedo tomar al mismo tiempo?",k:"niveles nivel simultaneo mismo tiempo cuantos tomar inscribir distintos consecutivos",a:"En régimen <b>semestral</b> el reglamento permite inscribir asignaturas de <b>hasta 3 niveles distintos y consecutivos</b> (art. 17), partiendo del nivel más bajo que tengas pendiente y cumpliendo los prerrequisitos. La Dirección de Carrera interpreta ese rango para <b>recuperar lo pendiente</b>, no para adelantar niveles superiores. Excepcionalmente puedes pedir a la Dirección de Carrera cursar hasta <b>36 créditos semestrales</b> o ramos de niveles superiores, con causa grave justificada.",j:"sem"},
    {c:"📖 Reglamento",q:"¿Puedo bajar mi carga académica si me enfermo?",k:"bajar disminuir carga academica enfermo enfermedad reducir menos ramos",a:"Sí. Por enfermedad certificada u otra causa grave puedes solicitar al Director de Carrera disminuir tu carga <b>hasta en un 50%</b>, a más tardar <b>6 semanas antes del término del semestre</b> (art. 16).",j:"sem"},
-   {c:"📖 Reglamento",q:"¿Cuánta asistencia necesito?",k:"asistencia asistir faltas porcentaje minima minimo cuanta necesito",a:"Asistencia mínima: <b>70% en primer año</b> y <b>60% en cursos superiores</b> (art. 21). En componentes prácticos —talleres, laboratorios, prácticas— la asistencia exigida es del <b>100%</b>. El syllabus de cada ramo puede fijar un porcentaje distinto.",j:"sem"},
+   {c:"📖 Reglamento",q:"¿Cuánta asistencia necesito?",k:"asistencia asistir faltas porcentaje minima minimo cuanta necesito",a:"En los programas diurnos la asistencia mínima es <b>70% en primer año</b> y <b>60% en cursos superiores</b>, y del <b>100%</b> en componentes prácticos como talleres, laboratorios o prácticas (art. 21, texto de la Res. de Rectoría N°283/2024). El syllabus puede fijar otras formas de verificar tu participación; si estudias en Vespertino Regular, confírmalo en el syllabus o en la Dirección de Carrera.",j:"sem"},
    {c:"👤 Autoridades",q:"Tengo un problema con un profesor o un ramo, ¿a quién acudo?",k:"problema profesor docente ramo conflicto reclamo queja acudo quien hablar",a:"Primero conversa con el <b>docente</b>. Si no se resuelve, acude a la <b>Secretaría académica</b> o a la <b>Dirección de Carrera de Derecho</b>, que es la instancia que resuelve estas situaciones.",j:"sem"}
   ];
 
@@ -111,8 +111,18 @@
   }
   function faqVisible(){ var j=jActual(); return FAQ.filter(function(f){ return faqAplica(f,j); }); }
 
+  function palabras(q){ return norm(q).split(" ").filter(w=>w.length>2 && STOP.indexOf(w)<0); }
+  function calza(w,k){ return k===w||(w.length>=4&&k.indexOf(w)===0)||(k.length>=4&&w.indexOf(k)===0); }
+  /* v2.10 · ¿La respuesta guardada calza con toda la pregunta? (dos palabras clave, o todas si es una sola).
+     Si no, y hay conexión, Dona busca en los reglamentos con IA en vez de responder algo parecido. */
+  function calceSeguro(q,f){
+    const words=palabras(q); if(!words.length) return true;
+    const keys=norm(f.k).split(" ").filter(k=>k.length>2);
+    const fuertes=words.filter(w=>keys.some(k=>calza(w,k))).length;
+    return fuertes>=2 || fuertes===words.length;
+  }
   function bestFaq(q,lista){
-    const words=norm(q).split(" ").filter(w=>w.length>2 && STOP.indexOf(w)<0);
+    const words=palabras(q);
     if(!words.length) return null;
     let best=null,bs=0,bfuerte=0;
     (lista||faqVisible()).forEach(f=>{
@@ -120,7 +130,7 @@
       let sc=0, fuertes=0;
       words.forEach(w=>{
         /* coincidencia fuerte: la palabra calza con una palabra clave del tema */
-        if(keys.some(k=>k===w||(w.length>=4&&k.indexOf(w)===0)||(k.length>=4&&w.indexOf(k)===0))){ sc+=1; fuertes++; return; }
+        if(keys.some(k=>calza(w,k))){ sc+=1; fuertes++; return; }
         /* coincidencia débil: la palabra aparece dentro del texto de la pregunta tipo */
         if(w.length>=5 && qn.indexOf(w)>=0) sc+=0.4;
       });
@@ -153,8 +163,23 @@
       },function(e){ if(window.console)console.warn("[UApp] Error de red al registrar la consulta:",e&&e.message); });
     }catch(e){}
   }
+  function responderComoSiempre(f,otra){
+    if(f){ addMsg(f.a+(window.__fuenteDona?window.__fuenteDona(f):''),'bot'); }
+    else if(otra){ addMsg("Esa información todavía no la tengo cargada para tu jornada 🙏. Lo que sé de ese tema corresponde a otro régimen de estudios y no quiero darte un dato que no te sirva.<br>Puedes revisarlo en el <b>calendario académico oficial</b> de la Universidad, o consultarlo en <b>Registro Curricular</b> o en la <b>Secretaría académica</b>.",'bot'); }
+    else { addMsg("No encontré una respuesta exacta 🙈. Prueba tocando un tema aquí abajo, o escríbenos al Instagram <b>@ccee.derechouatco</b> o al correo <b>cceedereua@gmail.com</b>.",'bot'); }
+  }
+  /* v2.10 · Un RUT, un correo o un teléfono no se guardan ni se envían a nadie */
+  function datosPersonales(t){
+    const s=String(t||"");
+    if(/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/.test(s)) return "tu RUT";
+    if(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(s)) return "un correo";
+    if(/(?:\+?56[\s-]?)?\b9[\s-]?\d{4}[\s-]?\d{4}\b/.test(s)) return "un teléfono";
+    return null;
+  }
   function ask(t,esChip){t=(t||"").trim();if(!t)return;addMsg(esc(t),'user');inp.value='';
     if(typeof logInteraccion==="function")logInteraccion("dona",esChip?"tocar tema":"preguntar");
+    const pd=esChip?null:datosPersonales(t);
+    if(pd){ setTimeout(()=>addMsg("Para cuidar tu privacidad no guardé ni envié tu pregunta: trae "+pd+". Escríbela de nuevo sin ese dato y te respondo 🙂",'bot'),300); return; }
     const j=jActual();
     const f=bestFaq(t);
     /* Si no calzó nada de su jornada, revisamos si la duda existe pero está
@@ -164,13 +189,74 @@
       const ajenas=FAQ.filter(function(x){ return !faqAplica(x,j); });
       otra=bestFaq(t,ajenas);
     }
+    if(!esChip && iaDisponible() && (!f || !calceSeguro(t,f))){ preguntarIA(t,j,f,otra); return; }
     if(!esChip)logConsulta(t,!!f,f?f.c:(otra?otra.c:null));
-    setTimeout(()=>{
-      if(f){ addMsg(f.a+(window.__fuenteDona?window.__fuenteDona(f):''),'bot'); }
-      else if(otra){ addMsg("Esa información todavía no la tengo cargada para tu jornada 🙏. Lo que sé de ese tema corresponde a otro régimen de estudios y no quiero darte un dato que no te sirva.<br>Puedes revisarlo en el <b>calendario académico oficial</b> de la Universidad, o consultarlo en <b>Registro Curricular</b> o en la <b>Secretaría académica</b>.",'bot'); }
-      else { addMsg("No encontré una respuesta exacta 🙈. Prueba tocando un tema aquí abajo, o escríbenos al Instagram <b>@ccee.derechouatco</b> o al correo <b>cceedereua@gmail.com</b>.",'bot'); }
-    },300);}
-  function openChat(){panel.style.display='flex';fab.style.display='none';if(!greeted){greeted=true;addMsg("¡Hola! 👋 Soy <b>Dona</b>, el asistente de la carrera de Derecho. Pregúntame sobre fechas, inscripción de ramos, reglamento, apoyo, servicios o contactos. Toca un tema o escribe tu duda.<br><span class=\"cnota\">Guardamos las preguntas de forma anónima para mejorar las respuestas. No escribas datos personales.</span>",'bot');showCats();}setTimeout(()=>inp.focus(),100);}
+    setTimeout(()=>responderComoSiempre(f,otra),300);}
+
+  /* ===== v2.10 · Dona con IA =====
+     Cuando ninguna respuesta guardada calza bien, Dona le pregunta a la función «dona» de Supabase. Esa función
+     responde con Claude (Anthropic) usando solo seis reglamentos de la UA y devuelve el texto literal de cada
+     artículo citado, sacado de la base. Sin conexión, con el tope del día o si algo falla, Dona responde como siempre.
+     El teléfono se identifica con un código al azar (solo para el tope diario; la base guarda un resumen que cambia
+     cada día). La clave de la API vive en Supabase, nunca en la app. */
+  function iaDisponible(){
+    try{ return typeof fetch==="function" && typeof SB_URL==="string" && !(typeof ES_PRUEBA!=="undefined"&&ES_PRUEBA) && navigator.onLine!==false; }
+    catch(e){ return false; }
+  }
+  function telefonoIA(){
+    let v=null; try{ v=localStorage.getItem("dona_tel_v1"); }catch(e){}
+    if(!v||!/^[0-9a-f-]{36}$/.test(v)){
+      v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g,function(){return (Math.random()*16|0).toString(16);});
+      try{ localStorage.setItem("dona_tel_v1",v); }catch(e){}
+    }
+    return v;
+  }
+  function llamarIA(datos){
+    const ctrl=(typeof AbortController==="function")?new AbortController():null;
+    const reloj=ctrl?setTimeout(function(){ ctrl.abort(); },30000):null;
+    return fetch(SB_URL+"/functions/v1/dona",{method:"POST",headers:{"content-type":"application/json","apikey":SB_KEY},body:JSON.stringify(datos),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ return r.json().catch(function(){ return {estado:"error"}; }); })
+      .finally(function(){ if(reloj) clearTimeout(reloj); });
+  }
+  function htmlIA(d){
+    let h='<div class="ia-txt">'+esc(d.respuesta||"").replace(/\n/g,"<br>")+'</div>';
+    if(d.contacto) h+='<div class="ia-contacto">📬 '+esc(d.contacto)+'</div>';
+    (d.citas||[]).forEach(function(c){
+      h+='<details class="ia-art"><summary>Art. '+esc(c.articulo)+' · '+esc(c.nombre)+'</summary>'+
+         '<div class="ia-norma">'+esc(c.norma)+(c.seccion?' · '+esc(c.seccion):'')+'</div>'+
+         '<div class="ia-literal">'+esc(c.texto)+'</div>'+(c.nota?'<div class="ia-norma">'+esc(c.nota)+'</div>':'')+'</details>';
+    });
+    h+='<div class="ia-etq">✨ Generada con IA a partir de los reglamentos de la UA. Revisa el artículo citado.</div>';
+    if(d.id&&d.token) h+='<div class="ia-util" data-id="'+esc(d.id)+'" data-token="'+esc(d.token)+'">¿Te sirvió? <button type="button" data-u="1" aria-label="Sí, me sirvió">👍</button> <button type="button" data-u="0" aria-label="No me sirvió">👎</button></div>';
+    return h;
+  }
+  function preguntarIA(t,j,f,otra){
+    const espera=document.createElement('div'); espera.className='cmsg bot ia-espera'; espera.setAttribute('aria-label','Dona está buscando en los reglamentos');
+    espera.innerHTML='Buscando en los reglamentos<span class="ia-pts"><span>.</span><span>.</span><span>.</span></span>';
+    msgs.appendChild(espera); msgs.scrollTop=msgs.scrollHeight;
+    if(typeof logInteraccion==="function")logInteraccion("dona","preguntar con IA");
+    llamarIA({pregunta:t.slice(0,300),jornada:j,telefono:telefonoIA()}).catch(function(){ return {estado:"error"}; }).then(function(d){
+      espera.remove();
+      const e=d&&d.estado;
+      if(e==="respondida"||e==="sin_base"||e==="fuera_de_tema"){
+        logConsulta(t,e==="respondida","IA");
+        const m=document.createElement('div'); m.className='cmsg bot ia'; m.innerHTML=htmlIA(d); msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight;
+        return;
+      }
+      if(e==="datos_personales"){ addMsg("Para cuidar tu privacidad no envié tu pregunta: parece traer datos personales. Escríbela de nuevo sin ellos 🙂",'bot'); return; }
+      logConsulta(t,!!f,f?f.c:(otra?otra.c:null));
+      if(e==="limite") addMsg("Por hoy ya usaste las preguntas con IA de este teléfono. Te respondo con lo que tengo guardado:",'bot');
+      responderComoSiempre(f,otra);
+    });
+  }
+  /* «¿Te sirvió?»: se marca la respuesta guardada; no envía nada más */
+  msgs.addEventListener('click',function(ev){
+    const b=ev.target.closest&&ev.target.closest('.ia-util button'); if(!b) return;
+    const box=b.parentNode, id=Number(box.getAttribute('data-id')), token=box.getAttribute('data-token');
+    box.textContent=b.getAttribute('data-u')==="1"?"¡Gracias! 🙌":"Gracias. Revisaremos esta respuesta 🙏";
+    if(iaDisponible()) llamarIA({accion:"valorar",id:id,token:token,util:b.getAttribute('data-u')==="1"}).catch(function(){});
+  });
+  function openChat(){panel.style.display='flex';fab.style.display='none';if(!greeted){greeted=true;addMsg("¡Hola! 👋 Soy <b>Dona</b>, el asistente de la carrera de Derecho. Pregúntame sobre fechas, inscripción de ramos, reglamento, apoyo, servicios o contactos. Si no tengo la respuesta guardada, la busco en los reglamentos de la UA con IA.<br><span class=\"cnota\">Guardamos las preguntas sin tus datos para mejorar las respuestas; las que respondo con IA las procesa Anthropic. No escribas datos personales.</span>",'bot');showCats();}setTimeout(()=>inp.focus(),100);}
   function closeChat(){panel.style.display='none';fab.style.display='flex';uappDialogo.cerrado(panel);}
   fab.onclick=function(){ openChat(); uappDialogo.abrir(panel,panel,closeChat,inp); }; closeb.onclick=closeChat;
   sendb.onclick=()=>ask(inp.value);
