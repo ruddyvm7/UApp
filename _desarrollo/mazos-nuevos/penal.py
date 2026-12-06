@@ -1,4 +1,4 @@
-from base import T, P, guardar, NOTA_LEY
+from base import T, P, guardar, NOTA_LEY, NOTA_APUNTES
 
 guardar("teoria-delito", "Teoría del Delito", NOTA_LEY, [
   T("tde01", "Concepto legal de delito", "Es delito toda acción u omisión voluntaria penada por la ley.", "Art. 1 CP"),

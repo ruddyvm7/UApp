@@ -1,4 +1,4 @@
-from base import T, P, guardar, NOTA_LEY
+from base import T, P, guardar, NOTA_LEY, NOTA_APUNTES
 
 guardar("administrativo-1", "Derecho Administrativo I", NOTA_LEY, [
   T("da101", "Finalidad de la Administración", "La Administración del Estado está al servicio de la persona humana; su finalidad es promover el bien común atendiendo las necesidades públicas en forma continua y permanente.", "Art. 3 Ley 18.575"),

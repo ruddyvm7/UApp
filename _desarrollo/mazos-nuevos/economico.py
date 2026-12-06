@@ -1,4 +1,4 @@
-from base import T, P, guardar, NOTA_LEY, NOTA_DOC
+from base import T, P, guardar, NOTA_LEY, NOTA_DOC, NOTA_APUNTES
 
 guardar("introduccion-economia", "Introducción a la Economía", NOTA_DOC, [
   T("iec01", "Escasez", "Es el problema económico básico: las necesidades humanas son ilimitadas y los recursos para satisfacerlas, limitados. Por eso hay que elegir.", "Doctrina"),

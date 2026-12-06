@@ -1,4 +1,4 @@
-from base import T, P, guardar, NOTA_LEY, NOTA_DOC
+from base import T, P, guardar, NOTA_LEY, NOTA_DOC, NOTA_APUNTES
 
 guardar("historia-derecho", "Historia del Derecho", NOTA_DOC, [
   T("hde01", "Ley de las XII Tablas", "Fue la primera codificación escrita del derecho romano (hacia 451-450 a. C.), redactada por los decenviros para dar certeza al derecho frente a la interpretación de los patricios.", "Historia del derecho"),
