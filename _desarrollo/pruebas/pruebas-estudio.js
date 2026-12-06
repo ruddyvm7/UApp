@@ -25,8 +25,8 @@ const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !
   ok('  «Iuris Lab» abre su sección y queda marcada', vis(doc.getElementById('estudio')) && doc.querySelector('.tabbar .tab.active').dataset.tab==='estudio');
   ok('  con su cabecera «Bienvenido a tu laboratorio de Derecho»', /Bienvenido a tu laboratorio de Derecho/.test(T(doc.querySelector('#estudio .es-cab'))) && T(doc.querySelector('#estudio .es-cab-h1'))==='Iuris Lab');
   const tiles=[...doc.querySelectorAll('#estudioApp .es-lin')], nombres=tiles.map(b=>T(b.querySelector('b')));
-  ok('Estudiar parte con un botón por línea: '+nombres.join(', '), nombres.join('|')==='Civil|Procesal|Constitucional|Penal|Comercial|Laboral|Administrativo|Económico y tributario|Historia y fundamentos' && !doc.querySelector('#estudioApp .es-ramo'));
-  ok('  las 9 líneas tienen material (Civil: 9 ramos · 1.289 tarjetas) y ninguna dice «Próximamente»', /^9 ramos · 1\.289 tarjetas$/.test(T(tiles[0].querySelector('small'))) && /^8 ramos/.test(T(tiles[1].querySelector('small'))) && tiles.every(b=>!b.classList.contains('pronto')&&!/Próximamente/.test(T(b))));
+  ok('Estudiar parte con un botón por línea: '+nombres.join(', '), nombres.join('|')==='Civil|Procesal|Constitucional|Penal|Comercial|Laboral|Administrativo|Económico y tributario|Historia y fundamentos|Optativos' && !doc.querySelector('#estudioApp .es-ramo'));
+  ok('  las 10 líneas tienen material (Civil: 9 ramos · 1.289 tarjetas) y ninguna dice «Próximamente»', /^9 ramos · 1\.289 tarjetas$/.test(T(tiles[0].querySelector('small'))) && /^8 ramos/.test(T(tiles[1].querySelector('small'))) && tiles.every(b=>!b.classList.contains('pronto')&&!/Próximamente/.test(T(b))));
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(100);
   const civ=doc.querySelector('#estudioApp .es-lista'), ramosCiv=[...civ.querySelectorAll('button.es-ramo b')].map(T);
   ok('  la línea civil abre con sus 9 ramos en orden de malla, todos disponibles', T(doc.querySelector('#estudioApp h1'))==='Línea civil' && civ.children.length===9 && ramosCiv.length===9 && !civ.querySelector('.pronto') && /Nivel 2 ·/.test(T(civ.querySelector('small'))));

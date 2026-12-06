@@ -43,7 +43,7 @@ function correcta(w){ const S=w.__estudio.sesion(), it=S.cola[S.i], q=S.pregs.fi
   const forms=[...doc.querySelectorAll('#estudioApp .es-form b')].map(T);
   ok('La portada parte con las fórmulas: '+forms.join(' · '), forms.join('|')==='Tarjetas|Preguntas|Artículos|Simulacro|Rosco Nuevo|Tres vidas Nuevo|Desafío|Sala en vivo');
   ok('  después viene el ranking del mes, con el primero y sus puntos', /Ranking de diciembre/.test(T(doc.querySelector('.es-rank'))) && /1\s*La Kelseniana\s*320/.test(T(doc.querySelector('.es-rank-top'))));
-  ok('  y al final se puede entrar por línea, como antes', /O entra por línea/.test(T(app(doc))) && doc.querySelectorAll('#estudioApp .es-lin').length===9);
+  ok('  y al final se puede entrar por línea, como antes', /O entra por línea/.test(T(app(doc))) && doc.querySelectorAll('#estudioApp .es-lin').length===10);
   clic(doc,'[data-es="formula"][data-v="articulos"]'); await sleep(80);
   ok('Al elegir una fórmula, se elige la línea', T(app(doc).querySelector('h1'))==='Artículos' && !!app(doc).querySelector('[data-es="linea"][data-v="civil"]'));
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(80);

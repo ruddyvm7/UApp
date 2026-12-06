@@ -9,9 +9,9 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   const w=d.window, doc=w.document; await sleep(1200); await precargar(w);
   const MZ=w.__MAZOS_REALES||w.__estudio.mazos, claves=Object.keys(MZ);   /* v2.13: el contenido real (la app se prueba con mazos fijos) */
   const P=w.__mallaSnap(), C=P[P.cur].C, nr=s=>s.replace(/\s*\([^)]*\)/g,'').trim(), ramos=C.map(c=>nr(c.n));
-  ok('Hay '+claves.length+' mazos: un ramo por mazo en las 9 líneas (v2.9.1 suma 23 ramos)', claves.length===40 && claves[0]==='acto-juridico');
+  ok('Hay '+claves.length+' mazos: un ramo por mazo en las 10 líneas (v2.9.1 suma 23 ramos; v2.12.1, el optativo de Derecho Indígena)', claves.length===41 && claves[0]==='acto-juridico');
   const sinRamo=claves.filter(k=>!ramos.includes(nr(MZ[k].ramo)));
-  ok('  cada mazo coincide con un ramo de la malla'+(sinRamo.length?' — sin ramo: '+sinRamo.join(', '):''), sinRamo.length===0 && new Set(claves.map(k=>nr(MZ[k].ramo))).size===40);
+  ok('  cada mazo coincide con un ramo de la malla'+(sinRamo.length?' — sin ramo: '+sinRamo.join(', '):''), sinRamo.length===0 && new Set(claves.map(k=>nr(MZ[k].ramo))).size===41);
   const ids=[]; let malT=[], malP=[];
   claves.forEach(k=>{ const M=MZ[k];
     M.tarjetas.forEach(t=>{ ids.push(t.id); if(!(t.t&&t.d&&t.d.length>=15&&t.r)) malT.push(k+'/'+t.id); });
@@ -38,7 +38,7 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   /* ═══ en la app ═══ */
   doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(150);
   const ea=()=>doc.getElementById('estudioApp');
-  ok('Estudiar parte con los botones de línea, sin listas de ramos a la vista', ea().querySelectorAll('.es-lin').length===9 && !ea().querySelector('.es-ramo'));
+  ok('Estudiar parte con los botones de línea, sin listas de ramos a la vista', ea().querySelectorAll('.es-lin').length===10 && !ea().querySelector('.es-ramo'));
   ea().querySelector('[data-es="linea"][data-v="civil"]').click(); await sleep(60);
   ok('Línea civil: sus 9 ramos están disponibles, con Teoría y Fuentes de las Obligaciones', ea().querySelectorAll('button.es-ramo').length===9 && !ea().querySelector('.pronto') && !!ea().querySelector('[data-v="teoria-obligaciones"]') && !!ea().querySelector('[data-v="fuentes-obligaciones"]'));
   ea().querySelector('[data-es="lineas"]').click(); await sleep(40); ea().querySelector('[data-es="linea"][data-v="procesal"]').click(); await sleep(60);
