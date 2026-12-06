@@ -1,0 +1,33 @@
+{
+  "ramo": "Derecho Tributario I",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dt101","t":"Legalidad tributaria","d":"Solo en virtud de una ley se pueden imponer, suprimir, reducir o condonar tributos, y la iniciativa de esas leyes corresponde exclusivamente al Presidente de la República.","r":"Art. 65 CPR"},
+    {"id":"dt102","t":"Igualdad tributaria","d":"La Constitución asegura la igual repartición de los tributos en proporción a las rentas o en la progresión o forma que fije la ley, y prohíbe los tributos manifiestamente desproporcionados o injustos.","r":"Art. 19 N° 20 CPR"},
+    {"id":"dt103","t":"Tributos no afectados","d":"Los tributos que se recauden ingresan al patrimonio de la Nación y no pueden estar afectos a un destino determinado, salvo las excepciones que la Constitución permite.","r":"Art. 19 N° 20 CPR"},
+    {"id":"dt104","t":"Clasificación de los tributos","d":"La doctrina distingue impuestos (sin contraprestación directa), tasas (por un servicio público individualizado) y contribuciones (por un beneficio derivado de una obra o actividad estatal).","r":"Doctrina"},
+    {"id":"dt105","t":"Ámbito del Código Tributario","d":"Sus disposiciones rigen las materias de tributación fiscal interna que sean, según la ley, de la competencia del Servicio de Impuestos Internos.","r":"Art. 1 CTrib"},
+    {"id":"dt106","t":"Supletoriedad del derecho común","d":"En lo no previsto por el Código Tributario y demás leyes tributarias, se aplican las normas de derecho común contenidas en leyes generales o especiales.","r":"Art. 2 CTrib"},
+    {"id":"dt107","t":"Vigencia de la ley tributaria","d":"La ley que modifique una norma impositiva, establezca nuevos impuestos o suprima uno existente rige desde el día primero del mes siguiente al de su publicación.","r":"Art. 3 CTrib"},
+    {"id":"dt108","t":"Norma general antielusiva","d":"El SII puede desconocer los efectos tributarios de actos realizados con abuso de las formas jurídicas o con simulación. La buena fe del contribuyente se reconoce, y el abuso o la simulación los declara el Tribunal Tributario y Aduanero.","r":"Art. 4 bis CTrib"},
+    {"id":"dt109","t":"Interpretación administrativa","d":"Corresponde al Director del SII interpretar administrativamente las disposiciones tributarias, fijar normas e impartir instrucciones para su aplicación y fiscalización.","r":"Art. 6 CTrib"},
+    {"id":"dt110","t":"Contribuyente","d":"Para los efectos del Código Tributario, contribuyente es la persona natural o jurídica, o sus administradores y tenedores de bienes ajenos afectos a impuestos, que sea sujeto pasivo de un impuesto.","r":"Art. 8 CTrib"},
+    {"id":"dt111","t":"Carga de la prueba","d":"Corresponde al contribuyente probar con los documentos, libros de contabilidad u otros medios que la ley establezca, en cuanto sean necesarios u obligatorios para él, la verdad de sus declaraciones o la naturaleza de los antecedentes y monto de las operaciones.","r":"Art. 21 CTrib"},
+    {"id":"dt112","t":"Prescripción de la acción del SII","d":"El SII tiene un plazo de tres años desde la expiración del plazo legal de pago para revisar, liquidar y girar impuestos; el plazo es de seis años si no se presentó la declaración o la presentada fue maliciosamente falsa.","r":"Art. 200 CTrib"},
+    {"id":"dt113","t":"Reclamo tributario","d":"El contribuyente puede reclamar de la totalidad o de algunas de las partidas de una liquidación, giro o resolución, ante el Tribunal Tributario y Aduanero, dentro de noventa días hábiles desde su notificación.","r":"Art. 124 CTrib"},
+    {"id":"dt114","t":"Tribunales Tributarios y Aduaneros","d":"La Ley 20.322 creó tribunales especiales independientes del SII para resolver los reclamos tributarios y aduaneros en primera instancia.","r":"Art. 1 Ley 20.322"},
+    {"id":"dt115","t":"Delitos tributarios","d":"El Código sanciona como delito, entre otras conductas, las declaraciones maliciosamente incompletas o falsas que puedan inducir a la liquidación de un impuesto inferior al que corresponda.","r":"Art. 97 CTrib"},
+    {"id":"dt116","t":"Hecho gravado","d":"Es el presupuesto fijado por la ley cuya realización hace nacer la obligación tributaria, como vender un bien o percibir una renta.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"dt1p1","q":"¿Quién tiene la iniciativa de las leyes que crean tributos?","o":["Cualquier parlamentario","El Presidente de la República, en forma exclusiva","El SII","El Senado"],"ok":1,"por":"Lo dispone el art. 65 de la Constitución.","r":"Art. 65 CPR"},
+    {"id":"dt1p2","q":"Una ley que crea un impuesto, publicada el 15 de marzo, rige desde:","o":["El 15 de marzo","El 1 de abril","El 1 de enero siguiente","30 días después"],"ok":1,"por":"Desde el primer día del mes siguiente a su publicación (art. 3).","r":"Art. 3 CTrib"},
+    {"id":"dt1p3","q":"¿Cuál es el plazo general de prescripción de la acción del SII para liquidar impuestos?","o":["1 año","3 años","5 años","10 años"],"ok":1,"por":"Tres años; seis si no hubo declaración o fue maliciosamente falsa (art. 200).","r":"Art. 200 CTrib"},
+    {"id":"dt1p4","q":"¿Qué plazo tiene el contribuyente para reclamar de una liquidación?","o":["15 días hábiles","30 días hábiles","90 días hábiles","1 año"],"ok":2,"por":"Noventa días hábiles desde la notificación (art. 124).","r":"Art. 124 CTrib"},
+    {"id":"dt1p5","q":"El pago por un servicio público individualizado, como un certificado, es:","o":["Un impuesto","Una tasa","Una contribución","Una multa"],"ok":1,"por":"La tasa tiene una contraprestación directa.","r":"Doctrina"},
+    {"id":"dt1p6","q":"¿Quién declara el abuso o la simulación de la norma antielusiva?","o":["El Director del SII","El Tribunal Tributario y Aduanero","La Contraloría","La Corte Suprema directamente"],"ok":1,"por":"El art. 4 bis lo entrega al Tribunal Tributario y Aduanero.","r":"Art. 4 bis CTrib"},
+    {"id":"dt1p7","q":"La interpretación administrativa de las normas tributarias corresponde a:","o":["El Ministro de Hacienda","El Director del SII","La Tesorería","El Contralor"],"ok":1,"por":"Lo dispone el art. 6 del Código Tributario.","r":"Art. 6 CTrib"},
+    {"id":"dt1p8","q":"En la fiscalización, ¿quién debe probar la verdad de sus declaraciones?","o":["El SII","El contribuyente","El tribunal","Nadie: se presumen verdaderas"],"ok":1,"por":"La carga es del contribuyente (art. 21).","r":"Art. 21 CTrib"}
+  ]
+}

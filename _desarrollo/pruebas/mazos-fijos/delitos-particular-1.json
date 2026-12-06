@@ -1,0 +1,33 @@
+{
+  "ramo": "Delitos en Particular I",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dp101","t":"Homicidio calificado","d":"Comete homicidio calificado quien mata a otro con alevosía, por premio o promesa remuneratoria, por medio de veneno, con ensañamiento o con premeditación conocida.","r":"Art. 391 CP"},
+    {"id":"dp102","t":"Homicidio simple","d":"Es la figura residual: comete homicidio simple quien mata a otro sin que concurran las circunstancias del parricidio, el femicidio, el infanticidio ni las del homicidio calificado.","r":"Art. 391 CP"},
+    {"id":"dp103","t":"Parricidio","d":"Comete parricidio quien, conociendo las relaciones que los ligan, mata a su padre, madre o hijo, a cualquier otro de sus ascendientes o descendientes, o a quien es o ha sido su cónyuge o conviviente.","r":"Art. 390 CP"},
+    {"id":"dp104","t":"Femicidio íntimo","d":"Comete femicidio el hombre que mata a una mujer que es o ha sido su cónyuge o conviviente, o con quien tiene o ha tenido un hijo en común.","r":"Art. 390 bis CP"},
+    {"id":"dp105","t":"Auxilio al suicidio","d":"Se castiga a quien, con conocimiento de causa, presta auxilio a otro para que se suicide, si se efectúa la muerte.","r":"Art. 393 CP"},
+    {"id":"dp106","t":"Lesiones graves gravísimas","d":"Son las que dejan al ofendido demente, inútil para el trabajo, impotente, impedido de algún miembro importante o notablemente deforme.","r":"Art. 397 CP"},
+    {"id":"dp107","t":"Lesiones simplemente graves","d":"Son las que producen al ofendido enfermedad o incapacidad para el trabajo por más de treinta días.","r":"Art. 397 CP"},
+    {"id":"dp108","t":"Lesiones menos graves","d":"Son las lesiones no comprendidas en los artículos anteriores; se castigan con relegación o presidio menor en sus grados mínimos o con multa.","r":"Art. 399 CP"},
+    {"id":"dp109","t":"Secuestro","d":"Comete secuestro quien, sin derecho, encierra o detiene a otro privándole de su libertad.","r":"Art. 141 CP"},
+    {"id":"dp110","t":"Sustracción de menores","d":"Se castiga la sustracción de un menor de dieciocho años.","r":"Art. 142 CP"},
+    {"id":"dp111","t":"Violación de morada","d":"Comete este delito quien entra en morada ajena contra la voluntad de su morador.","r":"Art. 144 CP"},
+    {"id":"dp112","t":"Violación","d":"Comete violación quien accede carnalmente, por vía vaginal, anal o bucal, a una persona mayor de catorce años usando fuerza o intimidación, cuando la víctima está privada de sentido o es incapaz de oponerse, o abusando de su enajenación o trastorno mental.","r":"Art. 361 CP"},
+    {"id":"dp113","t":"Violación de menor de catorce años","d":"Se castiga a quien accede carnalmente, por vía vaginal, anal o bucal, a una persona menor de catorce años, aunque no concurra ninguna de las circunstancias del delito de violación.","r":"Art. 362 CP"},
+    {"id":"dp114","t":"Calumnia","d":"Es la imputación de un delito determinado pero falso y que pueda actualmente perseguirse de oficio.","r":"Art. 412 CP"},
+    {"id":"dp115","t":"Injuria","d":"Es toda expresión proferida o acción ejecutada en deshonra, descrédito o menosprecio de otra persona.","r":"Art. 416 CP"},
+    {"id":"dp116","t":"Amenazas","d":"Se castiga a quien amenaza seriamente a otro con causar a él mismo o a su familia, en su persona, honra o propiedad, un mal que constituya delito, siempre que por los antecedentes aparezca verosímil la consumación.","r":"Art. 296 CP"}
+  ],
+  "preguntas": [
+    {"id":"dp1p1","q":"Matar a otro por premio o promesa remuneratoria configura:","o":["Homicidio simple","Homicidio calificado","Parricidio","Infanticidio"],"ok":1,"por":"Es una de las circunstancias del art. 391 N° 1.","r":"Art. 391 CP"},
+    {"id":"dp1p2","q":"Una lesión que produce incapacidad para el trabajo por 45 días es:","o":["Leve","Menos grave","Simplemente grave","Grave gravísima"],"ok":2,"por":"Supera los 30 días del art. 397 N° 2.","r":"Art. 397 CP"},
+    {"id":"dp1p3","q":"La imputación de un delito determinado, falso y perseguible de oficio es:","o":["Injuria","Calumnia","Difamación","Amenaza"],"ok":1,"por":"Así define la calumnia el art. 412.","r":"Art. 412 CP"},
+    {"id":"dp1p4","q":"El hombre que mata a su exconviviente comete:","o":["Parricidio","Femicidio","Homicidio simple","Homicidio calificado necesariamente"],"ok":1,"por":"Es femicidio íntimo según el art. 390 bis.","r":"Art. 390 bis CP"},
+    {"id":"dp1p5","q":"¿Qué delito comete quien, sin derecho, encierra a otro privándolo de libertad?","o":["Sustracción de menores","Secuestro","Violación de morada","Detención ilegal"],"ok":1,"por":"Lo describe el art. 141.","r":"Art. 141 CP"},
+    {"id":"dp1p6","q":"¿Qué edad marca la figura de violación del art. 362?","o":["Menor de 12 años","Menor de 14 años","Menor de 16 años","Menor de 18 años"],"ok":1,"por":"El art. 362 castiga el acceso carnal a una persona menor de catorce años.","r":"Art. 362 CP"},
+    {"id":"dp1p7","q":"Entrar en morada ajena contra la voluntad del morador es:","o":["Robo con fuerza","Violación de morada","Usurpación","Hurto"],"ok":1,"por":"Lo describe el art. 144.","r":"Art. 144 CP"},
+    {"id":"dp1p8","q":"En el parricidio, el autor debe:","o":["Actuar con premeditación","Conocer las relaciones que lo ligan con la víctima","Usar veneno","Ser mayor de 21 años"],"ok":1,"por":"El art. 390 exige que el autor conozca el vínculo.","r":"Art. 390 CP"}
+  ]
+}

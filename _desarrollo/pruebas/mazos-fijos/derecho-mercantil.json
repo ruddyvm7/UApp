@@ -1,0 +1,33 @@
+{
+  "ramo": "Derecho Mercantil",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dme01","t":"Ámbito del Código de Comercio","d":"Rige las obligaciones de los comerciantes que se refieren a operaciones mercantiles, las que contraen personas no comerciantes para asegurar el cumplimiento de obligaciones comerciales y las que resultan de contratos exclusivamente mercantiles.","r":"Art. 1 CCom"},
+    {"id":"dme02","t":"Costumbre mercantil supletoria","d":"Las costumbres mercantiles suplen el silencio de la ley cuando los hechos que las constituyen son uniformes, públicos, generalmente ejecutados en la República o en una determinada localidad y reiterados por un largo espacio de tiempo.","r":"Art. 4 CCom"},
+    {"id":"dme03","t":"Prueba de la costumbre mercantil","d":"Si no consta a juicio del tribunal, la costumbre se prueba por el testimonio fehaciente de dos sentencias que la hayan sancionado o por tres escrituras públicas anteriores a los hechos que motivan el juicio.","r":"Art. 5 CCom"},
+    {"id":"dme04","t":"Costumbre interpretativa","d":"Las costumbres mercantiles sirven de regla para determinar el sentido de las palabras o frases técnicas del comercio y para interpretar los actos o convenciones mercantiles.","r":"Art. 6 CCom"},
+    {"id":"dme05","t":"Supletoriedad del Código Civil","d":"En los casos que no estén especialmente resueltos por el Código de Comercio se aplican las disposiciones del Código Civil.","r":"Art. 2 CCom"},
+    {"id":"dme06","t":"Actos de comercio","d":"El Código enumera los actos de comercio, sea de parte de ambos contratantes o de uno de ellos. El primero es la compra y permuta de cosas muebles hecha con ánimo de venderlas, permutarlas o arrendarlas.","r":"Art. 3 CCom"},
+    {"id":"dme07","t":"Actos mixtos","d":"Son los actos que son mercantiles para una parte y civiles para la otra, como la compra al detalle que hace un consumidor a un comerciante. A la parte para quien el acto es mercantil se le aplica la ley comercial.","r":"Doctrina"},
+    {"id":"dme08","t":"Teoría de lo accesorio","d":"Un acto que en sí es civil se vuelve mercantil cuando accede a una obligación o actividad comercial; por ejemplo, la fianza que garantiza una obligación mercantil.","r":"Doctrina"},
+    {"id":"dme09","t":"Concepto de comerciante","d":"Son comerciantes los que, teniendo capacidad para contratar, hacen del comercio su profesión habitual.","r":"Art. 7 CCom"},
+    {"id":"dme10","t":"Acto accidental de comercio","d":"No es comerciante el que ejecuta accidentalmente un acto de comercio, aunque queda sujeto a las leyes mercantiles en cuanto a los efectos del acto.","r":"Art. 8 CCom"},
+    {"id":"dme11","t":"Letra de cambio","d":"Es un título de crédito por el cual el librador ordena al librado pagar una suma de dinero al beneficiario o a su orden. La regula la Ley 18.092, que exige, entre otras menciones, la denominación de letra de cambio en el texto.","r":"Art. 1 Ley 18.092"},
+    {"id":"dme12","t":"Pagaré","d":"Es un título de crédito que contiene la promesa del suscriptor de pagar una cantidad determinada de dinero. También lo regula la Ley 18.092.","r":"Art. 102 Ley 18.092"},
+    {"id":"dme13","t":"Endoso","d":"Es el escrito por el cual el tenedor de una letra de cambio transfiere el dominio, la entrega en cobranza o la constituye en garantía. Se estampa al dorso del documento o en una hoja adherida.","r":"Art. 17 Ley 18.092"},
+    {"id":"dme14","t":"Cheque","d":"Es una orden escrita y girada contra un banco para que este pague, a su presentación, el todo o parte de los fondos que el librador puede disponer en cuenta corriente. Lo regula el DFL 707.","r":"Art. 10 DFL 707"},
+    {"id":"dme15","t":"Características de los títulos de crédito","d":"La doctrina destaca su literalidad (vale lo que dice el documento), autonomía (el derecho de cada tenedor es independiente) y legitimación (lo ejerce quien lo presenta conforme a su ley de circulación).","r":"Doctrina"},
+    {"id":"dme16","t":"Fuentes del derecho mercantil","d":"En orden de aplicación: la ley mercantil, la costumbre mercantil y, en subsidio, la legislación civil.","r":"Doctrina"}
+  ],
+  "preguntas": [
+    {"id":"dmep1","q":"Según el Código de Comercio, ¿quiénes son comerciantes?","o":["Quienes ejecutan cualquier acto de comercio","Quienes, teniendo capacidad para contratar, hacen del comercio su profesión habitual","Quienes están inscritos en el SII","Solo las sociedades anónimas"],"ok":1,"por":"Es la definición del art. 7.","r":"Art. 7 CCom"},
+    {"id":"dmep2","q":"Una persona vende una vez su auto usado a una automotora. Para ella el acto es:","o":["Mercantil, y pasa a ser comerciante","Civil (para la automotora es mercantil)","Mercantil por accesoriedad","Nulo"],"ok":1,"por":"Es un acto mixto: para el vendedor particular es civil, para la automotora mercantil.","r":"Doctrina"},
+    {"id":"dmep3","q":"¿Cómo se prueba la costumbre mercantil si el tribunal no la conoce?","o":["Con dos testigos","Con dos sentencias o tres escrituras públicas","Con un informe pericial","Con la declaración de la Cámara de Comercio"],"ok":1,"por":"Así lo dispone el art. 5.","r":"Art. 5 CCom"},
+    {"id":"dmep4","q":"¿Qué ley regula la letra de cambio y el pagaré?","o":["DFL 707","Ley 18.092","Ley 18.046","Ley 20.720"],"ok":1,"por":"La Ley 18.092 regula ambos títulos.","r":"Art. 1 Ley 18.092"},
+    {"id":"dmep5","q":"La característica por la cual el derecho del título es el que consta en su texto se llama:","o":["Autonomía","Literalidad","Abstracción","Legitimación"],"ok":1,"por":"Por la literalidad, el título vale por lo que expresa.","r":"Doctrina"},
+    {"id":"dmep6","q":"En lo no resuelto por el Código de Comercio se aplica:","o":["El Código Civil","La costumbre internacional","El Código Penal","La doctrina extranjera"],"ok":0,"por":"Así lo dispone el art. 2.","r":"Art. 2 CCom"},
+    {"id":"dmep7","q":"La compra de muebles con ánimo de revenderlos es, según el art. 3 N° 1:","o":["Un acto civil","Un acto de comercio","Un acto de comercio solo si supera 100 UF","Un contrato atípico"],"ok":1,"por":"Es el primer acto de comercio que enumera el art. 3.","r":"Art. 3 CCom"},
+    {"id":"dmep8","q":"El cheque es una orden de pago girada contra:","o":["Cualquier persona","Un banco","El Banco Central","Una sociedad anónima"],"ok":1,"por":"El DFL 707 lo define como orden escrita girada contra un banco.","r":"Art. 10 DFL 707"}
+  ]
+}

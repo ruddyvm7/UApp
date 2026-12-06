@@ -10,6 +10,8 @@ const NUEVO=prep(process.argv[2]||'trabajo.html');
 const ORIGINAL=process.argv[3]&&fs.existsSync(process.argv[3])?prep(process.argv[3]):null;
 const MAZOS_DIR=process.argv[4]||[require('path').join(__dirname,'..','..','estudiar','mazos'),'uapp/estudiar/mazos'].find(p=>fs.existsSync(p));
 const DATOS={}; fs.readdirSync(MAZOS_DIR).filter(f=>f.endsWith('.json')).forEach(f=>DATOS[f.slice(0,-5)]=JSON.parse(fs.readFileSync(MAZOS_DIR+'/'+f,'utf8')));
+/* v2.13: los ramos ampliados con los apuntes se prueban con su versión fija (mazos-fijos/, igual que armar-prueba.js) */
+const FIJ=require('path').join(__dirname,'mazos-fijos'); if(fs.existsSync(FIJ)) fs.readdirSync(FIJ).filter(f=>f.endsWith('.json')&&f!=='indice.json').forEach(f=>DATOS[f.slice(0,-5)]=JSON.parse(fs.readFileSync(require('path').join(FIJ,f),'utf8')));
 function abrir(html,fecha,ls){return new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://miuapp.cl/?derechotech",beforeParse(w){
   const Re=w.Date,f=new Re(...fecha).getTime();class F extends Re{constructor(...a){if(a.length)super(...a);else super(f);}static now(){return f;}}F.UTC=Re.UTC;F.parse=Re.parse;w.Date=F;
   Object.entries(ls||{}).forEach(([k,v])=>w.localStorage.setItem(k,v));w.scrollTo=()=>{};w.confirm=()=>true;w.matchMedia=q=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});}});}

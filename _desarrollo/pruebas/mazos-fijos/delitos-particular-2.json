@@ -1,0 +1,33 @@
+{
+  "ramo": "Delitos en Particular II",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "revision": null,
+  "tarjetas": [
+    {"id":"dp201","t":"Robo y hurto","d":"Quien, sin la voluntad de su dueño y con ánimo de lucrarse, se apropia cosa mueble ajena usando violencia o intimidación en las personas o fuerza en las cosas comete robo; si faltan la violencia, la intimidación y la fuerza, el delito es hurto.","r":"Art. 432 CP"},
+    {"id":"dp202","t":"Robo calificado","d":"Se castiga con mayor pena el robo con violencia o intimidación cuando, con motivo u ocasión de él, se comete además homicidio, violación, secuestro o ciertas lesiones.","r":"Art. 433 CP"},
+    {"id":"dp203","t":"Robo con violencia o intimidación","d":"Se castiga con presidio mayor en sus grados mínimo a máximo a los culpables de robo con violencia o intimidación en las personas, sea que la violencia o intimidación tenga lugar antes del robo, en el acto de cometerlo o después.","r":"Art. 436 CP"},
+    {"id":"dp204","t":"Robo con fuerza en lugar habitado","d":"Se castiga el robo con fuerza en las cosas en lugar habitado o destinado a la habitación, por ejemplo con escalamiento, uso de llaves falsas o fractura de puertas.","r":"Art. 440 CP"},
+    {"id":"dp205","t":"Hurto: pena según el valor","d":"La pena del hurto se determina según el valor de lo hurtado, expresado en unidades tributarias mensuales.","r":"Art. 446 CP"},
+    {"id":"dp206","t":"Receptación","d":"Comete receptación quien, conociendo su origen o no pudiendo menos que conocerlo, tiene en su poder, a cualquier título, especies hurtadas o robadas, o las compra, vende o comercializa.","r":"Art. 456 bis A CP"},
+    {"id":"dp207","t":"Estafa","d":"La estafa exige un engaño que produce error en la víctima, la que realiza una disposición patrimonial que le causa perjuicio. El Código la tipifica entre otros casos cuando se defrauda usando nombre fingido o atribuyéndose poder, bienes o créditos imaginarios.","r":"Art. 468 CP"},
+    {"id":"dp208","t":"Apropiación indebida","d":"Comete este delito quien, en perjuicio de otro, se apropia o distrae dinero, efectos o cualquier otra cosa mueble recibida en depósito, comisión o administración, o por otro título que produzca obligación de entregarla o devolverla.","r":"Art. 470 CP"},
+    {"id":"dp209","t":"Administración desleal","d":"Comete este delito quien, teniendo a su cargo la salvaguardia o gestión del patrimonio de otra persona, le irroga perjuicio ejerciendo abusivamente sus facultades o ejecutando u omitiendo acciones de modo manifiestamente contrario a su interés.","r":"Art. 470 CP"},
+    {"id":"dp210","t":"Incendio","d":"El Código castiga el incendio con penas que dependen del lugar incendiado y del peligro para las personas; la más grave corresponde cuando resulta la muerte o lesiones de alguna persona.","r":"Art. 474 CP"},
+    {"id":"dp211","t":"Daños","d":"Se castiga a quien causa daño en la propiedad ajena, cuando el hecho no constituye otro delito más grave.","r":"Art. 484 CP"},
+    {"id":"dp212","t":"Malversación de caudales públicos","d":"Comete este delito el empleado público que, teniendo a su cargo caudales o efectos públicos o de particulares en depósito, consignación o secuestro, los sustrae o consiente que otro los sustraiga.","r":"Art. 233 CP"},
+    {"id":"dp213","t":"Fraude al fisco","d":"Comete este delito el empleado público que, en las operaciones en que interviene por razón de su cargo, defrauda o consiente que se defraude al Estado, municipalidades o establecimientos públicos.","r":"Art. 239 CP"},
+    {"id":"dp214","t":"Cohecho","d":"Comete cohecho el empleado público que, en razón de su cargo, solicita o acepta recibir un beneficio económico o de otra naturaleza al que no tiene derecho, para sí o para un tercero.","r":"Art. 248 CP"},
+    {"id":"dp215","t":"Soborno","d":"Es el delito del particular que da, ofrece o consiente en dar a un empleado público un beneficio económico o de otra naturaleza, en provecho de este o de un tercero, para que realice ciertas acciones u omisiones.","r":"Art. 250 CP"},
+    {"id":"dp216","t":"Falsificación de instrumento público por particular","d":"Se castiga al particular que comete en documento público o auténtico alguna de las falsedades que el Código describe para los empleados públicos.","r":"Art. 194 CP"}
+  ],
+  "preguntas": [
+    {"id":"dp2p1","q":"Sustraer sin violencia, intimidación ni fuerza una cosa mueble ajena con ánimo de lucro es:","o":["Robo","Hurto","Estafa","Apropiación indebida"],"ok":1,"por":"El art. 432 define el hurto por la ausencia de violencia, intimidación y fuerza.","r":"Art. 432 CP"},
+    {"id":"dp2p2","q":"Comprar a sabiendas un celular robado configura:","o":["Encubrimiento siempre","Receptación","Hurto","Estafa"],"ok":1,"por":"Lo tipifica el art. 456 bis A.","r":"Art. 456 bis A CP"},
+    {"id":"dp2p3","q":"Quien recibe dinero en administración y lo usa en su provecho comete:","o":["Hurto","Apropiación indebida","Robo","Estafa"],"ok":1,"por":"Es el delito del art. 470 N° 1.","r":"Art. 470 CP"},
+    {"id":"dp2p4","q":"El empleado público que acepta un beneficio indebido en razón de su cargo comete:","o":["Soborno","Cohecho","Fraude al fisco","Malversación"],"ok":1,"por":"El art. 248 tipifica el cohecho del funcionario.","r":"Art. 248 CP"},
+    {"id":"dp2p5","q":"El particular que ofrece dinero a un funcionario comete:","o":["Cohecho","Soborno","Tráfico de influencias","Receptación"],"ok":1,"por":"Es el delito del art. 250.","r":"Art. 250 CP"},
+    {"id":"dp2p6","q":"¿Qué elemento caracteriza a la estafa?","o":["La fuerza en las cosas","El engaño que produce error y disposición patrimonial perjudicial","La violencia en las personas","La tenencia previa de la cosa"],"ok":1,"por":"Es la estructura clásica de la estafa.","r":"Art. 468 CP"},
+    {"id":"dp2p7","q":"En el robo con violencia, la violencia puede ocurrir:","o":["Solo antes del robo","Solo durante el robo","Antes, durante o después del robo","Solo después, para asegurar la huida"],"ok":2,"por":"Así lo dice el art. 436.","r":"Art. 436 CP"},
+    {"id":"dp2p8","q":"El funcionario que sustrae caudales públicos a su cargo comete:","o":["Fraude al fisco","Malversación de caudales públicos","Cohecho","Hurto simple"],"ok":1,"por":"Lo tipifica el art. 233.","r":"Art. 233 CP"}
+  ]
+}

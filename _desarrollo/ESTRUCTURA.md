@@ -126,6 +126,7 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
 - Ramo nuevo: crear el archivo con `"ramo"` escrito igual que en la malla. Aparece solo en su línea.
 - Después, correr `python3 _desarrollo/versionar.py`: revisa todo y avisa si algo está mal antes de cambiar nada.
 - Los 23 mazos iniciales de la v2.9.1 (Constitucional, Penal, Comercial, Laboral, Administrativo, Económico y tributario, Historia y fundamentos) se generan desde `_desarrollo/mazos-nuevos/*.py` (uno por línea): para corregirlos, cambiar el `.py` y correrlo (`python3 constitucional.py`), así el archivo y su fuente no se separan.
+- Desde la v2.13 también Bienes y Sucesorio (`civil.py`) y Ejecución, Orales, Cognición y Procesal Penal (`procesal.py`) tienen su fuente ahí. Los ramos ampliados con los apuntes del curso 2026 llevan temas: cada tarjeta y pregunta indica el suyo (`u=`), y `guardar(…, temas=[…])` revisa que todas lo tengan. Su nota es `NOTA_APUNTES`.
 - Las fuentes con `CC`, `CPC`, `COT`, `CPP`, `CT`, `CPR`, `CP`, `CCom` o `CTrib` enlazan al código en LeyChile, y las tarjetas con `Art. N <código>` alimentan el modo Artículos.
 
 ## Lo que guarda cada teléfono
@@ -215,6 +216,7 @@ PostgreSQL 16 o más nuevo (`PGHOST=… PGUSER=postgres bash _desarrollo/pruebas
 `pruebas-v27.js` cubre mediciones, calendario de actividad y simulacro; `pruebas-v28.js`, desafíos por enlace y respaldo;
 `pruebas-v281.js`, las correcciones de la revisión técnica (respaldos con código, enlaces y salas con datos raros, la app
 sin la sesión del panel y la fecha de Chile en la solicitud);
+Las pruebas de comportamiento usan, para los ramos ampliados con los apuntes, una copia fija de su versión de 16 tarjetas y 8 preguntas (`_desarrollo/pruebas/mazos-fijos/`, con su entrada del índice; se regenera con `congelar.py`), para que el contenido nuevo no rompa las pruebas de rondas, simulacros o desafíos. El contenido real lo revisan `pruebas-mazos.js` (`window.__MAZOS_REALES`) y `versionar.py`.
 `pruebas-envivo.js` arma una sala completa (anfitrión y participante) contra un servidor simulado que se comporta como
 las funciones de `envivo.sql`; `pruebas-lab.js` (v2.12) hace lo mismo con Iuris Lab: la portada por fórmulas, un Rosco
 completo, Tres vidas con el amigo en otro teléfono, el ranking con apodo y el juego sin conexión, contra `iuris-lab.sql` simulado.
