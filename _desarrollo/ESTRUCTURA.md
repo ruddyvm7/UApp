@@ -25,7 +25,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
-| `_desarrollo/iuris-lab.sql` | Tablas y funciones de Iuris Lab (v2.12): jugadores, puntos por día, invitaciones de Tres vidas, ranking del mes y su limpieza diaria. Se ejecuta una vez en Supabase. |
+| `_desarrollo/iuris-lab.sql` | Tablas y funciones de Iuris Lab (v2.12): jugadores, puntos por día, invitaciones de Tres vidas, ranking del mes y su limpieza diaria. Ejecutado en Supabase el 6 de diciembre de 2026 y ya incluido en `esquema.sql`. |
 | `_desarrollo/permisos-evaluaciones.sql` | Arreglo de permisos de la tabla `evaluaciones`. Ya ejecutado. |
 | `_desarrollo/seguridad-v281.sql` | Ajustes de seguridad de la v2.8.1: funciones de los disparadores y tipos de archivo del depósito `documentos`. |
 | `_desarrollo/seguridad-v282.sql` | Ajustes de la v2.8.2: cada rol de la API queda solo con los permisos que usa, las tablas nuevas ya no reciben permisos de vaciar ni referenciar, las funciones del modo en vivo terminan su ruta de búsqueda en `pg_temp` y los editores pueden borrar archivos del depósito. Ya ejecutado (1 de noviembre de 2026). |

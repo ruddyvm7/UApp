@@ -2,6 +2,8 @@
 -- Foto de la estructura en producción al 1 de noviembre de 2026, ya con los ajustes de seguridad de la v2.8.2
 -- (seguridad-v282.sql ejecutado ese día; la exportación de producción y la de las pruebas dan el mismo texto).
 -- Desde el 4 de diciembre de 2026 trae también las tablas y funciones de Dona con IA (dona-ia/dona-ia.sql).
+-- Desde el 6 de diciembre de 2026, también Iuris Lab (iuris-lab.sql): puntos, ranking del mes e invitaciones.
+-- La exportación de producción de ese día y la de las pruebas dan el mismo texto (huella md5 dd467a3f…, 40.092 caracteres).
 -- Solo estructura: tablas, llaves, índices, funciones, disparadores, políticas (RLS), permisos, el depósito de
 -- archivos, la tarea diaria y el disparador de eventos. No trae ningún dato (ni avisos, ni consultas, ni editores).
 --
@@ -160,6 +162,37 @@ create table if not exists public.interacciones (
 );
 alter table public.interacciones enable row level security;
 
+create table if not exists public.lab_invitaciones (
+  codigo text not null,
+  invita text not null,
+  mazo text not null,
+  creada timestamp with time zone default now() not null,
+  amigo text,
+  jugada timestamp with time zone,
+  cobrada timestamp with time zone,
+  constraint lab_invitaciones_pkey PRIMARY KEY (codigo)
+);
+alter table public.lab_invitaciones enable row level security;
+
+create table if not exists public.lab_jugadores (
+  yo text not null,
+  apodo text,
+  creado timestamp with time zone default now() not null,
+  constraint lab_jugadores_pkey PRIMARY KEY (yo),
+  constraint lab_jugadores_apodo_check CHECK (((apodo IS NULL) OR ((char_length(apodo) >= 3) AND (char_length(apodo) <= 16)))),
+  constraint lab_jugadores_yo_check CHECK ((yo ~ '^[0-9a-f-]{36}$'::text))
+);
+alter table public.lab_jugadores enable row level security;
+
+create table if not exists public.lab_puntos (
+  yo text not null,
+  dia date not null,
+  puntos integer default 0 not null,
+  constraint lab_puntos_pkey PRIMARY KEY (yo, dia),
+  constraint lab_puntos_puntos_check CHECK (((puntos >= 0) AND (puntos <= 400)))
+);
+alter table public.lab_puntos enable row level security;
+
 create table if not exists public.visitas (
   id bigint default nextval('visitas_id_seq'::regclass) not null,
   dia date default ((now() AT TIME ZONE 'utc'::text))::date not null,
@@ -200,6 +233,11 @@ alter table public.vivo_salas enable row level security;
 
 -- ══ Llaves foráneas ══
 do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'lab_puntos_yo_fkey' and conrelid = 'public.lab_puntos'::regclass) then
+    alter table public.lab_puntos add constraint lab_puntos_yo_fkey FOREIGN KEY (yo) REFERENCES lab_jugadores(yo) ON DELETE CASCADE;
+  end if;
+end $$;
+do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'vivo_respuestas_sala_fkey' and conrelid = 'public.vivo_respuestas'::regclass) then
     alter table public.vivo_respuestas add constraint vivo_respuestas_sala_fkey FOREIGN KEY (sala) REFERENCES vivo_salas(id) ON DELETE CASCADE;
   end if;
@@ -213,6 +251,9 @@ create index if not exists dona_ia_respuestas_creada_idx ON public.dona_ia_respu
 create index if not exists evaluaciones_jornada_fecha ON public.evaluaciones USING btree (jornada, fecha);
 create index if not exists interacciones_dia_idx ON public.interacciones USING btree (dia DESC);
 create index if not exists interacciones_sec_idx ON public.interacciones USING btree (seccion);
+create index if not exists lab_invitaciones_invita ON public.lab_invitaciones USING btree (invita, creada);
+create unique index if not exists lab_jugadores_apodo_unico ON public.lab_jugadores USING btree (lower(apodo)) WHERE (apodo IS NOT NULL);
+create index if not exists lab_puntos_dia ON public.lab_puntos USING btree (dia);
 create index if not exists visitas_dia_idx ON public.visitas USING btree (dia DESC);
 
 -- ══ Funciones ══
@@ -327,6 +368,185 @@ begin
   if recientes >= 600 then raise exception 'limite de interacciones por minuto'; end if;
   return new;
 end; $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_alta(p_yo text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if p_yo is null or p_yo !~ '^[0-9a-f-]{36}$' then
+    raise exception 'Teléfono no válido';
+  end if;
+  if not exists (select 1 from lab_jugadores where yo = p_yo) then
+    if (select count(*) from lab_jugadores where creado > now() - interval '10 minutes') >= 300 then
+      raise exception 'Hay muchos teléfonos nuevos en este momento. Intenta de nuevo en unos minutos.';
+    end if;
+    insert into lab_jugadores (yo) values (p_yo) on conflict (yo) do nothing;
+  end if;
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_apodo(p_yo text, p_apodo text)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  a text := nullif(btrim(regexp_replace(coalesce(p_apodo, ''), '\s+', ' ', 'g')), '');
+begin
+  perform lab_alta(p_yo);
+  if a is null then
+    update lab_jugadores set apodo = null where yo = p_yo;
+    return 'quitado';
+  end if;
+  if a !~ '^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ _.-]{3,16}$'
+     or lower(translate(a, 'ÁÉÍÓÚÜáéíóúü0134', 'AEIOUUaeiouuoiea')) ~ '(put[ao]|mierd|culi|verga|pic[ao]|zorr|marac|hue?v?[ou]n|weon|conchet|ctm|nazi|hitler|pene|porn|sexo|droga|admin|ccee|uapp|dona)' then
+    return 'no_permitido';
+  end if;
+  if exists (select 1 from lab_jugadores where lower(apodo) = lower(a) and yo <> p_yo) then
+    return 'ocupado';
+  end if;
+  update lab_jugadores set apodo = a where yo = p_yo;
+  return 'ok';
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_invitar(p_yo text, p_mazo text)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v text;
+  intento int := 0;
+  k int;
+begin
+  if p_mazo is null or p_mazo !~ '^[a-z0-9-]{1,60}$' then
+    raise exception 'Ramo no válido';
+  end if;
+  perform lab_alta(p_yo);
+  delete from lab_invitaciones where creada < now() - interval '7 days';
+  if (select count(*) from lab_invitaciones where invita = p_yo and creada > now() - interval '1 day') >= 3 then
+    raise exception 'Ya enviaste 3 invitaciones hoy. Mañana puedes invitar de nuevo.';
+  end if;
+  if (select count(*) from lab_invitaciones where creada > now() - interval '10 minutes') >= 120 then
+    raise exception 'Hay muchas invitaciones en este momento. Intenta de nuevo en unos minutos.';
+  end if;
+  loop
+    v := '';
+    for k in 1..8 loop
+      v := v || substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 1 + floor(random() * 31)::int, 1);
+    end loop;
+    exit when not exists (select 1 from lab_invitaciones i where i.codigo = v);
+    intento := intento + 1;
+    if intento > 20 then raise exception 'No hay códigos disponibles'; end if;
+  end loop;
+  insert into lab_invitaciones (codigo, invita, mazo) values (v, p_yo, p_mazo);
+  return v;
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_jugar(p_codigo text, p_amigo text)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  i lab_invitaciones;
+begin
+  if p_codigo is null or p_codigo !~ '^[A-Z2-9]{8}$' or p_amigo is null or p_amigo !~ '^[0-9a-f-]{36}$' then
+    raise exception 'Invitación no válida';
+  end if;
+  select * into i from lab_invitaciones where codigo = p_codigo for update;
+  if not found or i.creada < now() - interval '3 days' then return 'no'; end if;
+  if i.invita = p_amigo then return 'propia'; end if;
+  if i.jugada is not null then return 'ya'; end if;
+  update lab_invitaciones set jugada = now(), amigo = p_amigo where codigo = p_codigo;
+  return 'ok';
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_mi_mes(p_yo text, p_mes date DEFAULT NULL::date)
+ RETURNS TABLE(puntos integer, apodo text, puesto integer)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  ini date := date_trunc('month', coalesce(p_mes, (now() at time zone 'America/Santiago')::date))::date;
+  mios int;
+  mi_apodo text;
+begin
+  if p_yo is null or p_yo !~ '^[0-9a-f-]{36}$' then
+    raise exception 'Teléfono no válido';
+  end if;
+  select coalesce(sum(x.puntos), 0)::int into mios from lab_puntos x where x.yo = p_yo and x.dia >= ini and x.dia < ini + interval '1 month';
+  select j.apodo into mi_apodo from lab_jugadores j where j.yo = p_yo;
+  return query select mios, mi_apodo,
+    case when mi_apodo is null or mios = 0 then null else (
+      select count(*)::int + 1 from (
+        select sum(x.puntos) as s from lab_puntos x join lab_jugadores j on j.yo = x.yo
+        where j.apodo is not null and x.dia >= ini and x.dia < ini + interval '1 month'
+        group by x.yo) o
+      where o.s > mios) end;
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_ranking(p_mes date DEFAULT NULL::date)
+ RETURNS TABLE(puesto integer, apodo text, puntos integer)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  with m as (select date_trunc('month', coalesce(p_mes, (now() at time zone 'America/Santiago')::date))::date as ini),
+  t as (
+    select j.apodo, sum(p.puntos)::int as puntos
+    from lab_puntos p join lab_jugadores j on j.yo = p.yo, m
+    where j.apodo is not null and p.dia >= m.ini and p.dia < (m.ini + interval '1 month')
+    group by j.yo, j.apodo
+  )
+  select (rank() over (order by t.puntos desc))::int, t.apodo, t.puntos from t order by t.puntos desc, t.apodo limit 10
+$function$;
+
+CREATE OR REPLACE FUNCTION public.lab_sumar(p_yo text, p_puntos integer)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  hoy date := (now() at time zone 'America/Santiago')::date;
+  total int;
+begin
+  if p_puntos is null or p_puntos not between 1 and 150 then
+    raise exception 'Puntos no válidos';
+  end if;
+  perform lab_alta(p_yo);
+  insert into lab_puntos as x (yo, dia, puntos) values (p_yo, hoy, p_puntos)
+    on conflict (yo, dia) do update set puntos = least(400, x.puntos + excluded.puntos)
+    returning x.puntos into total;
+  return total;
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.lab_vida(p_yo text, p_codigo text)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  i lab_invitaciones;
+begin
+  if p_yo is null or p_yo !~ '^[0-9a-f-]{36}$' or p_codigo is null or p_codigo !~ '^[A-Z2-9]{8}$' then
+    raise exception 'Invitación no válida';
+  end if;
+  select * into i from lab_invitaciones where codigo = p_codigo and invita = p_yo for update;
+  if not found then return 'no'; end if;
+  if i.cobrada is not null then return 'cobrada'; end if;
+  if i.jugada is null then return 'pendiente'; end if;
+  update lab_invitaciones set cobrada = now() where codigo = p_codigo;
+  return 'lista';
+end $function$;
 
 CREATE OR REPLACE FUNCTION public.rls_auto_enable()
  RETURNS event_trigger
@@ -523,6 +743,9 @@ revoke all on table public.dona_ia_uso from anon, authenticated;
 revoke all on table public.editores from anon, authenticated;
 revoke all on table public.evaluaciones from anon, authenticated;
 revoke all on table public.interacciones from anon, authenticated;
+revoke all on table public.lab_invitaciones from anon, authenticated;
+revoke all on table public.lab_jugadores from anon, authenticated;
+revoke all on table public.lab_puntos from anon, authenticated;
 revoke all on table public.visitas from anon, authenticated;
 revoke all on table public.vivo_respuestas from anon, authenticated;
 revoke all on table public.vivo_salas from anon, authenticated;
@@ -556,6 +779,14 @@ revoke all on function public.dona_ia_guardar(p_pregunta text, p_jornada text, p
 revoke all on function public.dona_ia_permitir(p_telefono text) from public, anon, authenticated;
 revoke all on function public.dona_ia_valorar(p_id bigint, p_token uuid, p_util boolean) from public, anon, authenticated;
 revoke all on function public.interacciones_limite() from public, anon, authenticated;
+revoke all on function public.lab_alta(p_yo text) from public, anon, authenticated;
+revoke all on function public.lab_apodo(p_yo text, p_apodo text) from public, anon, authenticated;
+revoke all on function public.lab_invitar(p_yo text, p_mazo text) from public, anon, authenticated;
+revoke all on function public.lab_jugar(p_codigo text, p_amigo text) from public, anon, authenticated;
+revoke all on function public.lab_mi_mes(p_yo text, p_mes date) from public, anon, authenticated;
+revoke all on function public.lab_ranking(p_mes date) from public, anon, authenticated;
+revoke all on function public.lab_sumar(p_yo text, p_puntos integer) from public, anon, authenticated;
+revoke all on function public.lab_vida(p_yo text, p_codigo text) from public, anon, authenticated;
 revoke all on function public.rls_auto_enable() from public, anon, authenticated;
 revoke all on function public.visitas_limite() from public, anon, authenticated;
 revoke all on function public.vivo_crear(p_mazo text, p_preguntas text[], p_ordenes text[]) from public, anon, authenticated;
@@ -563,6 +794,20 @@ revoke all on function public.vivo_estado(p_codigo text) from public, anon, auth
 revoke all on function public.vivo_mover(p_codigo text, p_clave text, p_actual integer, p_fase text) from public, anon, authenticated;
 revoke all on function public.vivo_responder(p_codigo text, p_participante text, p_pregunta integer, p_opcion integer) from public, anon, authenticated;
 revoke all on function public.vivo_resultados(p_codigo text, p_pregunta integer) from public, anon, authenticated;
+grant execute on function public.lab_apodo(p_yo text, p_apodo text) to anon;
+grant execute on function public.lab_apodo(p_yo text, p_apodo text) to authenticated;
+grant execute on function public.lab_invitar(p_yo text, p_mazo text) to anon;
+grant execute on function public.lab_invitar(p_yo text, p_mazo text) to authenticated;
+grant execute on function public.lab_jugar(p_codigo text, p_amigo text) to anon;
+grant execute on function public.lab_jugar(p_codigo text, p_amigo text) to authenticated;
+grant execute on function public.lab_mi_mes(p_yo text, p_mes date) to anon;
+grant execute on function public.lab_mi_mes(p_yo text, p_mes date) to authenticated;
+grant execute on function public.lab_ranking(p_mes date) to anon;
+grant execute on function public.lab_ranking(p_mes date) to authenticated;
+grant execute on function public.lab_sumar(p_yo text, p_puntos integer) to anon;
+grant execute on function public.lab_sumar(p_yo text, p_puntos integer) to authenticated;
+grant execute on function public.lab_vida(p_yo text, p_codigo text) to anon;
+grant execute on function public.lab_vida(p_yo text, p_codigo text) to authenticated;
 grant execute on function public.vivo_crear(p_mazo text, p_preguntas text[], p_ordenes text[]) to anon;
 grant execute on function public.vivo_crear(p_mazo text, p_preguntas text[], p_ordenes text[]) to authenticated;
 grant execute on function public.vivo_estado(p_codigo text) to anon;
@@ -600,6 +845,7 @@ create policy "Solo editores suben documentos" on storage.objects as permissive 
 
 -- ══ Tareas programadas (pg_cron) ══
 select cron.schedule('uapp-dona-limpieza', '23 7 * * *', 'delete from public.dona_ia_respuestas where creada < now() - interval ''90 days''; delete from public.dona_ia_uso where dia < current_date - 7');
+select cron.schedule('uapp-lab-limpieza', '29 7 * * *', 'delete from public.lab_invitaciones where creada < now() - interval ''7 days''; delete from public.lab_puntos where dia < current_date - 400; delete from public.lab_jugadores j where j.creado < now() - interval ''400 days'' and not exists (select 1 from public.lab_puntos p where p.yo = j.yo)');
 select cron.schedule('uapp-vivo-limpieza', '17 7 * * *', 'delete from public.vivo_salas where creada < now() - interval ''1 day''');
 
 -- ══ Disparador de eventos ══

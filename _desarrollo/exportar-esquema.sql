@@ -48,7 +48,7 @@ s_tablas as (
   from tablas t join cols c using (relname) left join cons k using (relname)
 ),
 s_indices as (
-  select string_agg(replace(pg_get_indexdef(i.indexrelid), 'CREATE INDEX', 'create index if not exists') || ';', E'\n' order by i.indexrelid::regclass::text collate "C") as txt
+  select string_agg(replace(replace(pg_get_indexdef(i.indexrelid), 'CREATE UNIQUE INDEX', 'create unique index if not exists'), 'CREATE INDEX', 'create index if not exists') || ';', E'\n' order by i.indexrelid::regclass::text collate "C") as txt
   from pg_index i join tablas t on t.oid = i.indrelid
   where not exists (select 1 from pg_constraint co where co.conindid = i.indexrelid)
 ),
