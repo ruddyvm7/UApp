@@ -60,7 +60,7 @@ const DIURNO=[
   ok('  muestra su sección (S1, sala TEA SH-43)', /Derecho Mercantil/.test(T(box)) && /S1 · 19:10 · presencial · sala TEA SH-43/.test(T(box)));
   ok('  no la sección ajena (S2) ni ramos que no cursa', !/TEA SH-44/.test(T(box)) && !/Sucesorio/.test(T(box)));
   /* tarjetas de Pruebas */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(400);
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(400);
   const card=[...doc.querySelectorAll('#pruList .ecard')].find(c=>/Derecho Mercantil/.test(T(c.querySelector('.ehead b'))));
   const det=card&&card.querySelector('.edet');
   ok('Pruebas: la tarjeta de Mercantil trae hora y sala de su sección', !!det && /Mañana/.test(T(det)) && /19:10/.test(T(det)) && /TEA SH-43/.test(T(det)));

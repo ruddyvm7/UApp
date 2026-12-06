@@ -34,7 +34,7 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   const correctas=[0,1,2,3].map(i=>claves.slice(1).reduce((s,k)=>s+MZ[k].preguntas.filter(q=>q.ok===i).length,0));
   ok('  la alternativa correcta no está siempre en la misma letra (A–D: '+correctas.join(', ')+'); igual se mezclan al jugar', correctas.filter(x=>x>0).length>=3);
   /* ═══ en la app ═══ */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(80); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(150);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(150);
   const ea=()=>doc.getElementById('estudioApp');
   ok('Estudiar parte con los botones de línea, sin listas de ramos a la vista', ea().querySelectorAll('.es-lin').length===9 && !ea().querySelector('.es-ramo'));
   ea().querySelector('[data-es="linea"][data-v="civil"]').click(); await sleep(60);

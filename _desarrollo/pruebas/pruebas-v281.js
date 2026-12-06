@@ -20,7 +20,7 @@ function abrir(fecha,ls,url){return new JSDOM(html,{runScripts:"dangerously",pre
 const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
 const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !!b;};
 const app=doc=>doc.getElementById('estudioApp');
-const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="pru"]'); await sleep(100); clic(doc,'#pru [data-ir="estudio"]'); await sleep(150); };
+const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="estudio"]'); await sleep(150); };
 const XSS='"><img src=x onerror="window.__xss=1">';
 const hoy='2026-11-12', ayer='2026-11-11';
 /* ¿quedó algo inyectado? (una imagen o un atributo onerror dentro de Estudiar) */

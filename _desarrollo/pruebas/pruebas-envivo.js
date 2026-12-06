@@ -28,7 +28,7 @@ function abrir(srv){return new JSDOM(html,{runScripts:"dangerously",pretendToBeV
 const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
 const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !!b;};
 const ev=doc=>doc.getElementById('evApp');
-const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="pru"]'); await sleep(100); clic(doc,'#pru [data-ir="estudio"]'); await sleep(100); };
+const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="estudio"]'); await sleep(100); };
 
 (async()=>{try{
   const srv=servidor();

@@ -19,7 +19,7 @@ const botonDe=(doc,txt)=>[...app(doc).querySelectorAll('.es-op')].find(b=>T(b.qu
 (async()=>{try{
   /* ═══ desafío: quien desafía ═══ */
   let d=abrir([2026,10,12,10,0]), w=d.window, doc=w.document; await sleep(1100);
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(100); clic(doc,'#pru [data-ir="estudio"]'); await sleep(100);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(100);
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(40); clic(doc,'[data-es="abrir"][data-v="bienes"]'); await sleep(80);
   clic(doc,'[data-es="preguntas"]'); await sleep(120);
   const orden=[], ordOpc=[];

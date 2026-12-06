@@ -8,14 +8,15 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | Ruta | Qué es |
 |---|---|
 | `index.html` | La app: solo el HTML de las secciones (unas 460 líneas). Desde la v2.9 el diseño y el código están en `app/`. |
-| `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css` y `diseno-v2.css`. Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
+| `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css`, `diseno-v2.css` y, desde la v2.11, `diseno-a.css` (estilo A «Granate sobrio»: letra Geist, granate `#8E1F24` sobre crema, Dona flotante y bienvenida con ilustración). Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
 | `estudiar/estudiar.js` | Código de Estudiar, más el índice de los mazos (lo escribe `versionar.py`). |
 | `estudiar/estudiar.css` | Estilos de Estudiar. Todas sus clases empiezan con `es-`. |
 | `estudiar/mazos/<ramo>.json` | Contenido de cada ramo: tarjetas, preguntas y temas. Un archivo por ramo. |
 | `respaldo/respaldo.js`, `respaldo/respaldo.css` | Más › Respaldo: descarga y carga un archivo con lo que la app guarda en el teléfono. No envía nada a internet. |
 | `envivo/envivo.js`, `envivo/envivo.css` | Modo en vivo para ayudantías: salas con código, preguntas proyectadas y respuestas del curso (Supabase). |
 | `datos/tech.js` | Malla (ajustada y no ajustada), créditos SCT y horarios del Vespertino TECH, más la regla de prerrequisitos (`prerrequisitosDe`). Desde la v2.8.2 es un solo archivo para la app y para `carga-2026/`: los horarios de cada período se cambian **solo aquí**. |
-| `fuentes/` | Letras servidas desde el propio sitio (licencia OFL): Nunito para la app e IBM Plex Sans (un archivo variable, con su versión angosta) para la coordinación. Sin Google Fonts desde la v2.8.2. |
+| `ilustraciones/` | Desde la v2.11: Dona (avatar), el estudiante de la bienvenida y la cabecera de Iuris Lab, en WebP sin fondo. Las hicieron Gemini (Dona y el estudiante) y ChatGPT (Iuris Lab); hay que declararlo en «Acerca de UApp». |
+| `fuentes/` | Letras servidas desde el propio sitio (licencia OFL): Geist para la app desde la v2.11 (antes Nunito, que sigue declarada) e IBM Plex Sans (un archivo variable, con su versión angosta) para la coordinación. Sin Google Fonts desde la v2.8.2. |
 | `sw.js` | Service worker: hace que la app funcione sin conexión (ver «Cómo llega la app al teléfono»). |
 | `manifest.json`, íconos, `logo-ccee.png` | Instalación como app y logo del CCEE. En la v2.8.2 se borraron cinco íconos que ya nadie usaba. |
 | `panel-admin.html`, `panel/panel.js` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa; desde la v2.9 su código está en `panel/panel.js` (un módulo) y el service worker no lo guarda. |
@@ -35,6 +36,18 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `.github/workflows/monitoreo.yml` | Cada hora corre `monitoreo.sh`; si algo falla dos veces seguidas abre un aviso («issue») en el repositorio y lo cierra solo cuando vuelve. GitHub pausa las tareas programadas tras 60 días sin cambios en el repositorio: basta un commit para reactivarlas. |
 | `_desarrollo/dona-ia/` | Dona con IA (v2.10): los seis reglamentos por artículo, las tablas y funciones de Supabase y la función «dona» que llama a Claude. Instalación y mantención en `_desarrollo/dona-ia/LEEME.md`. |
 | `_desarrollo/pruebas/` | Pruebas automáticas (ver más abajo). |
+
+## Las cinco pestañas (v2.11)
+
+| Pestaña | `data-tab` | Secciones que la dejan marcada |
+|---|---|---|
+| Inicio | `mural` | `mural` |
+| Mi semana | `hor` | `hor` (Horario), `plan` (Planificador) y `pru` (Fechas), con el selector «Horario / Fechas» |
+| Iuris Lab | `estudio` | `estudio` (antes «Estudiar», dentro de Notas) |
+| Mi carrera | `malla` | `malla` (Avance) y `calc` (Calculadora), con el selector «Avance / Calculadora» |
+| Más | `info` | `info` |
+
+La regla está en `go()` (`app/base.js`). Dona vuelve a ser un botón flotante (`#chatFab`) y también se abre desde Más.
 
 ## Cómo llega la app al teléfono
 
@@ -60,7 +73,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
    archivo cuando una versión las toque, no todas de una vez. Mismo esquema: `seccion/seccion.js` y `seccion/seccion.css`,
    cargados desde `index.html` con `?v=0` (luego `versionar.py` pone la versión real).
 2. **Prefijo por sección** en toda clase o id nuevo, para que no choquen: `es-` en Estudiar, `rs-` en Respaldo y `ev-` en
-   el modo en vivo. Otros ya en uso: `i2-` (Inicio), `sem-` (Esta semana), `cv-` (conversor de puntaje), `pr-` (promedio),
+   el modo en vivo. Otros ya en uso: `jov-` (bienvenida), `es-cab` (cabecera de Iuris Lab), `i2-` (Inicio), `sem-` (Esta semana), `cv-` (conversor de puntaje), `pr-` (promedio),
    `mv-` (malla), `guia-`, `dona-`.
 3. **Separar lo que calcula de lo que dibuja.** Las funciones que calculan (próxima evaluación, repaso espaciado,
    promedios) no deben tocar la pantalla. Así se prueban solas y se podrían reutilizar si algún día la app pasa a un framework.

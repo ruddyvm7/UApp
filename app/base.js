@@ -191,7 +191,7 @@ document.getElementById("reset").onclick=()=>{if(confirm("¿Reiniciar todo tu pr
 
 const SECS=["mural","malla","calc","estudio","hor","plan","pru","info"];
 function go(tab){if(tab==="solic")tab="info";/* el formulario del Centro está en Info (v2.8.2: se quitó la sección vieja, oculta) */
-  var _hl=(tab==="plan")?"hor":(tab==="calc"||tab==="estudio")?"pru":tab;/* Fechas y Simulador comparten la pestaña «Pruebas y notas» *//* el Planificador se abre desde Horarios: esa pestaña queda marcada */
+  var _hl=(tab==="plan"||tab==="pru")?"hor":(tab==="calc")?"malla":tab;/* v2.11 · cinco pestañas: «Mi semana» reúne Horario, Planificador y Fechas; «Mi carrera», Avance y Calculadora; Iuris Lab (estudio) tiene la suya */
   if(typeof logInteraccion==="function")logInteraccion(tab==="plan"?"planificador":tab,"ver seccion");
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===_hl));SECS.forEach(s=>document.getElementById(s).style.display=s===tab?"":"none");if(tab==="plan")planPropose();if(tab==="hor")renderHorView(horMode);else if(typeof renderMiniHor==="function")renderMiniHor();if(tab==="pru")renderPru(pruMode);if(tab==="calc"&&window.__renderCalc)window.__renderCalc();if(tab==="mural")renderMural();
   if(tab==="info"){var _is=document.getElementById("infoSolic");if(_is)_is.style.display=(!window.__jornada||window.__jornada==="tech")?"":"none";}

@@ -537,7 +537,7 @@
   var curJornada=null; window.__jornada=curJornada;
   function getJ(){try{var v=localStorage.getItem(KEYJ);return names[v]?v:null;}catch(e){return null;}}
   function setJ(j){try{if(names[j])localStorage.setItem(KEYJ,j);}catch(e){}}
-  function show(){var o=document.getElementById("jornadaOverlay");if(o)o.style.display="flex";}
+  function show(){var o=document.getElementById("jornadaOverlay");if(o){o.classList.toggle("jov-cambio",!!getJ());o.style.display="flex";}}/* v2.11 · con jornada ya elegida, la ventana solo pregunta la jornada (sin la bienvenida) */
   function hide(){var o=document.getElementById("jornadaOverlay");if(o)o.style.display="none";}
 
   /* --- Placeholder "pendiente de publicar" en secciones aún sin datos de la jornada --- */

@@ -65,5 +65,14 @@ async function preguntar(doc,q,ms=400){ const i=doc.getElementById('chatIn'); i.
   doc.getElementById('abrirDona').click(); await sleep(120);
   m=await preguntar(doc,'¿Con qué nota apruebo un ramo?');
   ok('Si la IA no está disponible, responde con lo guardado', /4,0/.test(T(m)) && !m.classList.contains('ia'));
+  /* ═══ v2.11 · respuesta respaldada en la ficha de la carrera ═══ */
+  const FICHA={id:'ficha-ccee',nombre:'Ficha de la carrera',norma:'Datos de UApp, actualizados al 6 de diciembre de 2026',articulo:1,seccion:'Centro de Estudiantes',
+    texto:'Centro de Estudiantes de Derecho, jornada vespertina, sede Temuco. Directiva 2026: presidenta, Camila Cea.',nota:null};
+  d=await cargar(()=>resp({estado:'respondida',respuesta:'La presidenta del Centro de Estudiantes es Camila Cea.',citas:[FICHA],contacto:null,id:9,token:'11111111-2222-4333-8444-555555555555'})); w=d.window; doc=w.document;
+  doc.getElementById('abrirDona').click(); await sleep(120);
+  m=await preguntar(doc,'¿Cómo se llama la presidenta del centro de alumnos?');
+  const fi=m&&m.querySelector('details.ia-art');
+  ok('Una respuesta con la ficha muestra su tema y su fecha, no un número de artículo', !!fi && T(fi.querySelector('summary'))==='Centro de Estudiantes · Ficha de la carrera' && /actualizados al 6 de diciembre de 2026/.test(T(fi)) && !/Art\./.test(T(fi.querySelector('summary'))));
+  ok('  y la etiqueta nombra la ficha', /reglamentos de la UA y la ficha de la carrera/.test(T(m.querySelector('.ia-etq'))));
 }catch(e){R.push('❌ Error: '+(e&&e.stack||e));}
 console.log(R.join('\n'));process.exit(0);})();

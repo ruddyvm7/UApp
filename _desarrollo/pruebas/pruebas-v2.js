@@ -18,8 +18,8 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
   /* ═══ Navegación y cabecera ═══ */
   let w=await inicio("https://miuapp.cl/?derechotech",[2026,9,13,19,40],TECH), doc=w.document;
   const etiquetas=[...doc.querySelectorAll('.tabbar .tab')].map(T);
-  ok('Navegación: '+etiquetas.join(' · '), etiquetas.join('|')==='Inicio|Horario|Notas|Avance|Más');
-  const secc={hor:'hor',pru:'pru',malla:'malla',info:'info',mural:'mural'}; let todas=true;
+  ok('Navegación: '+etiquetas.join(' · '), etiquetas.join('|')==='Inicio|Mi semana|Iuris Lab|Mi carrera|Más');
+  const secc={hor:'hor',estudio:'estudio',malla:'malla',info:'info',mural:'mural'}; let todas=true;
   for(const [tab,id] of Object.entries(secc)){ doc.querySelector('.tabbar .tab[data-tab="'+tab+'"]').click(); await sleep(150);
     if(!vis(doc.getElementById(id))||!doc.querySelector('.tabbar .tab[data-tab="'+tab+'"]').classList.contains('active')) todas=false; }
   ok('  cada sección se abre y queda marcada', todas);
@@ -69,7 +69,7 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
   ok('v2.1 · Inicio: el Mural va antes que Tu avance', !!tit && !!(tit.compareDocumentPosition(doc.getElementById('avanceMini')) & 4));
   ok('v2.1 · el lema ya no aparece en ninguna parte', !/Tu voz, nuestra causa/.test(doc.body.textContent));
   const segs=[...doc.querySelectorAll('#pru .seg2-b')].map(T).join('|');
-  ok('v2.1 · el selector dice «Fechas | Calculadora | Estudiar»', segs==='Fechas|Calculadora|Estudiar');
+  ok('v2.11 · el selector de Mi semana dice «Horario | Fechas»', segs==='Horario|Fechas');
   ok('  y la sección se titula «Calculadora de notas»', /Calculadora de notas/.test(T(doc.querySelector('#calc .h1'))));
   ok('v2.1 · los botones de acción ya no llevan emojis', T(doc.getElementById('toAllPru'))==='Todas las pruebas' && T(doc.getElementById('dlHor'))==='PDF');
   doc.querySelector('.tab[data-tab="malla"]').click(); await sleep(250);
@@ -82,7 +82,7 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
   const n2=+(T(doc.getElementById('avanceTop')).match(/(\d+) de 55/)||[])[1];
   ok('  y se actualiza al marcar un ramo ('+n1+' → '+n2+')', !!libre && n2===n1+1);
   ok('v2.1 · la leyenda usa los colores nuevos y minúsculas', /Aprobado/.test(T(doc.querySelector('#malla .legend'))) && /u2-ok/.test(doc.querySelector('#malla .legend').innerHTML));
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(250);
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(250);
   const pi=doc.querySelector('#pru .pinfo'); if(pi) pi.click(); await sleep(80); const abre=pi&&pi.classList.contains('abierto'); if(pi) pi.click(); await sleep(80);
   ok('v2.1 · Notas: el recuadro del calendario se abre y se cierra', abre && !pi.classList.contains('abierto'));
   doc.body.classList.add('reduce-motion'); doc.querySelector('.tab[data-tab="hor"]').click(); await sleep(150);

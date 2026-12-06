@@ -19,7 +19,7 @@ async function preparar(url,niveles){
 (async()=>{try{
   /* ═══ DIURNO ═══ */
   let {w,doc}=await preparar("https://miuapp.cl/?derechodiurno",null);
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(300); w.renderPru('all'); await sleep(200);
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(300); w.renderPru('all'); await sleep(200);
   const tarjetas=doc.querySelectorAll('#pruList .ecard').length;
   ok('Diurno: el calendario de pruebas se publica ('+tarjetas+' asignaturas)', tarjetas>=35 && !/todavía no está publicado/.test(T(doc.getElementById('pruList'))));
   ok('Diurno: con la nota oficial de primavera 2026', /Calendario oficial de la Carrera, primavera 2026/.test(T(doc.getElementById('pruList'))));

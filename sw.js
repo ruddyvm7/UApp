@@ -52,7 +52,7 @@ self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     try { await c.add("./manifest.json"); } catch (_) {}
-    try { const f = await fetch("./fuentes/nunito-latin-wght-normal.woff2"); if (sirve(f, false)) await c.put(new URL("./fuentes/nunito-latin-wght-normal.woff2", self.registration.scope).href, f); } catch (_) {}
+    try { const f = await fetch("./fuentes/geist-variable.woff2"); if (sirve(f, false)) await c.put(new URL("./fuentes/geist-variable.woff2", self.registration.scope).href, f); } catch (_) {}   /* v2.11: la letra es Geist */
     /* la app y los archivos con versión que usa, para que funcione sin conexión desde la primera visita */
     try {
       const resp = await fetch("./index.html", { cache: "no-cache" });

@@ -49,7 +49,7 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   ok('  los 55 ramos con su estado, por nivel', (pdf.match(/<tr><td>/g)||[]).length===55 && (pdf.match(/class="niv"/g)||[]).length===14 && /Aprobado/.test(pdf) && /Pendiente|Bloqueado/.test(pdf));
   ok('  y aclara que no es un certificado oficial', /No es un certificado oficial/.test(pdf));
   /* ═══ 4 · Estudiar: modo Artículos ═══ */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(80); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(120);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(120);
   doc.querySelector('[data-es="linea"][data-v="civil"]').click(); await sleep(60);
   doc.querySelector('[data-es="abrir"][data-v="acto-juridico"]').click(); await sleep(80);
   ok('Estudiar ofrece un tercer modo: «Artículos»', !!doc.querySelector('[data-es="articulos"]') && /Artículos/.test(T(doc.querySelector('[data-es="articulos"]'))));

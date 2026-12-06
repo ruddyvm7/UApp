@@ -23,6 +23,17 @@ Reglamento General del Estudiante de Pregrado (Res. 009/2024 con la 283/2024), C
 Validación de Estudios y Traslados (Res. 238/2023), Organizaciones Estudiantiles (Res. 275/2024), Uso de Herramientas
 de IA (Res. 220/2023) y Bibliotecas (Res. 54/2009).
 
+## Ficha de la carrera (v2.11)
+
+Datos prácticos que no están en ningún reglamento, en la constante `FICHA` de `funcion/index.ts`: directiva del Centro
+de Estudiantes, autoridades y contactos, servicios de la sede, fechas del período, apoyo y bienestar, y qué es UApp.
+Dona la cita igual que un artículo (ids `ficha-…`) y la app la muestra con su tema y la fecha `FICHA_FECHA`.
+Va al final de los reglamentos, dentro de la caché, así que no sube el costo por pregunta.
+
+**Al cambiar un dato** (directiva nueva, otra autoridad, otro trimestre): editar el texto en `FICHA`, poner la fecha
+del día en `FICHA_FECHA`, correr las pruebas y volver a publicar la función (paso 4 de la instalación: Edge Functions ›
+`dona` › Code, pegar `funcion/index.ts` completo y «Deploy»). No hay que tocar la base.
+
 ## Instalación en Supabase (una vez)
 
 1. **Clave de la API:** en claude.ai › Settings › Billing › API credits › «Link organization». En platform.claude.com,

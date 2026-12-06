@@ -27,7 +27,7 @@ async function dona(doc,q){ doc.getElementById('abrirDona').click(); await sleep
   ok('  líneas dentro del estándar y saltos CRLF', Math.max(...ics.split('\r\n').map(l=>Buffer.byteLength(l)))<=75 && !/[^\r]\n/.test(ics));
   fs.writeFileSync(require('os').tmpdir()+'/horario_prueba.ics',ics);
   /* ═══ 2 · conversor de puntaje a nota ═══ */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(80); doc.querySelector('#pru [data-ir="calc"]').click(); await sleep(150);
+  doc.querySelector('.tab[data-tab="malla"]').click(); await sleep(80); doc.querySelector('#malla [data-ir="calc"]').click(); await sleep(150);
   const set=(id,v)=>{ const e=doc.getElementById(id); e.value=v; e.dispatchEvent(new w.Event('input')); };
   set('cvT','60'); set('cvE','60');
   const casos=[['36','4,0'],['45','5,1'],['30','3,5'],['0','1,0'],['60','7,0']]; let bien=true;
@@ -57,7 +57,7 @@ async function dona(doc,q){ doc.getElementById('abrirDona').click(); await sleep
   m=await dona(doc,'¿Cuánta asistencia necesito?');
   ok('Diurno: Dona cita el art. 21 en asistencia', /Fuente: Reglamento General del Estudiante de Pregrado, art\. 21/.test(T(m)));
   /* ═══ 5 · Estudiar: LeyChile y revisión docente ═══ */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(80); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(120);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(120);
   doc.querySelector('[data-es="linea"][data-v="civil"]').click(); await sleep(60);
   doc.querySelector('[data-es="abrir"][data-v="acto-juridico"]').click(); await sleep(80);
   ok('Estudiar: el ramo avisa «Contenido en revisión docente»', /Contenido en revisión docente/.test(T(doc.getElementById('estudioApp'))));

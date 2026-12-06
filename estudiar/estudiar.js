@@ -399,7 +399,7 @@
   }
   /* portada: un botón por línea, con sus ramos, sus tarjetas y lo que hay para hoy */
   function vistaInicio(){
-    var h='<h1 class="h1 serif">Estudiar</h1><p class="lead">Elige una línea y luego tu ramo para repasar con tarjetas y preguntas. Tu progreso se guarda en este teléfono.</p>';
+    var h='';   /* v2.11 · el título y la explicación los da la cabecera de Iuris Lab (index.html, .es-cab) */
     var rc=racha(); if(rc) h+='<p class="es-racha">Racha de '+plural(rc,"día","días")+'</p>';
     var sc=simulacroCercano(); if(sc) h+=botonSimulacro(sc);
     var p=masPendiente(); if(p) h+=botonRepaso(p,true);
@@ -646,7 +646,7 @@
   function abrirDesafioDelEnlace(){
     var d=leerDesafio(location.hash); if(!d) return;
     try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-    var b=document.querySelector('[data-ir="estudio"]'); if(b) b.click();
+    var b=document.querySelector('.tab[data-tab="estudio"]'); if(b) b.click();
     V.m=d.m; V.vt=false; V.l=lineaDe(d.m); S=null;
     conMazo(d.m,function(){ if(!iniciarDesafio(d)) pintar(); });
     window.scrollTo(0,0);
@@ -783,11 +783,11 @@
     for(var m in MAZOS){ if(empezado(m)){ alguno=true; break; } }
     if(p) box.innerHTML=botonRepaso(p,false);
     else if(!alguno){   /* la invitación lleva a la portada, donde se elige la línea */
-      box.innerHTML='<button type="button" class="es-repaso" data-ir2="lineas"><span class="es-ico">'+ICO_TARJ+'</span><span><b>Nuevo: Estudiar</b> <small>Tarjetas y preguntas de tus ramos, con repaso inteligente.</small></span><span class="i2-avc-ir">Probar</span></button>';
+      box.innerHTML='<button type="button" class="es-repaso" data-ir2="lineas"><span class="es-ico">'+ICO_TARJ+'</span><span><b>Nuevo: Iuris Lab</b> <small>Tarjetas y preguntas de tus ramos, con repaso inteligente.</small></span><span class="i2-avc-ir">Probar</span></button>';
     }else box.innerHTML="";
   }
   function abrirDesdeInicio(m,directo){
-    var b=document.querySelector('[data-ir="estudio"]'); if(b) b.click();
+    var b=document.querySelector('.tab[data-tab="estudio"]'); if(b) b.click();
     V.m=m; V.vt=false; V.l=m?lineaDe(m):null; S=null; ESPERA=null; if(directo) conMazo(m,function(){ iniciarTarjetas(m); }); else pintar();
     window.scrollTo(0,0);
   }
@@ -839,11 +839,16 @@
       else if(a==="sig") siguiente();
       else if(a==="salir"){ pararReloj(); S=null; pintar(); }
     });
+    /* v2.11 · Iuris Lab tiene su pestaña: antes de que la pestaña cambie de sección, se anota si ya se estaba ahí */
+    var enIurisLab=false;
+    document.addEventListener("click",function(e){
+      if(e.target.closest&&e.target.closest('.tab[data-tab="estudio"]')){ var sec=document.getElementById("estudio"); enIurisLab=!!sec&&sec.style.display!=="none"; }
+    },true);
     document.addEventListener("click",function(e){
       var r=e.target.closest?e.target.closest("[data-ir2]"):null;
       if(r){ var m=r.getAttribute("data-ir2"); if(!MAZOS[m]) m=null; abrirDesdeInicio(m,!!m&&empezado(m)&&resumen(m).vencidas>0); return; }
-      if(e.target.closest&&e.target.closest('[data-ir="estudio"]')){
-        if(e.target.closest("#estudio")&&!S){ V.m=null; V.l=null; V.vt=false; ESPERA=null; }   /* tocar «Estudiar» estando ahí vuelve a las líneas */
+      if(e.target.closest&&e.target.closest('.tab[data-tab="estudio"]')){
+        if(enIurisLab&&!S){ V.m=null; V.l=null; V.vt=false; ESPERA=null; }   /* v2.11 · tocar la pestaña Iuris Lab estando ahí vuelve a las líneas */
         setTimeout(pintar,0);
       }
       if(e.target.closest&&e.target.closest('.tab[data-tab="mural"],.brand2')) setTimeout(pintarRepaso,0);

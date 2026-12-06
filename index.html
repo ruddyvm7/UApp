@@ -8,7 +8,7 @@
      ambos con huella SRI). Ningún código en línea: todo está en app/, estudiar/, envivo/, respaldo/ y datos/.
      Los estilos en línea se permiten (atributos style); los datos solo van a Supabase. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://pohrbljeamhfkcjxikct.supabase.co wss://pohrbljeamhfkcjxikct.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="theme-color" content="#FBF5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF7F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171213" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="index, follow">
 <meta name="description" content="UApp · Plataforma estudiantil de la Carrera de Derecho de la Universidad Autónoma de Chile, sede Temuco: malla y avance curricular, horarios, planificador de carga, calendario de evaluaciones, simulador de notas y avisos oficiales.">
@@ -29,21 +29,32 @@
 <title>UApp · Centro de Estudiantes Derecho</title>
 <!-- v2.8.2 · la letra Nunito se sirve desde el propio sitio (fuentes/, licencia OFL): sin Google Fonts, nada frena el
      primer pintado ni se le avisa a otro servidor cada vez que alguien abre la app. Fraunces, Inter y Plex Mono se quitaron -->
-<link rel="preload" href="fuentes/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app/base.css?v=890d959f5349">
+<!-- v2.11 · estilo A: la letra pasa a Geist (fuentes/, licencia OFL), servida desde el propio sitio como Nunito -->
+<link rel="preload" href="fuentes/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/base.css?v=2bc24ffb360a">
 </head>
 <body>
 <link rel="stylesheet" href="app/complementos.css?v=3f51570cd653">
 <link rel="stylesheet" href="app/diseno-v2.css?v=12a0c931316a">
-<link rel="stylesheet" href="estudiar/estudiar.css?v=9bab9e6c31e7">
+<link rel="stylesheet" href="app/diseno-a.css?v=edef5094078e">
+<link rel="stylesheet" href="estudiar/estudiar.css?v=a5e17e10b351">
 <link rel="stylesheet" href="respaldo/respaldo.css?v=bf82b5fb950c">
 <link rel="stylesheet" href="envivo/envivo.css?v=62d76a19738c">
 <div id="jornadaOverlay" class="jov">
   <div class="jov-card">
     <img class="jov-logo" id="jovLogo" alt="UApp">
-    <p class="jov-title">Te damos la bienvenida a UApp</p>
-    <p class="jov-sub">Para mostrarte la información correcta, cuéntanos cuál es tu jornada:</p>
-    <div class="jov-opts">
+    <div class="jov-escena" aria-hidden="true">
+      <span class="jov-circulo"></span>
+      <svg class="jov-brillo jov-b1" viewBox="0 0 24 24" width="18" height="18"><path d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/></svg>
+      <svg class="jov-brillo jov-b2" viewBox="0 0 24 24" width="13" height="13"><path d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/></svg>
+      <img class="jov-estudiante" src="ilustraciones/estudiante.webp?v=62f2be9af123" alt="" width="165" height="320">
+      <span class="jov-globo"><b>¡Hola!</b>Te muestro tu carrera.</span>
+    </div>
+    <p class="jov-eyebrow">Hecha por estudiantes de Derecho</p>
+    <p class="jov-title">Tu carrera, en un solo lugar</p>
+    <p class="jov-sub">Horario, evaluaciones, avisos y tu malla, siempre al día. Y si te surge una duda, Dona te responde.</p>
+    <p class="jov-preg" id="jovPreg">¿En qué jornada estudias?</p>
+    <div class="jov-opts" role="group" aria-labelledby="jovPreg">
       <button type="button" class="jov-opt" data-j="diurno">
         <span class="jov-op-name">Diurno</span>
         <span class="jov-op-desc">Clases de día · régimen semestral</span>
@@ -58,6 +69,7 @@
       </button>
     </div>
     <p class="jov-foot">Podrás cambiar de jornada cuando quieras desde la barra superior.</p>
+    <a class="jov-otra" href="mailto:cceedereua@gmail.com?subject=Quiero%20UApp%20en%20mi%20carrera">¿Otra carrera o sede? Pide UApp para la tuya</a>
   </div>
 </div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -67,9 +79,9 @@
   <button type="button" class="brand2" data-ir="mural" aria-label="UApp, ir al inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="39.0 -760.0 2640.0 990.0" role="img" aria-label="UApp"><path d="M376 11Q299 11 240.0 -8.5Q181 -28 140.5 -67.0Q100 -106 79.5 -164.5Q59 -223 59 -300V-621Q59 -667 83.0 -690.5Q107 -714 151 -714Q196 -714 219.5 -690.5Q243 -667 243 -621V-298Q243 -221 277.0 -182.0Q311 -143 376 -143Q440 -143 474.0 -182.0Q508 -221 508 -298V-621Q508 -667 531.5 -690.5Q555 -714 599 -714Q643 -714 666.0 -690.5Q689 -667 689 -621V-300Q689 -197 653.5 -127.5Q618 -58 548.0 -23.5Q478 11 376 11Z" fill="currentColor"/><path d="M804 9Q773 9 752.0 -5.5Q731 -20 726.0 -45.5Q721 -71 735 -103L984 -639Q1002 -678 1028.5 -696.0Q1055 -714 1089 -714Q1123 -714 1148.5 -696.0Q1174 -678 1193 -639L1442 -103Q1458 -71 1453.5 -45.0Q1449 -19 1428.5 -5.0Q1408 9 1378 9Q1338 9 1316.5 -9.0Q1295 -27 1278 -67L1224 -194L1294 -143H882L953 -194L899 -67Q881 -27 862.0 -9.0Q843 9 804 9ZM1087 -513 971 -236 943 -284H1234L1206 -236L1089 -513Z" fill="currentColor"/><path d="M1596 189Q1554 189 1531.0 166.0Q1508 143 1508 99V-412Q1508 -455 1530.5 -478.0Q1553 -501 1595 -501Q1638 -501 1660.5 -478.0Q1683 -455 1683 -412V-354L1672 -403Q1686 -448 1730.5 -475.5Q1775 -503 1832 -503Q1896 -503 1944.5 -472.0Q1993 -441 2020.0 -384.0Q2047 -327 2047 -246Q2047 -167 2020.0 -109.0Q1993 -51 1944.5 -20.0Q1896 11 1832 11Q1777 11 1733.0 -15.0Q1689 -41 1674 -83H1686V99Q1686 143 1662.5 166.0Q1639 189 1596 189ZM1776 -120Q1803 -120 1823.5 -133.5Q1844 -147 1856.0 -174.5Q1868 -202 1868 -246Q1868 -313 1842.0 -342.5Q1816 -372 1776 -372Q1749 -372 1728.0 -359.0Q1707 -346 1695.0 -318.5Q1683 -291 1683 -246Q1683 -180 1709.0 -150.0Q1735 -120 1776 -120Z" fill="currentColor"/><path d="M2208 189Q2166 189 2143.0 166.0Q2120 143 2120 99V-412Q2120 -455 2142.5 -478.0Q2165 -501 2207 -501Q2250 -501 2272.5 -478.0Q2295 -455 2295 -412V-354L2284 -403Q2298 -448 2342.5 -475.5Q2387 -503 2444 -503Q2508 -503 2556.5 -472.0Q2605 -441 2632.0 -384.0Q2659 -327 2659 -246Q2659 -167 2632.0 -109.0Q2605 -51 2556.5 -20.0Q2508 11 2444 11Q2389 11 2345.0 -15.0Q2301 -41 2286 -83H2298V99Q2298 143 2274.5 166.0Q2251 189 2208 189ZM2388 -120Q2415 -120 2435.5 -133.5Q2456 -147 2468.0 -174.5Q2480 -202 2480 -246Q2480 -313 2454.0 -342.5Q2428 -372 2388 -372Q2361 -372 2340.0 -359.0Q2319 -346 2307.0 -318.5Q2295 -291 2295 -246Q2295 -180 2321.0 -150.0Q2347 -120 2388 -120Z" fill="currentColor"/></svg></button>
   <div class="tabbar" role="navigation" aria-label="Secciones de UApp">
   <button class="tab active" data-tab="mural"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 9v11h4.8v-5.6h3.4V20h4.8V9"/></svg></span><span class="tl">Inicio</span></button>
-  <button class="tab" data-tab="hor"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span class="tl">Horario</span></button>
-  <button class="tab" data-tab="pru"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3.2h6v3H9z"/><path d="m9 13.2 2.1 2.1 4.1-4.3"/></svg></span><span class="tl">Notas</span></button>
-  <button class="tab" data-tab="malla"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V6"/><path d="M17 20v-4"/></svg></span><span class="tl">Avance</span></button>
+  <button class="tab" data-tab="hor"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span class="tl">Mi semana</span></button>
+  <button class="tab" data-tab="estudio"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10.5 3v5.5L5 18.2A1.9 1.9 0 0 0 6.7 21h10.6a1.9 1.9 0 0 0 1.7-2.8L13.5 8.5V3"/><path d="M7.4 15h9.2"/></svg></span><span class="tl">Iuris Lab</span></button>
+  <button class="tab" data-tab="malla"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V6"/><path d="M17 20v-4"/></svg></span><span class="tl">Mi carrera</span></button>
   <button class="tab" data-tab="info"><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="tl">Más</span></button>
 </div>
   <button type="button" id="a11yHead" class="jchip jchip-ic" aria-label="Accesibilidad"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.8" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5"/><path d="M12 10v4.5"/><path d="m12 14.5-3 5.5"/><path d="m12 14.5 3 5.5"/></svg></button>
@@ -102,6 +114,7 @@
 </div></section>
 <section id="malla" style="display:none">
   <div class="wrap">
+    <div class="seg2" role="group" aria-label="Mi carrera"><button type="button" class="seg2-b on" data-ir="malla" aria-pressed="true">Avance</button><button type="button" class="seg2-b" data-ir="calc" aria-pressed="false">Calculadora</button></div>
     <h1 class="h1 serif">Mi avance curricular</h1>
     <p class="lead">Tu progreso se guarda en este dispositivo.</p>
     <div id="avanceTop"></div>
@@ -137,7 +150,7 @@
 <section id="calc" style="display:none">
   <div class="toprule"></div>
   <div class="wrap">
-    <div class="seg2" role="group" aria-label="Pruebas y notas"><button type="button" class="seg2-b" data-ir="pru" aria-pressed="false">Fechas</button><button type="button" class="seg2-b on" data-ir="calc" aria-pressed="true">Calculadora</button><button type="button" class="seg2-b" data-ir="estudio" aria-pressed="false">Estudiar</button></div>
+    <div class="seg2" role="group" aria-label="Mi carrera"><button type="button" class="seg2-b" data-ir="malla" aria-pressed="false">Avance</button><button type="button" class="seg2-b on" data-ir="calc" aria-pressed="true">Calculadora</button></div>
     <div class="calchead">
       <div>
         <h1 class="h1 serif">Calculadora de notas</h1>
@@ -152,12 +165,21 @@
   </div>
 </section>
 <section id="estudio" style="display:none"><div class="wrap">
-  <div class="seg2" role="group" aria-label="Pruebas y notas"><button type="button" class="seg2-b" data-ir="pru" aria-pressed="false">Fechas</button><button type="button" class="seg2-b" data-ir="calc" aria-pressed="false">Calculadora</button><button type="button" class="seg2-b on" data-ir="estudio" aria-pressed="true">Estudiar</button></div>
+  <div class="es-cab">
+    <div class="es-cab-txt">
+      <p class="es-cab-eyebrow">Bienvenido a tu laboratorio de Derecho</p>
+      <h1 class="es-cab-h1">Iuris Lab</h1>
+      <p class="es-cab-lead">Estudia tus ramos con fórmulas de repaso que funcionan. Prueba cada una, mide cuánto sabes y quédate con la que mejor te resulte.</p>
+      <p class="es-cab-nota">Tu progreso se guarda en este teléfono.</p>
+    </div>
+    <img class="es-cab-ilus" src="ilustraciones/iuris-lab.webp?v=ce733cce8030" alt="" width="160" height="103">
+  </div>
   <div id="estudioApp"></div>
   <div id="estudioAviso" class="sr-solo" role="status" aria-live="polite"></div>
 </div></section>
 
 <section id="hor" style="display:none"><div class="wrap">
+  <div class="seg2" role="group" aria-label="Mi semana"><button type="button" class="seg2-b on" data-ir="hor" aria-pressed="true">Horario</button><button type="button" class="seg2-b" data-ir="pru" aria-pressed="false">Fechas</button></div>
   <h1 class="mh serif">Horario del trimestre</h1><div class="msub">3er trimestre 2026.</div>
   <div class="mallaSwitch horBtns">
     <button type="button" class="mSwBtn" id="toAllHor">Todos los horarios</button> <button type="button" class="mSwBtn" id="toPlan">Planificador de carga</button> <button type="button" class="mSwBtn pdfBtn" id="dlHor" title="Generar un PDF con tu horario" aria-label="Generar un PDF con tu horario">PDF</button><button type="button" class="mSwBtn" id="icsHor" title="Agregar tus clases al calendario del teléfono">Al calendario</button>
@@ -186,7 +208,7 @@
 </div></section>
 
 <section id="pru" style="display:none"><div class="wrap">
-  <div class="seg2" role="group" aria-label="Pruebas y notas"><button type="button" class="seg2-b on" data-ir="pru" aria-pressed="true">Fechas</button><button type="button" class="seg2-b" data-ir="calc" aria-pressed="false">Calculadora</button><button type="button" class="seg2-b" data-ir="estudio" aria-pressed="false">Estudiar</button></div>
+  <div class="seg2" role="group" aria-label="Mi semana"><button type="button" class="seg2-b" data-ir="hor" aria-pressed="false">Horario</button><button type="button" class="seg2-b on" data-ir="pru" aria-pressed="true">Fechas</button></div>
   <h1 class="mh serif">Calendario de pruebas</h1>
   <div class="msub">3er trimestre 2026 · solemnes y exámenes finales.</div>
   <div class="mallaSwitch horBtns" style="margin:10px 0 4px">
@@ -303,7 +325,7 @@
     <p>UApp es una herramienta gratuita creada por el Centro de Estudiantes de Derecho Vespertino TECH. Tu avance, notas, ramos inscritos, progreso en Estudiar y RUT se guardan <b>únicamente en este teléfono</b> (en el navegador): no se envían a nuestra base de datos ni los vemos nosotros. Tu RUT sale del teléfono solo si abres la <b>solicitud de toma de carga</b>: va dentro del formulario de la Carrera. Ese formulario y el de reportes son de Microsoft y se rigen por sus propias políticas.</p>
     <p>Para saber cuánto se usa la app, UApp anota sin tu nombre ni RUT: una <b>visita</b> por día y teléfono (con tu jornada y si la app está instalada) y qué secciones y acciones se usan.</p>
     <p>Las preguntas que escribes al asistente <b>Dona Tech</b> y los <b>reportes de error</b> de las tarjetas se guardan sin tu identidad (solo el texto y tu jornada) para mejorar las respuestas y el contenido. Los lee la directiva del CCEE que administra la app. Por eso te pedimos <b>no escribir datos personales</b> en el asistente ni en los reportes; si Dona detecta un RUT, un correo o un teléfono, no guarda ni envía la pregunta.</p>
-    <p><b>Dona con IA.</b> Cuando Dona no tiene una respuesta guardada, envía tu pregunta y tu jornada a <b>Claude</b>, un modelo de inteligencia artificial de la empresa <b>Anthropic</b>, que la procesa en Estados Unidos y responde usando solo los reglamentos de la Universidad. Anthropic declara que no usa estos datos para entrenar sus modelos. La pregunta, la respuesta y si te sirvió se guardan hasta 90 días para revisar la calidad, sin tu nombre ni RUT. Para limitar cuántas preguntas se hacen al día, tu teléfono se identifica con un código al azar, y la base guarda solo un resumen de ese código que cambia cada día. Las respuestas generadas con IA llevan esa etiqueta y muestran el artículo en que se basan: revisa siempre el texto del reglamento.</p>
+    <p><b>Dona con IA.</b> Cuando Dona no tiene una respuesta guardada, envía tu pregunta y tu jornada a <b>Claude</b>, un modelo de inteligencia artificial de la empresa <b>Anthropic</b>, que la procesa en Estados Unidos y responde usando solo los reglamentos de la Universidad y la ficha de la carrera (directiva del Centro de Estudiantes, autoridades, servicios y fechas, con su fecha de actualización). Anthropic declara que no usa estos datos para entrenar sus modelos. La pregunta, la respuesta y si te sirvió se guardan hasta 90 días para revisar la calidad, sin tu nombre ni RUT. Para limitar cuántas preguntas se hacen al día, tu teléfono se identifica con un código al azar, y la base guarda solo un resumen de ese código que cambia cada día. Las respuestas generadas con IA llevan esa etiqueta y muestran el artículo en que se basan: revisa siempre el texto del reglamento.</p>
     <p>En el <b>modo en vivo</b> solo se envía la alternativa que eliges, junto a un código al azar de tu teléfono: nunca tu nombre. Las salas se borran al día siguiente. Un <b>desafío</b> lleva tu resultado en el enlace, no tu nombre. El <b>respaldo</b> es un archivo que queda en tu teléfono: UApp no lo recibe y no incluye tu RUT.</p>
     <p>Dónde están los datos: avisos, evaluaciones, visitas, preguntas, respuestas de Dona y salas en vivo se guardan en <b>Supabase</b>, con servidores en São Paulo (Brasil). La app se publica en GitHub Pages a través de Cloudflare y descarga dos bibliotecas desde jsDelivr: como en cualquier sitio web, esos servicios reciben la dirección IP de tu conexión al cargar la página.</p>
     <h2 class="serif">Términos de uso</h2>
@@ -318,11 +340,12 @@
   <p class="sm" style="margin-top:8px"><button type="button" id="openLegal" class="lnk-legal">Términos y Privacidad</button></p>
 </footer>
 
-<button id="chatFab" aria-label="Abrir preguntas frecuentes">💬</button>
+<button type="button" id="chatFab" aria-label="Pregúntale a Dona"><span class="dona-ava"><img src="ilustraciones/dona.webp?v=a230b4a8f332" alt="" width="44" height="44"><span class="dona-linea" aria-hidden="true"></span></span><span class="dona-txt"><b>Dona</b><small>Pregúntame</small></span></button>
 <div id="chatPanel" class="chatpanel" style="display:none" role="dialog" aria-modal="true" aria-labelledby="chatTit" aria-describedby="chatSub">
   <div class="chathead">
+    <img class="dona-cab" src="ilustraciones/dona.webp?v=a230b4a8f332" alt="" width="40" height="40">
     <h2 class="chatname serif" id="chatTit">Dona <span class="ia">Tech</span></h2>
-    <div class="chatsub" id="chatSub">Preguntas frecuentes y reglamentos de la UA</div>
+    <div class="chatsub" id="chatSub">Preguntas frecuentes, reglamentos y datos de la carrera</div>
     <button type="button" id="chatClose" aria-label="Cerrar Dona">✕</button>
   </div>
   <div id="chatMsgs" class="chatmsgs" role="log" aria-live="polite" aria-label="Conversación con Dona"></div>
@@ -443,20 +466,20 @@
      mientras se descarga, y los scripts lo siguen encontrando listo, en el mismo orden que antes -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous"></script>
 <script src="datos/tech.js?v=b2713b001a05"></script>
-<script src="app/base.js?v=44b19984a456"></script>
+<script src="app/base.js?v=87c42fb2f846"></script>
 <script src="app/malla.js?v=95390007e013"></script>
 <script src="app/solicitud.js?v=9427f540179a"></script>
 <script src="app/horarios.js?v=b4b5827cfece"></script>
 <script src="app/pruebas.js?v=659cd5d4c465"></script>
 <script src="app/mural.js?v=5a2adc749587"></script>
-<script src="app/dona.js?v=534add7ed481"></script>
+<script src="app/dona.js?v=bbbec78a3121"></script>
 <script src="app/sw-registro.js?v=85f19586b653"></script>
 <script src="app/accesibilidad.js?v=30dbc372b0d7"></script>
-<script src="app/jornadas.js?v=6d7340650df6"></script>
+<script src="app/jornadas.js?v=fa912a6d7b40"></script>
 <script src="app/cierre-periodo.js?v=93092fdf94f9"></script>
 <script src="app/evaluaciones.js?v=e186493ca958"></script>
 <script src="app/inicio.js?v=395d1f5bf9ba"></script>
-<script src="estudiar/estudiar.js?v=41ad5b905cc7"></script>
+<script src="estudiar/estudiar.js?v=ff3a0e2990d1"></script>
 <script src="respaldo/respaldo.js?v=5d9d94704cf9"></script>
 <script src="envivo/envivo.js?v=ef13254c6716"></script>
 <script src="app/extras-horario.js?v=988e64825367"></script>

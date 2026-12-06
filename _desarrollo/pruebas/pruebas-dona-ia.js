@@ -150,6 +150,23 @@ const TEL = '0f8e2c1a-3b4d-4e5f-8a9b-0c1d2e3f4a5b';
     j = await r.json();
     ok('Con otra clave no se valora', j.estado === 'no_valorada');
 
+    /* ── v2.11 · Ficha de la carrera ── */
+    ok('La ficha trae la directiva del Centro de Estudiantes, autoridades, servicios, fechas y UApp, con fecha',
+      F.FICHA.map(f => f.id).join(',') === 'ficha-ccee,ficha-autoridades,ficha-servicios,ficha-calendario,ficha-apoyo,ficha-uapp' &&
+      F.FICHA.every(f => f.reglamento === 'ficha' && f.nombre === 'Ficha de la carrera' && f.norma.includes(F.FICHA_FECHA) && f.texto.length > 80) &&
+      /presidenta, Camila Cea/.test(F.FICHA[0].texto));
+    ok('Las instrucciones explican la ficha y su fecha', /ficha de la carrera/.test(F.INSTRUCCIONES) && F.INSTRUCCIONES.includes(F.FICHA_FECHA));
+    F._olvidarArticulos();
+    m = mundo({ entrada: { estado: 'respondida', respuesta: 'La presidenta del Centro de Estudiantes es Camila Cea (información de UApp actualizada al 6 de diciembre de 2026).', citas: ['ficha-ccee'], contacto: '' } });
+    r = await F.atender(pedir({ pregunta: '¿Cómo se llama la presidenta del centro de alumnos?', jornada: 'tech', telefono: TEL }), m.deps);
+    j = await r.json();
+    const sis = m.aClaude[0].body.system[1];
+    ok('La ficha va a Claude al final de los reglamentos, dentro de la caché', sis.cache_control && /<reglamento id="ficha" nombre="Ficha de la carrera"/.test(sis.text) && sis.text.indexOf('id="ficha-ccee"') > sis.text.indexOf('id="' + ARTS[ARTS.length - 1].id + '"'));
+    ok('Una respuesta respaldada en la ficha se acepta y devuelve su texto y su fecha',
+      r.status === 200 && j.estado === 'respondida' && j.citas.length === 1 && j.citas[0].id === 'ficha-ccee' && j.citas[0].texto === F.FICHA[0].texto && j.citas[0].norma.includes(F.FICHA_FECHA));
+    const lf = F.leer({ content: [{ type: 'tool_use', name: 'responder', input: { estado: 'respondida', respuesta: 'x', citas: ['ficha-inventada'] } }] }, new Map(ARTS.concat(F.FICHA).map(a => [a.id, a])));
+    ok('  pero una parte de la ficha que no existe no cuenta como respaldo', lf.estado === 'sin_base' && !lf.citas.length);
+
     /* La clave secreta antigua (JWT) también sirve */
     ok('Lee la clave secreta nueva o la antigua de Supabase',
       F.claveSecreta(k => ({ SUPABASE_SECRET_KEYS: '{"default":"sb_secret_x"}' })[k]) === 'sb_secret_x' &&

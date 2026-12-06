@@ -209,3 +209,18 @@ body.dark .es-rev{background:#3A2F18;color:#F3C969}
 .es-enlace textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--cb);border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);resize:none}
 .es-vivo{margin-top:14px}
 .es-vivo-crear{margin:14px 0 0;text-align:center;font-size:14px}
+
+/* v2.11 · cabecera de Iuris Lab: solo en la portada (las líneas); dentro de un ramo o de una ronda se oculta */
+.es-cab{position:relative;margin:4px 0 16px;padding:16px 16px 18px 18px;min-height:150px;background:var(--card);border:1px solid var(--cb);
+  border-radius:24px;overflow:hidden;box-shadow:var(--u2-sombra)}
+.es-cab-txt{position:relative;z-index:1;max-width:calc(100% - 132px)}
+.es-cab-eyebrow{margin:0;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;color:var(--wine)}
+.es-cab-h1{margin:4px 0 6px;font-size:32px;line-height:1.05;font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+.es-cab-lead{margin:0;font-size:14px;line-height:1.42;color:var(--muted)}
+.es-cab-ilus{position:absolute;right:-4px;bottom:12px;width:150px;height:auto;animation:es-flota 5s ease-in-out infinite}
+@media (min-width:560px){.es-cab-txt{max-width:calc(100% - 200px)}.es-cab-ilus{width:190px}}
+@supports selector(:has(a)){#estudio:not(:has(#estudioApp .es-lineas)) .es-cab{display:none}}
+@keyframes es-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.es-cab-ilus{animation:none}}
+body.reduce-motion .es-cab-ilus{animation:none}
+.es-cab-nota{margin:8px 0 0;font-size:12px;color:var(--muted);opacity:.85}

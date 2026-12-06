@@ -97,7 +97,7 @@ const texto = async r => (r ? r.text() : null);
   const app = await caches.open(CACHE), rec = await caches.open(RECURSOS);
   ok('Instalación: guarda la app para abrirla sin conexión', !!(await app.match(ORIGEN + '/index.html')));
   ok('Instalación: guarda el manifiesto', !!(await app.match(ORIGEN + '/manifest.json')));
-  ok('Instalación: guarda la letra Nunito del propio sitio', !!(await app.match(ORIGEN + '/fuentes/nunito-latin-wght-normal.woff2')));
+  ok('Instalación: guarda la letra Geist del propio sitio', !!(await app.match(ORIGEN + '/fuentes/geist-variable.woff2')));
   let todos = true, calzan = true;
   for (const u of conV) {
     const r = await rec.match(u); if (!r) { todos = false; continue; }

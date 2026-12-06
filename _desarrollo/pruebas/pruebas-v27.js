@@ -21,7 +21,7 @@ const PROG={c:{['bienes/'+BI.tarjetas[0].id]:{iv:25,ef:2.6,n:4,l:0,u:'v',due:'20
   r:[].concat(q2.map((q,i)=>['2026-11-10','teoria-obligaciones',q.id,i<2?1:0]),q3.map(q=>['2026-11-10','teoria-obligaciones',q.id,1]),t3.map(t=>['2026-11-10','teoria-obligaciones',t.id,'v']),[['2026-11-10','teoria-obligaciones','art-'+t3[1].id,0]])};
 const LS={'uapp_estudio_v1':JSON.stringify(PROG),'jornada3_v1':'tech','insc_sec_v1_2026-T3':JSON.stringify({"21":"n6s1"})};
 const precargar=async w=>{ await Promise.all(Object.keys(w.__estudio.indice).map(k=>w.__estudio.cargar(k))); };
-const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="pru"]'); await sleep(120); clic(doc,'#pru [data-ir="estudio"]'); await sleep(120); };
+const irEstudiar=async doc=>{ clic(doc,'.tab[data-tab="estudio"]'); await sleep(120); };
 const app=doc=>doc.getElementById('estudioApp');
 
 (async()=>{try{

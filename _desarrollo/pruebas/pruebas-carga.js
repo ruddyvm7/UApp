@@ -39,7 +39,7 @@ async function recorrido(html,modo){
   else if(modo==='completo') await Promise.all(Object.keys(w.__estudio.indice).map(k=>w.__estudio.cargar(k)));   /* todo descargado antes de mirar */
   const out={}, app=()=>doc.getElementById('estudioApp').innerHTML;
   out.inicio=doc.getElementById('repasoBox').innerHTML;
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(100); clic(doc,'#pru [data-ir="estudio"]'); await sleep(100);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(100);
   out.portada=app();
   for(const L of w.__estudio.lineas){
     clic(doc,'[data-es="lineas"]'); await sleep(20); clic(doc,'[data-es="linea"][data-v="'+L.id+'"]'); await sleep(20);
@@ -97,7 +97,7 @@ async function recorrido(html,modo){
   /* ═══ 4. Mientras se descarga un ramo ═══ */
   d=abrir(NUEVO,[2026,9,13,10,0]); w=d.window; doc=w.document; await sleep(1100);
   let red=diferida(w);
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(80); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80);
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(40); clic(doc,'[data-es="abrir"][data-v="bienes"]'); await sleep(40);
   ok('Abrir un ramo muestra su pantalla al tiro y adelanta la descarga', T(doc.querySelector('#estudioApp h1'))==='Bienes' && red.pend.length===1 && /bienes\.json\?v=/.test(red.pend[0].u));
   clic(doc,'[data-es="tarjetas"]'); await sleep(40);
@@ -112,7 +112,7 @@ async function recorrido(html,modo){
   /* ═══ 5. Sin conexión ═══ */
   d=abrir(NUEVO,[2026,9,13,10,0]); w=d.window; doc=w.document; await sleep(1100);
   w.__sinRed=true;
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(80); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80);
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(40); clic(doc,'[data-es="abrir"][data-v="derecho-familia"]'); await sleep(60);
   ok('Sin conexión, la pantalla del ramo igual se ve completa', T(doc.querySelector('#estudioApp h1'))==='Derecho de Familia' && /16 tarjetas|Para hoy: 16/.test(T(doc.getElementById('estudioApp'))));
   clic(doc,'[data-es="tarjetas"]'); await sleep(60);
@@ -129,7 +129,7 @@ async function recorrido(html,modo){
   /* ═══ 5b. Conexión que no responde ═══ */
   d=abrir(NUEVO,[2026,9,13,10,0]); w=d.window; doc=w.document; await sleep(1100);
   red=diferida(w); w.__esperaMax=300;   /* en la app son 20 s */
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(80); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80);
   clic(doc,'[data-es="linea"][data-v="procesal"]'); await sleep(40); clic(doc,'[data-es="abrir"][data-v="recursos"]'); await sleep(40);
   clic(doc,'[data-es="tarjetas"]'); await sleep(450);
   ok('Si la descarga no responde, al rato se avisa con «Reintentar» (sin quedar pegado en «Cargando»)', !!doc.querySelector('#estudioApp [role="alert"] [data-es="reintentar"]'));
@@ -152,7 +152,7 @@ async function recorrido(html,modo){
   /* ═══ 7. Temas: preguntas solo del tema elegido, esperando la descarga ═══ */
   d=abrir(NUEVO,[2026,9,13,10,0]); w=d.window; doc=w.document; await sleep(1100);
   red=diferida(w);
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(80); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80);
   clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(40); clic(doc,'[data-es="abrir"][data-v="teoria-obligaciones"]'); await sleep(40);
   clic(doc,'[data-es="temas"]'); await sleep(40); clic(doc,'[data-es="tema"][data-v="3"]'); await sleep(40);
   const nP3=Math.min(10,TO.preguntas.filter(p=>p.u===3).length);

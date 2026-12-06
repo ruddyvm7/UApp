@@ -14,7 +14,7 @@ const card=(doc,n)=>cards(doc).find(c=>c.querySelector('.ehead b').textContent==
 const T=c=>c?c.textContent.replace(/\s+/g,' ').trim():'';
 async function pru(url,insc,modo){
   const d=abrir(url,insc); await sleep(900); const w=d.window,doc=w.document;
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(300);
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(300);
   if(modo)w.renderPru(modo); await sleep(150);
   return {d,w,doc};
 }

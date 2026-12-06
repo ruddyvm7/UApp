@@ -18,12 +18,12 @@ const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !
   ok('  cada tarjeta con término, definición y fuente', M.tarjetas.every(t=>t.t&&t.d&&t.d.length>20&&t.r));
   ok('  cada pregunta con 4 alternativas, una correcta válida, explicación y fuente', M.preguntas.every(p=>p.o.length===4&&p.ok>=0&&p.ok<4&&p.por.length>20&&p.r&&new Set(p.o).size===4));
   /* ═══ navegación ═══ */
-  ok('Inicio invita a probar Estudiar', /Nuevo: Estudiar/.test(T(doc.getElementById('repasoBox'))));
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(150);
-  const segs=[...doc.querySelectorAll('#pru .seg2-b')].map(T).join('|');
-  ok('Notas tiene tres opciones: '+segs, segs==='Fechas|Calculadora|Estudiar');
-  clic(doc,'#pru [data-ir="estudio"]'); await sleep(200);
-  ok('  «Estudiar» abre su sección y Notas sigue marcada', vis(doc.getElementById('estudio')) && doc.querySelector('.tabbar .tab.active').dataset.tab==='pru');
+  ok('Inicio invita a probar Iuris Lab', /Nuevo: Iuris Lab/.test(T(doc.getElementById('repasoBox'))));
+  const pest=[...doc.querySelectorAll('.tabbar .tab')].map(T).join('|');
+  ok('v2.11 · cinco pestañas con Iuris Lab propia: '+pest, pest==='Inicio|Mi semana|Iuris Lab|Mi carrera|Más');
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(200);
+  ok('  «Iuris Lab» abre su sección y queda marcada', vis(doc.getElementById('estudio')) && doc.querySelector('.tabbar .tab.active').dataset.tab==='estudio');
+  ok('  con su cabecera «Bienvenido a tu laboratorio de Derecho»', /Bienvenido a tu laboratorio de Derecho/.test(T(doc.querySelector('#estudio .es-cab'))) && T(doc.querySelector('#estudio .es-cab-h1'))==='Iuris Lab');
   const tiles=[...doc.querySelectorAll('#estudioApp .es-lin')], nombres=tiles.map(b=>T(b.querySelector('b')));
   ok('Estudiar parte con un botón por línea: '+nombres.join(', '), nombres.join('|')==='Civil|Procesal|Constitucional|Penal|Comercial|Laboral|Administrativo|Económico y tributario|Historia y fundamentos' && !doc.querySelector('#estudioApp .es-ramo'));
   ok('  las 9 líneas tienen material (Civil: 9 ramos · 1.289 tarjetas) y ninguna dice «Próximamente»', /^9 ramos · 1\.289 tarjetas$/.test(T(tiles[0].querySelector('small'))) && /^8 ramos/.test(T(tiles[1].querySelector('small'))) && tiles.every(b=>!b.classList.contains('pronto')&&!/Próximamente/.test(T(b))));
@@ -85,7 +85,7 @@ const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !
   ok('Estadísticas: 10 en repaso, 20 nuevas, racha de 1 día y mejor ronda 7 de 10', /En repaso: 10/.test(T(app())) && /Nuevas: 20/.test(T(app())) && /Racha de 1 día/.test(T(app())) && /mejor: 7 de 10/.test(T(app())));
   clic(doc,'[data-es="ramos"]'); await sleep(60);
   ok('«‹ Línea civil» vuelve a la lista: Acto Jurídico ya cumplió su cupo de hoy', T(app().querySelector('h1'))==='Línea civil' && /Al día/.test(T(app().querySelector('[data-v="acto-juridico"]'))) && /0 dominadas/.test(T(app().querySelector('[data-v="acto-juridico"]'))));
-  clic(doc,'#estudio [data-ir="estudio"]'); await sleep(60);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(60);
   ok('  y tocar «Estudiar» estando ahí vuelve a las líneas: la civil «Al día», la procesal sin empezar', !!app().querySelector('.es-lineas') && /Al día/.test(T(app().querySelector('[data-es="linea"][data-v="civil"]'))) && !/Al día|Para hoy/.test(T(app().querySelector('[data-es="linea"][data-v="procesal"]'))));
   /* ═══ al día siguiente ═══ */
   const ls={'uapp_estudio_v1':w.localStorage.getItem('uapp_estudio_v1')};
@@ -102,13 +102,13 @@ const clic=(doc,sel)=>{const b=doc.querySelector(sel); if(b) b.click(); return !
   /* ═══ el intervalo crece con cada verde ═══ */
   d=abrir([2026,9,16,9,0],ls); w=d.window; doc=w.document; await sleep(1100); await precargar(w);
   ok('  la verde de hace 3 días ya está para repasar', w.__estudio.resumen('acto-juridico').vencidas>=1);
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(60); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80); clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(60); clic(doc,'[data-es="abrir"][data-v="acto-juridico"]'); await sleep(60); clic(doc,'[data-es="tarjetas"]'); await sleep(60);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80); clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(60); clic(doc,'[data-es="abrir"][data-v="acto-juridico"]'); await sleep(60); clic(doc,'[data-es="tarjetas"]'); await sleep(60);
   for(let k=0;k<20;k++){ const t=doc.querySelector('#estudioApp .es-termino'); if(!t) break; const id=M.tarjetas.find(x=>x.t===T(t)).id; clic(doc,'.es-btn[data-es="voltear"]'); await sleep(15); clic(doc,'.es-luz.v'); await sleep(15); if(id===id1) break; }
   const s1=w.__estudio.estado().c['acto-juridico/'+id1];
   ok('  segundo verde: el intervalo pasa de 3 a '+s1.iv+' días', s1.iv>=7 && s1.due>'2026-10-22');
   /* ═══ nombres del semáforo ═══ */
   d=abrir([2026,9,20,9,0],ls); w=d.window; doc=w.document; await sleep(1100); await precargar(w);
-  clic(doc,'.tab[data-tab="pru"]'); await sleep(60); clic(doc,'#pru [data-ir="estudio"]'); await sleep(80); clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(60); clic(doc,'[data-es="abrir"][data-v="acto-juridico"]'); await sleep(60); clic(doc,'[data-es="tarjetas"]'); await sleep(60);
+  clic(doc,'.tab[data-tab="estudio"]'); await sleep(80); clic(doc,'[data-es="linea"][data-v="civil"]'); await sleep(60); clic(doc,'[data-es="abrir"][data-v="acto-juridico"]'); await sleep(60); clic(doc,'[data-es="tarjetas"]'); await sleep(60);
   clic(doc,'.es-btn[data-es="voltear"]'); await sleep(40);
   const luces=[...doc.querySelectorAll('#estudioApp .es-luz')].map(b=>T(b));
   ok('El semáforo dice: '+luces.join(' · '), luces.join('|')==='No la domino Se repite hoy|Con dudas Se repite mañana|La domino Repaso espaciado');

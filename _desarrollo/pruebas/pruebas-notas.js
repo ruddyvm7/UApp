@@ -31,16 +31,21 @@ const DET=[{jornada:'tech',fecha:dia(1),asignatura:'Derecho Mercantil',seccion:'
   let w=d.window, doc=w.document;
   /* ═══ Pestañas ═══ */
   const tabs=[...doc.querySelectorAll('.tab')].filter(t=>t.style.display!=='none').map(T);
-  ok('5 secciones: '+tabs.join(' · '), tabs.join('|')==='Inicio|Horario|Notas|Avance|Más');
-  /* ═══ Fechas / Simulador ═══ */
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(300);
-  ok('«Notas» abre en Fechas', visible(doc.getElementById('pru')) && !visible(doc.getElementById('calc')));
-  doc.querySelector('#pru [data-ir="calc"]').click(); await sleep(300);
-  ok('«Simulador» cambia a la calculadora', visible(doc.getElementById('calc')) && !visible(doc.getElementById('pru')));
-  ok('  y la sección sigue marcada como «Notas»', doc.querySelector('.tab.active') && doc.querySelector('.tab.active').dataset.tab==='pru');
-  ok('  el Simulador sigue armándose con tus ramos', /Derecho Mercantil/.test(T(doc.getElementById('calcCards'))));
-  doc.querySelector('#calc [data-ir="pru"]').click(); await sleep(300);
-  ok('«Fechas» vuelve al calendario', visible(doc.getElementById('pru')));
+  ok('5 secciones: '+tabs.join(' · '), tabs.join('|')==='Inicio|Mi semana|Iuris Lab|Mi carrera|Más');
+  /* ═══ v2.11 · Mi semana (Horario y Fechas) y Mi carrera (Avance y Calculadora) ═══ */
+  doc.querySelector('.tab[data-tab="hor"]').click(); await sleep(300);
+  ok('«Mi semana» abre en el Horario, con Horario y Fechas', visible(doc.getElementById('hor')) && [...doc.querySelectorAll('#hor .seg2-b')].map(T).join('|')==='Horario|Fechas');
+  doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(300);
+  ok('«Fechas» abre el calendario y sigue marcada «Mi semana»', visible(doc.getElementById('pru')) && !visible(doc.getElementById('hor')) && doc.querySelector('.tab.active').dataset.tab==='hor');
+  doc.querySelector('.tab[data-tab="malla"]').click(); await sleep(300);
+  ok('«Mi carrera» abre en el Avance, con Avance y Calculadora', visible(doc.getElementById('malla')) && [...doc.querySelectorAll('#malla .seg2-b')].map(T).join('|')==='Avance|Calculadora');
+  doc.querySelector('#malla [data-ir="calc"]').click(); await sleep(300);
+  ok('«Calculadora» cambia a la calculadora', visible(doc.getElementById('calc')) && !visible(doc.getElementById('malla')));
+  ok('  y la sección sigue marcada como «Mi carrera»', doc.querySelector('.tab.active') && doc.querySelector('.tab.active').dataset.tab==='malla');
+  ok('  la calculadora sigue armándose con tus ramos', /Derecho Mercantil/.test(T(doc.getElementById('calcCards'))));
+  doc.querySelector('#calc [data-ir="malla"]').click(); await sleep(300);
+  ok('«Avance» vuelve a la malla', visible(doc.getElementById('malla')));
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(300);
   /* ═══ Al calendario: tus ramos ═══ */
   confirmados=0; doc.getElementById('icsPru').click(); await sleep(200);
   const ics=w.__ultimoICS||'';
@@ -58,13 +63,13 @@ const DET=[{jornada:'tech',fecha:dia(1),asignatura:'Derecho Mercantil',seccion:'
   ok('  y avisa cómo usarlo', /abre el archivo descargado/.test(T(doc.getElementById('horToast'))));
   /* ═══ Al calendario: sin ramos marcados ═══ */
   d=abrir("https://miuapp.cl/?derechotech",{evaluaciones:[],avisos:[]}); await sleep(1100); w=d.window; doc=w.document;
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(250);
+  doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(250);
   confirmados=0; doc.getElementById('icsPru').click(); await sleep(150);
   ok('Sin ramos marcados, pregunta antes de agregar toda la jornada', confirmados===1 && (w.__ultimoICS||'').split('BEGIN:VEVENT').length>10);
   /* ═══ Info: Dona y el formulario del Centro ═══ */
   doc.querySelector('.tab[data-tab="info"]').click(); await sleep(250);
   ok('Info: el formulario del Centro (TECH)', visible(doc.getElementById('infoSolic')) && /forms\.office\.com\/r\/FXArxG0RTW/.test(doc.getElementById('infoSolic').innerHTML));
-  ok('Dona ya no flota sobre las pantallas', w.getComputedStyle(doc.getElementById('chatFab')).display==='none');
+  ok('v2.11 · Dona vuelve a flotar sobre las pantallas, con su cara', w.getComputedStyle(doc.getElementById('chatFab')).display!=='none' && !!doc.querySelector('#chatFab img'));
   doc.getElementById('abrirDona').click(); await sleep(200);
   ok('  se abre desde «Pregúntale a Dona» en Info', visible(doc.getElementById('chatPanel')));
   d=abrir("https://miuapp.cl/?derechodiurno",{evaluaciones:[],avisos:[]}); await sleep(1100); doc=d.window.document;

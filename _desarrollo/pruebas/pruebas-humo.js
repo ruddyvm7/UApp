@@ -12,7 +12,7 @@ function abrir(url){return new JSDOM(html,{runScripts:"dangerously",pretendToBeV
     const d=abrir("https://miuapp.cl/"+u); await sleep(900);
     const doc=d.window.document;
     const errs=[]; 
-    for(const t of ["mural","malla","hor","pru","calc","info"]){
+    for(const t of ["mural","hor","estudio","malla","info"]){
       const b=doc.querySelector('.tab[data-tab="'+t+'"]'); if(!b)continue;
       try{ b.click(); await sleep(160); }catch(e){ errs.push(t+": "+e.message); }
     }

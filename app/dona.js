@@ -195,7 +195,7 @@
 
   /* ===== v2.10 · Dona con IA =====
      Cuando ninguna respuesta guardada calza bien, Dona le pregunta a la función «dona» de Supabase. Esa función
-     responde con Claude (Anthropic) usando solo seis reglamentos de la UA y devuelve el texto literal de cada
+     responde con Claude (Anthropic) usando solo seis reglamentos de la UA y la ficha de la carrera (v2.11), y devuelve el texto literal de cada
      artículo citado, sacado de la base. Sin conexión, con el tope del día o si algo falla, Dona responde como siempre.
      El teléfono se identifica con un código al azar (solo para el tope diario; la base guarda un resumen que cambia
      cada día). La clave de la API vive en Supabase, nunca en la app. */
@@ -222,11 +222,15 @@
     let h='<div class="ia-txt">'+esc(d.respuesta||"").replace(/\n/g,"<br>")+'</div>';
     if(d.contacto) h+='<div class="ia-contacto">📬 '+esc(d.contacto)+'</div>';
     (d.citas||[]).forEach(function(c){
-      h+='<details class="ia-art"><summary>Art. '+esc(c.articulo)+' · '+esc(c.nombre)+'</summary>'+
-         '<div class="ia-norma">'+esc(c.norma)+(c.seccion?' · '+esc(c.seccion):'')+'</div>'+
+      /* v2.11 · la ficha de la carrera (ids «ficha-…») se muestra con su tema y su fecha, no como artículo */
+      var ficha=/^ficha-/.test(String(c.id||""));
+      var tit=ficha?esc(c.seccion||"Datos de la carrera")+' · Ficha de la carrera':'Art. '+esc(c.articulo)+' · '+esc(c.nombre);
+      var sub=ficha?esc(c.norma):esc(c.norma)+(c.seccion?' · '+esc(c.seccion):'');
+      h+='<details class="ia-art"><summary>'+tit+'</summary>'+
+         '<div class="ia-norma">'+sub+'</div>'+
          '<div class="ia-literal">'+esc(c.texto)+'</div>'+(c.nota?'<div class="ia-norma">'+esc(c.nota)+'</div>':'')+'</details>';
     });
-    h+='<div class="ia-etq">✨ Generada con IA a partir de los reglamentos de la UA. Revisa el artículo citado.</div>';
+    h+='<div class="ia-etq">✨ Generada con IA a partir de los reglamentos de la UA y la ficha de la carrera. Revisa la fuente citada.</div>';
     if(d.id&&d.token) h+='<div class="ia-util" data-id="'+esc(d.id)+'" data-token="'+esc(d.token)+'">¿Te sirvió? <button type="button" data-u="1" aria-label="Sí, me sirvió">👍</button> <button type="button" data-u="0" aria-label="No me sirvió">👎</button></div>';
     return h;
   }

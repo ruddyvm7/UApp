@@ -13,7 +13,7 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   const app=()=>doc.getElementById('estudioApp'), q=s=>app().querySelector(s), qa=s=>[...app().querySelectorAll(s)];
   const clic=s=>{const b=q(s); if(!b) throw new Error('no se encontró '+s); b.click();};
   const TO=w.__estudio.mazos['teoria-obligaciones'];
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(60); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(80);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(80);
   clic('[data-es="linea"][data-v="civil"]'); await sleep(40);
   clic('[data-es="abrir"][data-v="bienes"]'); await sleep(40);
   ok('Un ramo sin temas (Bienes) no muestra la entrada «Temas»', !q('.es-temas-entrada') && !!q('[data-es="tarjetas"]'));
@@ -90,12 +90,12 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   for(let k=0;k<12&&q('.es-op');k++){ q('.es-op').click(); await sleep(5); clic('[data-es="sig"]'); await sleep(5); }
   ok('Artículos: «Otra ronda» sigue en Artículos', q('.es-botones [data-es="articulos"]')&&T(q('.es-botones [data-es="articulos"]'))==='Otra ronda');
   clic('.es-botones [data-es="salir"]'); await sleep(20);
-  doc.querySelector('#estudio [data-ir="estudio"]').click(); await sleep(40);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(40);
   ok('Tocar «Estudiar» vuelve a las líneas', !!q('.es-lineas'));
   /* al día siguiente, la tarjeta reportada lo recuerda */
   const ls={'uapp_estudio_v1':w.localStorage.getItem('uapp_estudio_v1')};
   d=abrir([2026,9,14,10,0],ls); w=d.window; doc=w.document; await sleep(1100); await precargar(w);
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(50); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(60);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(60);
   clic('[data-es="linea"][data-v="civil"]'); await sleep(30); clic('[data-es="abrir"][data-v="teoria-obligaciones"]'); await sleep(30);
   const st=w.__estudio.estado(); st.c['teoria-obligaciones/'+idRep].due='2026-10-14'; /* que salga primera en el repaso */
   Object.keys(st.c).forEach(k=>{ if(k!=='teoria-obligaciones/'+idRep) st.c[k].due='2026-10-20'; });
@@ -106,7 +106,7 @@ const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
   /* el registro no crece sin límite */
   const big={c:{},h:{},p:{},n:{},cfg:{},rep:{},r:Array.from({length:4000},(_,i)=>['2026-10-01','bienes','b'+i,'v'])};
   d=abrir([2026,9,14,10,0],{'uapp_estudio_v1':JSON.stringify(big)}); w=d.window; doc=w.document; await sleep(1100); await precargar(w);
-  doc.querySelector('.tab[data-tab="pru"]').click(); await sleep(50); doc.querySelector('#pru [data-ir="estudio"]').click(); await sleep(60);
+  doc.querySelector('.tab[data-tab="estudio"]').click(); await sleep(60);
   clic('[data-es="linea"][data-v="civil"]'); await sleep(30); clic('[data-es="abrir"][data-v="bienes"]'); await sleep(30); clic('[data-es="tarjetas"]'); await sleep(30);
   clic('.es-btn[data-es="voltear"]'); await sleep(10); clic('.es-luz.v'); await sleep(10);
   const r3=w.__estudio.estado().r;
