@@ -11,6 +11,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css`, `diseno-v2.css` y, desde la v2.11, `diseno-a.css` (estilo A «Granate sobrio»: letra Geist, granate `#8E1F24` sobre crema, Dona flotante y bienvenida con ilustración). Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
 | `estudiar/estudiar.js` | Código de Estudiar, más el índice de los mazos (lo escribe `versionar.py`). |
 | `estudiar/estudiar.css` | Estilos de Estudiar. Todas sus clases empiezan con `es-`. |
+| `estudiar/lab.js` | Desde la v2.12: la conexión de Iuris Lab con Supabase (puntos, ranking del mes, apodo e invitaciones de Tres vidas). Se carga antes de `estudiar.js` y expone `window.__lab`. Sin conexión todo falla en silencio y los puntos quedan pendientes en el teléfono. |
 | `estudiar/mazos/<ramo>.json` | Contenido de cada ramo: tarjetas, preguntas y temas. Un archivo por ramo. |
 | `respaldo/respaldo.js`, `respaldo/respaldo.css` | Más › Respaldo: descarga y carga un archivo con lo que la app guarda en el teléfono. No envía nada a internet. |
 | `envivo/envivo.js`, `envivo/envivo.css` | Modo en vivo para ayudantías: salas con código, preguntas proyectadas y respuestas del curso (Supabase). |
@@ -24,6 +25,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
+| `_desarrollo/iuris-lab.sql` | Tablas y funciones de Iuris Lab (v2.12): jugadores, puntos por día, invitaciones de Tres vidas, ranking del mes y su limpieza diaria. Se ejecuta una vez en Supabase. |
 | `_desarrollo/permisos-evaluaciones.sql` | Arreglo de permisos de la tabla `evaluaciones`. Ya ejecutado. |
 | `_desarrollo/seguridad-v281.sql` | Ajustes de seguridad de la v2.8.1: funciones de los disparadores y tipos de archivo del depósito `documentos`. |
 | `_desarrollo/seguridad-v282.sql` | Ajustes de la v2.8.2: cada rol de la API queda solo con los permisos que usa, las tablas nuevas ya no reciben permisos de vaciar ni referenciar, las funciones del modo en vivo terminan su ruta de búsqueda en `pg_temp` y los editores pueden borrar archivos del depósito. Ya ejecutado (1 de noviembre de 2026). |
@@ -48,6 +50,25 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | Más | `info` | `info` |
 
 La regla está en `go()` (`app/base.js`). Dona vuelve a ser un botón flotante (`#chatFab`) y también se abre desde Más.
+
+## Iuris Lab: fórmulas, puntos y ranking (v2.12)
+
+La portada parte por las fórmulas (Tarjetas, Preguntas, Artículos, Simulacro, Rosco, Tres vidas, Desafío y Sala en vivo);
+al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por línea», como antes.
+
+- **Rosco:** una letra por término de las tarjetas («empieza con» o «contiene»), con la definición sin el término, reloj
+  (12 s por letra, entre 1 y 4 minutos) y Pasapalabra. Acepta respuestas sin tildes y una errata pequeña en términos
+  largos. Necesita al menos 8 tarjetas; «Rosco con toda la línea» junta todos sus ramos.
+- **Tres vidas:** preguntas seguidas hasta perder tres. Sin vidas, se puede invitar a un amigo: el enlace
+  (`#vida=CÓDIGO&m=ramo`) le abre 5 preguntas del ramo y, cuando las termina **desde otro teléfono**, la base marca la
+  invitación y quien invitó recupera una vida al tocar «Revisar» o volver a la app (la partida queda guardada 3 días).
+  Cada invitación sirve una vez; hay un tope de 3 invitaciones por teléfono al día.
+- **Puntos:** 1 por tarjeta repasada, 5 por respuesta correcta y 10 por acierto en Rosco y Tres vidas (más un extra por
+  racha o por terminar). Los informa el teléfono, así que no son a prueba de trampas: la base pone un tope de 150 por envío
+  y 400 por teléfono al día, y el CCEE puede revisar la tabla `lab_puntos` antes de premiar.
+- **Ranking del mes:** opcional y solo con apodo (3 a 16 letras o números, únicos, con una lista de palabras no
+  permitidas). Quien no tiene apodo suma puntos igual, pero no aparece. Quien ganó el mes anterior lo ve en la portada
+  («Muéstrale esta pantalla al Centro de Estudiantes»). Publicarlo en el mural requiere su permiso.
 
 ## Cómo llega la app al teléfono
 
@@ -109,7 +130,7 @@ La regla está en `go()` (`app/base.js`). Dona vuelve a ser un botón flotante (
 
 ## Lo que guarda cada teléfono
 
-Nada de esto viaja a Supabase: queda solo en el teléfono del estudiante (`localStorage`).
+Queda en el teléfono del estudiante (`localStorage`). Solo dos claves son códigos que sí viajan a Supabase, y ninguna lleva nombre: `dona_tel_v1` y `lab_yo_v1`.
 
 | Clave | Qué guarda |
 |---|---|
@@ -121,6 +142,10 @@ Nada de esto viaja a Supabase: queda solo en el teléfono del estudiante (`local
 | `evdet_v1_<jornada>` | Copia de las evaluaciones publicadas (hora y sala), para verlas sin conexión. |
 | `visita_v1` | Último día en que se contó la visita (contador anónimo). |
 | `dona_tel_v1` | Código al azar del teléfono para el tope diario de Dona con IA. No va en el respaldo; la base guarda solo un resumen que cambia cada día. |
+| `lab_yo_v1` | Código al azar del teléfono en Iuris Lab (v2.12): con él la base suma los puntos y reconoce invitaciones. No va en el respaldo: en un teléfono nuevo se parte de cero en el mes. |
+| `lab_apodo_v1` | Apodo del ranking, si eligió uno (la base guarda el mismo). |
+| `lab_partida_v1` | Partida de Tres vidas en pausa mientras espera al amigo (ramo, preguntas, puntos y código de la invitación). Vale 3 días. |
+| `lab_pend_v1` | Puntos que no se alcanzaron a enviar por falta de conexión; se mandan con la próxima suma o al abrir el ranking (máximo 400). |
 
 Hay otras claves menores (preferencias y avisos ya vistos); para verlas todas, buscar `localStorage` en el código.
 Cachés del navegador: `uapp-v7` (la app y la letra; `uapp-v5` hasta la v2.8 y `uapp-v6` en la v2.8.1) y `uapp-recursos` (archivos con versión, como `datos/tech.js`, y mazos de Estudiar).
@@ -146,6 +171,7 @@ ya con los ajustes de `seguridad-v282.sql`:
 | `evaluaciones` | Lee todas | Lee y edita (permisos arreglados el 30 de octubre con `permisos-evaluaciones.sql`) |
 | `editores` | Nada | Cada editor ve solo su fila |
 | `vivo_salas`, `vivo_respuestas` | Nada directo: solo las funciones `vivo_*` (con topes desde la v2.8.1) | — |
+| `lab_jugadores`, `lab_puntos`, `lab_invitaciones` | Nada directo: solo las funciones `lab_*` (v2.12), con topes por teléfono, por día y por minuto. El ranking devuelve solo apodos y puntos | — (se revisan en el panel de Supabase) |
 | `dona_articulos`, `dona_ia_config`, `dona_ia_uso`, `dona_ia_respuestas` | Nada: solo la función «dona» de Supabase, con la clave secreta, a través de las funciones `dona_ia_*` | — (se revisan en el panel de Supabase) |
 | Depósito `documentos` | Lee los archivos públicos | Sube PDF, Office e imágenes (sin HTML ni SVG desde `seguridad-v281.sql`); desde `seguridad-v282.sql` también los ve y los borra |
 
@@ -190,7 +216,8 @@ PostgreSQL 16 o más nuevo (`PGHOST=… PGUSER=postgres bash _desarrollo/pruebas
 `pruebas-v281.js`, las correcciones de la revisión técnica (respaldos con código, enlaces y salas con datos raros, la app
 sin la sesión del panel y la fecha de Chile en la solicitud);
 `pruebas-envivo.js` arma una sala completa (anfitrión y participante) contra un servidor simulado que se comporta como
-las funciones de `envivo.sql`.
+las funciones de `envivo.sql`; `pruebas-lab.js` (v2.12) hace lo mismo con Iuris Lab: la portada por fórmulas, un Rosco
+completo, Tres vidas con el amigo en otro teléfono, el ranking con apodo y el juego sin conexión, contra `iuris-lab.sql` simulado.
 Si se le pasa una versión anterior de `index.html` como segundo argumento, además compara que todas las pantallas de
 Estudiar se vean igual. Todas usan una fecha fija (desde la v2.8.1 también `pruebas-notas.js` y `pruebas-semana.js`), así
 que deben pasar completas cualquier día.

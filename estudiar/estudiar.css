@@ -224,3 +224,67 @@ body.dark .es-rev{background:#3A2F18;color:#F3C969}
 @media (prefers-reduced-motion:reduce){.es-cab-ilus{animation:none}}
 body.reduce-motion .es-cab-ilus{animation:none}
 .es-cab-nota{margin:8px 0 0;font-size:12px;color:var(--muted);opacity:.85}
+
+/* ══ v2.12 · fórmulas, ranking del mes, Rosco y Tres vidas ══ */
+.es-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.es-form{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:122px;padding:14px;border:1px solid var(--cb);border-radius:18px;
+  background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s}
+.es-form:hover{border-color:var(--wine)}
+.es-form:active{transform:scale(.98)}
+.es-form-ico{flex:none;width:38px;height:38px;margin-bottom:4px;border-radius:12px;background:var(--u2-tinte);color:var(--wine);display:flex;align-items:center;justify-content:center}
+.es-form b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:700}
+.es-form small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.es-nuevo{padding:2px 7px;border-radius:999px;background:var(--wine-fondo);color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.es-par{font-size:20px;font-weight:800;line-height:1}
+.es-rank{display:flex;flex-direction:column;gap:10px;margin:0 0 18px;padding:16px;border:1px solid var(--cb);border-radius:20px;background:var(--card)}
+.es-rank-cab{display:flex;align-items:center;gap:12px}
+.es-rank-cab>span:last-child{display:flex;flex-direction:column}
+.es-rank-cab small{font-size:12.5px;color:var(--muted)}
+.es-rank .es-btn2{align-self:flex-start;box-shadow:none;border:1px solid var(--cb)}
+.es-rank-top{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.es-rank-top li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg)}
+.es-rank-top li.yo{box-shadow:inset 0 0 0 1.5px var(--wine)}
+.es-rank-todo{margin:14px 0}
+.es-rank-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--u2-tinte);color:var(--wine);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.es-rank-top li:first-child .es-rank-n{background:#C9A04A;color:#231B1B}
+.es-rank-a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.es-rank-gana{margin:0;padding:10px 12px;border-radius:12px;background:#F7EDD5;color:#5A4300;font-weight:700}
+.es-apodo{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.es-apodo input{min-height:46px;padding:0 14px;border:1.5px solid var(--cb);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.es-apodo input:focus{outline:none;border-color:var(--wine)}
+.es-puntos{display:inline-block;margin:8px auto 4px;padding:6px 12px;border-radius:999px;background:var(--u2-tinte);color:var(--wine);font-size:14px;font-weight:800}
+/* Rosco: las letras en círculo; verde acertada, roja errada, amarilla pasada */
+.es-rosco{--t:min(300px,78vw);--r:calc(var(--t) / 2 - 18px);position:relative;width:var(--t);height:var(--t);margin:6px auto 12px}
+.es-rl{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--cb);border-radius:50%;background:var(--card);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+  transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));transition:background-color .25s,border-color .25s,color .25s}
+.es-rl.e-ok{background:#2F7D4F;border-color:#2F7D4F;color:#fff}
+.es-rl.e-mal{background:#B23A3A;border-color:#B23A3A;color:#fff}
+.es-rl.e-pasa{background:#F2D58C;border-color:#C9A04A;color:#231B1B}
+.es-rl.act{border-color:var(--wine);box-shadow:0 0 0 3px var(--u2-tinte);transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)) scale(1.2)}
+.es-rosco-c{position:absolute;inset:27%;border-radius:50%;background:var(--u2-tinte);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.es-rosco-c b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.es-rosco-c b.poco{color:#B23A3A}
+.es-rosco-c small{font-size:12.5px;color:var(--muted)}
+.es-rosco-pista{margin:4px 0 4px;text-align:center;color:var(--wine);font-size:15px}
+.es-rosco-def{margin:0 0 12px;text-align:center;font-size:15.5px;line-height:1.45}
+.es-rosco-f{display:flex;gap:8px}
+.es-rosco-f input{flex:1;min-width:0;min-height:50px;padding:0 14px;border:1.5px solid var(--cb);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.es-rosco-f input:focus{outline:none;border-color:var(--wine)}
+.es-rosco-f .es-btn{flex:none;width:auto;min-height:50px;padding:0 18px;border-radius:16px}
+.es-rosco-fb{margin:10px 0 0;text-align:center;font-weight:700;color:var(--muted)}
+.es-rosco-fb.ok{color:#2F7D4F}
+.es-rosco-fb.mal{color:#B23A3A}
+/* Tres vidas */
+.es-cors{display:inline-flex;gap:4px}
+.es-cor{display:inline-flex;color:#C0392B;animation:es-latido .5s ease}
+.es-cor.vacio{color:var(--cb2);animation:none}
+.es-vprog .es-vpts{margin-left:auto;font-weight:800;color:var(--wine)}
+.es-sinvidas .es-cors{justify-content:center;margin:6px 0}
+.es-espera-vida{font-weight:700;color:var(--wine)}
+.es-reto.ok{background:#E3F1E8;color:#1F5C38}
+@keyframes es-latido{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.es-cor{animation:none}.es-rl{transition:none}}
+body.reduce-motion .es-cor{animation:none}
+body.dark .es-rank-gana{background:#3A3220;color:#F2D58C}
+body.dark .es-reto.ok{background:#1E3327;color:#8FD0A5}

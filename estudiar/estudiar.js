@@ -289,7 +289,7 @@
   /* ── estado de la pantalla ── */
   /* V.l: línea abierta; V.m: ramo abierto; V.vt: pantalla de temas del ramo; V.sel: temas elegidos por ramo.
      El foco automático solo ayuda a quien usa teclado */
-  var V={m:null,l:null,vt:false,sel:{}}, S=null, teclado=false;
+  var V={m:null,l:null,vt:false,sel:{},modo:null,rank:false}, S=null, teclado=false;
   function seleccion(m){ return V.sel[m]||(V.sel[m]=[]); }
   document.addEventListener("keydown",function(){ teclado=true; },true);
   document.addEventListener("pointerdown",function(){ teclado=false; },true);
@@ -348,7 +348,9 @@
     if(!S||S.tipo!=="t"||!S.vista) return;
     var id=S.cola[S.i]; calificar(S.m,id,color); S.res[color]++;
     if(color==="r") S.cola.splice(Math.min(S.cola.length,S.i+4),0,id);   /* vuelve en esta misma sesión */
-    S.i++; S.vista=false; S.rep=null; S.repOk=null; pintar();
+    S.i++; S.vista=false; S.rep=null; S.repOk=null;
+    if(S.i>=S.cola.length&&!S.pts) S.pts=sumarPuntos(Math.min(60,S.res.v+S.res.a+S.res.r));   /* v2.12: 1 punto por tarjeta */
+    pintar();
   }
   /* modo: «preguntas» (todo el ramo o los temas elegidos, f) o «articulos» */
   function iniciarPreguntas(m,lista,clave,f){
@@ -365,7 +367,8 @@
   function siguiente(){
     if(!S||S.tipo!=="p"||S.elegida===null) return;
     S.i++; S.elegida=null; S.rep=null; S.repOk=null;
-    if(S.i>=S.cola.length){ var p=E.p[S.clave]=E.p[S.clave]||{int:[]}; p.int.push({f:dia(),ok:S.ok,tot:S.cola.length}); if(p.int.length>30) p.int=p.int.slice(-30); guardar(); }
+    if(S.i>=S.cola.length){ var p=E.p[S.clave]=E.p[S.clave]||{int:[]}; p.int.push({f:dia(),ok:S.ok,tot:S.cola.length}); if(p.int.length>30) p.int=p.int.slice(-30); guardar();
+      S.pts=sumarPuntos(S.ok*5); if(S.ayuda) avisarAyuda(); }   /* v2.12: 5 puntos por respuesta correcta */
     pintar();
   }
 
@@ -397,14 +400,20 @@
     return '<button type="button" class="es-repaso'+(accion?' es-hoy':'')+'" '+(accion?'data-es="repasar" data-v':'data-ir2')+'="'+p.m+'"><span class="es-ico">'+ICO_TARJ+'</span><span><b>Repaso de hoy</b> <small>'+
            plural(p.n,"tarjeta","tarjetas")+' de '+esc(MAZOS[p.m].ramo)+'</small></span><span class="i2-avc-ir">Repasar</span></button>';
   }
-  /* portada: un botón por línea, con sus ramos, sus tarjetas y lo que hay para hoy */
+  /* portada (v2.12): las fórmulas primero, el ranking del mes y, al final, la entrada por línea */
   function vistaInicio(){
     var h='';   /* v2.11 · el título y la explicación los da la cabecera de Iuris Lab (index.html, .es-cab) */
     var rc=racha(); if(rc) h+='<p class="es-racha">Racha de '+plural(rc,"día","días")+'</p>';
+    var pp=leerPartida(); if(pp) h+=botonPartida(pp);
     var sc=simulacroCercano(); if(sc) h+=botonSimulacro(sc);
     var p=masPendiente(); if(p) h+=botonRepaso(p,true);
-    var cupo=Math.max(0,limite()-(E.n[dia()]||0));
-    h+='<h2 class="es-linea">Elige una línea</h2><div class="es-lineas">';
+    h+=formulasHTML()+rankingHTML()+'<h2 class="es-linea">O entra por línea</h2>'+lineasHTML();
+    h+=calendarioHTML()+'<p class="es-nota">¿Quieres aportar tarjetas o preguntas de tu ramo? Escríbele al Centro de Estudiantes.</p>';
+    return h;
+  }
+  /* un botón por línea, con sus ramos, sus tarjetas y lo que hay para hoy */
+  function lineasHTML(){
+    var cupo=Math.max(0,limite()-(E.n[dia()]||0)), h='<div class="es-lineas">';
     LINEAS.forEach(function(L){
       var lista=ramosDe(L); if(!lista.length) return;
       var mz=[]; lista.forEach(function(c){ var m=mazoDe(c.n); if(m&&mz.indexOf(m)<0) mz.push(m); });
@@ -422,10 +431,7 @@
          '<small>'+cuantos+' · '+miles(nT)+' tarjetas</small>'+
          (emp?(hoy?'<span class="es-chip">Para hoy: '+hoy+'</span>':'<span class="es-chip ok">Al día</span>'):'')+barraAvance(t)+'</button>';
     });
-    h+='</div>';
-    if(window.__envivo) h+='<button type="button" class="es-repaso es-vivo" data-es="vivo-unirme"><span class="es-ico">'+ICO_VIVO+'</span><span><b>Modo en vivo</b> <small>¿Tu ayudantía usa UApp? Entra con el código de la sala.</small></span><span class="i2-avc-ir">Unirme</span></button>';
-    h+=calendarioHTML()+'<p class="es-nota">¿Quieres aportar tarjetas o preguntas de tu ramo? Escríbele al Centro de Estudiantes.</p>';
-    return h;
+    return h+'</div>';
   }
   /* v2.7 · calendario de actividad de las últimas 12 semanas: una columna por semana, de lunes a domingo */
   function calendarioHTML(){
@@ -454,15 +460,21 @@
     return '<button type="button" class="es-repaso es-sim-sug" data-es="sim-ir" data-v="'+x.m+'"><span class="es-ico">'+ICO_RELOJ+'</span><span><b>Simulacro</b> <small>Tu '+esc(x.p.nombre.toLowerCase())+' de '+esc(MAZOS[x.m].ramo)+' es '+cuandoTxt(x.p)+'. '+
            plural(n,"pregunta","preguntas")+' en '+plural(n,"minuto","minutos")+'.</small></span><span class="i2-avc-ir">Empezar</span></button>';
   }
-  /* una línea: sus ramos en el orden de la malla */
+  /* una línea: sus ramos en el orden de la malla (v2.12: si se eligió una fórmula, tocar un ramo la empieza) */
   function vistaLinea(L){
-    var lista=ramosDe(L), hay=lista.some(function(c){ return !!mazoDe(c.n); });
-    var h='<div class="es-top"><button type="button" class="es-volver" data-es="lineas">‹ Líneas</button></div>'+
-          '<h1 class="h1 serif">'+esc(L.titulo)+'</h1><p class="lead">'+(hay?'Elige un ramo. Están en el orden de la malla.':'Todavía no hay tarjetas para esta línea. Estos son sus ramos en la malla.')+'</p><div class="es-lista">';
+    var lista=ramosDe(L), hay=lista.some(function(c){ return !!mazoDe(c.n); }), F=V.modo?formula(V.modo):null;
+    var h='<div class="es-top"><button type="button" class="es-volver" data-es="'+(F?'modo-volver':'lineas')+'">‹ '+(F?esc(F.n):'Líneas')+'</button></div>'+
+          '<h1 class="h1 serif">'+esc(L.titulo)+'</h1><p class="lead">'+(!hay?'Todavía no hay tarjetas para esta línea. Estos son sus ramos en la malla.':F?'Elige un ramo para jugar '+esc(F.n)+'.':'Elige un ramo. Están en el orden de la malla.')+'</p>';
+    if(F&&V.modo==="rosco"){
+      var mzR=mazosDeLinea(L).filter(function(m){ return MAZOS[m].tarjetas.length>0; });
+      if(mzR.length>1) h+='<button type="button" class="es-repaso es-hoy" data-es="rosco-linea" data-v="'+L.id+'"><span class="es-ico">'+ICO_ROSCO+'</span><span><b>Rosco con toda la línea</b> <small>Junta las tarjetas de sus '+mzR.length+' ramos: más letras y más desafío.</small></span><span class="i2-avc-ir">Jugar</span></button>';
+    }
+    h+='<div class="es-lista">';
     lista.forEach(function(c){
       var m=mazoDe(c.n);
       if(!m){ h+='<div class="es-ramo pronto"><span class="es-fila"><b>'+esc(c.n)+'</b> <small>'+nivel(c.t)+'</small></span><small>Próximamente</small></div>'; return; }
       var r=resumen(m), M=MAZOS[m];
+      if(F&&!soporta(m,V.modo)){ h+='<div class="es-ramo pronto"><span class="es-fila"><b>'+esc(M.ramo)+'</b> <small>'+nivel(c.t)+'</small></span><small>'+(V.modo==="articulos"?'Sin artículos suficientes para esta fórmula':V.modo==="rosco"?'Pocas tarjetas para un rosco: prueba con toda la línea':'Sin preguntas todavía')+'</small></div>'; return; }
       var estado=empezado(m) ? (r.paraHoy?'<span class="es-chip">Para hoy: '+r.paraHoy+'</span>':'<span class="es-chip ok">Al día</span>')
                              : '<span class="es-chip">Nuevo</span>';
       h+='<button type="button" class="es-ramo" data-es="abrir" data-v="'+m+'"><span class="es-fila"><b>'+esc(M.ramo)+'</b>'+estado+'</span>'+
@@ -553,7 +565,7 @@
   }
   function restante(){ return (S&&S.tipo==="s")?Math.max(0,S.lim-(Date.now()-S.t0)):0; }
   function mmss(ms){ var s=Math.ceil(ms/1000); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
-  function pararReloj(){ if(relojSim){ clearInterval(relojSim); relojSim=null; } }
+  function pararReloj(){ if(relojSim){ clearInterval(relojSim); relojSim=null; } if(relojRosco){ clearInterval(relojRosco); relojRosco=null; } }
   function andarReloj(){
     pararReloj();
     relojSim=setInterval(function(){
@@ -572,7 +584,7 @@
     pararReloj(); S.listo=true; S.usado=Math.min(S.lim,Date.now()-S.t0);
     var ok=0, h=hist();
     S.cola.forEach(function(it){ if(it.r===null) return; var q=pregunta(S.m,it.id), bien=it.orden[it.r]===q.ok; if(bien) ok++; h.tot++; if(bien) h.ok++; anotar(S.m,q.id,bien?1:0); });
-    S.ok=ok; S.nota=nota(ok,S.cola.length);
+    S.ok=ok; S.nota=nota(ok,S.cola.length); S.pts=sumarPuntos(ok*5);
     var p=E.p[S.clave]=E.p[S.clave]||{int:[]}; p.int.push({f:dia(),ok:ok,tot:S.cola.length,nota:S.nota}); if(p.int.length>30) p.int=p.int.slice(-30);
     guardar(); S.i=0; pintar(); window.scrollTo(0,0);
   }
@@ -582,7 +594,7 @@
       var aprob=S.nota>=4, malas=S.cola.filter(function(it){ var q=pregunta(S.m,it.id); return it.r===null||it.orden[it.r]!==q.ok; });
       var h='<div class="es-fin"><p class="es-etq">'+(S.desafio?'Desafío · simulacro':'Simulacro')+(S.f?' · '+esc(nombreFiltro(S.m,S.f)):'')+'</p><p class="es-grande es-nota '+(aprob?'ok':'no')+'">'+coma1(S.nota)+'</p>'+
         '<p>'+S.ok+' de '+n+' correctas · '+mmss(S.usado)+' de '+mmss(S.lim)+' minutos</p><p>'+
-        (aprob?(S.nota>=6?'¡Excelente! Vas muy bien para la prueba.':'Aprobado. Repasa las que fallaste para subir la nota.'):'Todavía no llega al 4,0. Repasa las que fallaste y vuelve a intentarlo.')+'</p>'+lineaDesafio()+botonesDesafio();
+        (aprob?(S.nota>=6?'¡Excelente! Vas muy bien para la prueba.':'Aprobado. Repasa las que fallaste para subir la nota.'):'Todavía no llega al 4,0. Repasa las que fallaste y vuelve a intentarlo.')+'</p>'+puntosHTML(S.pts)+lineaDesafio()+botonesDesafio();
       if(malas.length) h+='<div class="es-malas"><b>Para repasar</b>'+malas.map(function(it){ var q=pregunta(S.m,it.id);
         return '<div><p>'+esc(q.q)+'</p><p>'+(it.r===null?'Sin responder. ':'Tu respuesta: '+esc(q.o[it.orden[it.r]])+'. ')+'<b>Correcta:</b> '+esc(q.o[q.ok])+'.</p><p>'+esc(q.por)+'</p>'+fuente(q.r)+bloqueReporte(q.id,"pregunta")+'</div>'; }).join("")+'</div>';
       return h+'<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="simulacro">Otro simulacro</button><button type="button" class="es-btn2" data-es="salir">'+volver+'</button></div></div>';
@@ -701,7 +713,9 @@
   }
   function progreso(i,n,txt){ return '<div class="es-prog"><button type="button" class="es-volver" data-es="salir" aria-label="Salir de la sesión">✕</button><span class="es-barra"><i style="width:'+(n?i/n*100:0)+'%"></i></span><span>'+txt+'</span></div>'+
     (S&&S.f?'<p class="es-filtro">'+esc(nombreFiltro(S.m,S.f))+'</p>':'')+
-    (S&&S.desafio&&!S.listo&&S.i<S.cola.length?'<p class="es-filtro">Desafío: quien te desafió sacó '+S.desafio.ok+' de '+S.desafio.tot+'</p>':''); }
+    (S&&S.desafio&&!S.listo&&S.i<S.cola.length?'<p class="es-filtro">Desafío: quien te desafió sacó '+S.desafio.ok+' de '+S.desafio.tot+'</p>':'')+
+    (S&&S.reto&&S.i<S.cola.length?'<p class="es-filtro">Desafío: al terminar, reta a un amigo con estas mismas preguntas.</p>':'')+
+    (S&&S.ayuda&&S.i<S.cola.length?'<p class="es-filtro">Invitación: al terminar estas preguntas, tu amigo recupera una vida en Tres vidas.</p>':''); }
   function vistaTarjeta(){
     if(S.i>=S.cola.length){
       var r=resumen(S.m), t=S.res.v+S.res.a+S.res.r, nV=S.f?sinVerF(S.m,S.f):sinVer(S.m).length, volver=S.f?'Volver a los temas':'Volver al ramo';
@@ -709,7 +723,7 @@
       if(!t) return '<div class="es-fin"><p class="es-grande">Al día</p><p>No tienes tarjetas pendientes para hoy en '+(S.f?'estos temas':esc(MAZOS[S.m].ramo))+'.</p><div class="es-botones">'+masNuevas+'<button type="button" class="es-btn2" data-es="salir">'+volver+'</button></div></div>';
       return '<div class="es-fin"><p class="es-etq">Sesión lista</p><p class="es-grande">'+plural(t,"repaso","repasos")+'</p>'+
         '<p class="es-cuentas"><span class="es-chip v">La domino: '+S.res.v+'</span><span class="es-chip a">Con dudas: '+S.res.a+'</span><span class="es-chip r">No la domino: '+S.res.r+'</span></p>'+
-        '<p>'+(r.manana?'Mañana te esperan '+plural(r.manana,"tarjeta","tarjetas")+'.':'Vuelve en los próximos días: la app te avisará en Inicio.')+'</p>'+
+        '<p>'+(r.manana?'Mañana te esperan '+plural(r.manana,"tarjeta","tarjetas")+'.':'Vuelve en los próximos días: la app te avisará en Inicio.')+'</p>'+puntosHTML(S.pts)+
         '<div class="es-botones">'+masNuevas+
         '<button type="button" class="es-btn2" data-es="salir">'+volver+'</button><button type="button" class="es-btn2" data-es="preguntas">Hacer selección múltiple</button></div></div>';
     }
@@ -730,7 +744,7 @@
     var L="ABCD";
     if(S.i>=S.cola.length){
       var n=S.cola.length, pct=n?S.ok/n:0, msj=pct>=.9?"¡Excelente!":pct>=.7?"Muy bien":pct>=.5?"Vas bien, sigue practicando":"A repasar: las tarjetas te pueden ayudar";
-      var h='<div class="es-fin"><p class="es-etq">'+(S.desafio?'Desafío':'Resultado')+'</p><p class="es-grande">'+S.ok+' de '+n+'</p><p>'+msj+'</p>'+lineaDesafio()+botonesDesafio();
+      var h='<div class="es-fin"><p class="es-etq">'+(S.ayuda?'Invitación de Tres vidas':S.desafio?'Desafío':'Resultado')+'</p><p class="es-grande">'+S.ok+' de '+n+'</p><p>'+msj+'</p>'+puntosHTML(S.pts)+lineaAyuda()+lineaDesafio()+(S.ayuda?'':botonesDesafio());
       if(S.malas.length){
         h+='<div class="es-malas"><b>Para repasar</b>'+S.malas.map(function(id){ var q=pregunta(S.m,id); return '<div><p>'+esc(q.cita||q.q)+'</p><p><b>Correcta:</b> '+esc(q.o[q.ok])+'.</p>'+fuente(q.r)+'</div>'; }).join("")+'</div>';
       }
@@ -754,9 +768,12 @@
     var app=document.getElementById("estudioApp");
     if(app){
       var L=linea(V.l), conTemas=V.m&&MAZOS[V.m]&&MAZOS[V.m].temas&&MAZOS[V.m].temas.length;
-      app.innerHTML=ESPERA?vistaEspera():S?(S.tipo==="t"?vistaTarjeta():S.tipo==="s"?vistaSimulacro():vistaPregunta()):(V.m?(V.vt&&conTemas?vistaTemas(V.m):vistaRamo(V.m)):(L?vistaLinea(L):vistaInicio()));
+      app.innerHTML=ESPERA?vistaEspera():S?(S.tipo==="t"?vistaTarjeta():S.tipo==="s"?vistaSimulacro():S.tipo==="r"?vistaRosco():S.tipo==="v"?vistaVidas():vistaPregunta()):
+        (V.rank?vistaRanking():V.m?(V.vt&&conTemas?vistaTemas(V.m):vistaRamo(V.m)):(L?vistaLinea(L):V.modo?vistaModo():vistaInicio()));
       var txt=S&&S.rep?app.querySelector("#esRepTxt"):null;   /* al abrir el reporte, el cursor va al cuadro de texto */
-      if(txt){ try{ txt.focus({preventScroll:true}); }catch(e){} }
+      var rin=S&&S.tipo==="r"&&!S.listo?app.querySelector("#esRoscoIn"):null;   /* v2.12: en el Rosco se escribe, así que el cursor queda en la respuesta */
+      if(rin&&document.getElementById("estudio").style.display!=="none"){ try{ rin.focus({preventScroll:true}); }catch(e){} }
+      else if(txt){ try{ txt.focus({preventScroll:true}); }catch(e){} }
       else {
         var f=ESPERA?app.querySelector('[data-es="reintentar"]'):(app.querySelector(".es-luz.v")||app.querySelector('.es-btn')||app.querySelector('.es-op:not([disabled])'));
         if(f&&(S||ESPERA)&&teclado&&document.getElementById("estudio").style.display!=="none"){ try{ f.focus({preventScroll:true}); }catch(e){} }
@@ -764,6 +781,348 @@
     }
     avisar(app);
     pintarRepaso();
+  }
+
+  /* ══ v2.12 · Iuris Lab por fórmulas: primero el modo de estudio, después el ramo.
+     Se suman Rosco, Tres vidas (con la vida que devuelve un amigo) y el ranking del mes (estudiar/lab.js) ══ */
+  function svg(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+  var ICO_ROSCO=svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v2.2M20.5 12h-2.2M12 20.5v-2.2M3.5 12h2.2"/>');
+  var ICO_VIDA=svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>');
+  var ICO_RETO=svg('<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/>');
+  var ICO_RANK=svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4M12 13v4M8.5 20h7"/>');
+  var COR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>';
+  function formulas(){ return [
+    {id:"tarjetas",n:"Tarjetas",d:"Repaso espaciado de términos y definiciones.",ico:ICO_TARJ},
+    {id:"preguntas",n:"Preguntas",d:"Selección múltiple, con la justificación de cada alternativa.",ico:ICO_PREG},
+    {id:"articulos",n:"Artículos",d:"Lee la regla y reconoce de qué artículo sale.",ico:'<span class="es-par" aria-hidden="true">§</span>'},
+    {id:"simulacro",n:"Simulacro",d:"Como una prueba: con tiempo y nota de 1,0 a 7,0.",ico:ICO_RELOJ},
+    {id:"rosco",n:"Rosco",d:"Una definición por letra, contra reloj.",ico:ICO_ROSCO,nuevo:1},
+    {id:"vidas",n:"Tres vidas",d:"Responde sin perder tus vidas. Un amigo te puede devolver una.",ico:ICO_VIDA,nuevo:1},
+    {id:"desafio",n:"Desafío",d:"Haz una ronda y reta a un amigo con las mismas preguntas.",ico:ICO_RETO}
+  ]; }
+  function formula(id){ var F=formulas(); for(var i=0;i<F.length;i++){ if(F[i].id===id) return F[i]; } return null; }
+  function formulasHTML(){
+    var h='<h2 class="es-linea">Elige tu fórmula</h2><div class="es-formulas">';
+    formulas().forEach(function(x){ h+='<button type="button" class="es-form" data-es="formula" data-v="'+x.id+'"><span class="es-form-ico">'+x.ico+'</span><b>'+x.n+(x.nuevo?' <span class="es-nuevo">Nuevo</span>':'')+'</b><small>'+x.d+'</small></button>'; });
+    if(window.__envivo) h+='<button type="button" class="es-form" data-es="vivo-unirme"><span class="es-form-ico">'+ICO_VIVO+'</span><b>Sala en vivo</b><small>Modo en vivo: entra con el código de tu ayudantía.</small></button>';
+    return h+'</div>';
+  }
+  /* ¿el ramo tiene con qué jugar esta fórmula? (antes de descargarlo, con lo que dice el índice) */
+  function soporta(m,modo){
+    var M=MAZOS[m]; if(!M) return false;
+    if(modo==="tarjetas") return M.tarjetas.length>0;
+    if(modo==="articulos") return (LISTOS[m]?preguntasDeArticulos(m).length:(M.art||0))>=4;
+    if(modo==="rosco") return M.tarjetas.length>=8;
+    return M.preguntas.length>0;
+  }
+  function mazosDeLinea(L){ var mz=[]; ramosDe(L).forEach(function(c){ var m=mazoDe(c.n); if(m&&mz.indexOf(m)<0) mz.push(m); }); return mz; }
+  function conMazos(L,fn){ var i=0; (function sig(){ if(i>=L.length){ fn(); return; } conMazo(L[i++],sig); })(); }
+  function vistaModo(){
+    var F=formula(V.modo)||{n:"Iuris Lab",d:""};
+    var h='<div class="es-top"><button type="button" class="es-volver" data-es="lineas">‹ Iuris Lab</button></div>'+
+      '<h1 class="h1 serif">'+esc(F.n)+'</h1><p class="lead">'+esc(F.d)+' Elige la línea y después el ramo.</p>';
+    if(V.modo==="vidas"){ var pp=leerPartida(); if(pp) h+=botonPartida(pp); }
+    if(V.modo==="rosco") h+='<p class="es-pista es-centro">Dentro de cada línea también puedes jugar con todos sus ramos juntos.</p>';
+    return h+lineasHTML();
+  }
+  function jugarModo(modo,m){
+    if(!soporta(m,modo)) return;
+    V.m=m; V.vt=false; V.l=V.l||lineaDe(m); S=null;
+    var fn={tarjetas:function(){ iniciarTarjetas(m); },
+            preguntas:function(){ iniciarPreguntas(m); },
+            articulos:function(){ iniciarPreguntas(m,preguntasDeArticulos(m),m+"#art"); },
+            simulacro:function(){ iniciarSimulacro(m,null); },
+            rosco:function(){ iniciarRosco([m],MAZOS[m].ramo); },
+            vidas:function(){ iniciarVidas(m); },
+            desafio:function(){ iniciarPreguntas(m); if(S){ S.reto=true; pintar(); } }}[modo];
+    if(fn){ conMazo(m,fn); window.scrollTo(0,0); }
+  }
+
+  /* ── puntos: 1 por tarjeta, 5 por respuesta correcta, 10 por acierto en Rosco y Tres vidas ── */
+  function sumarPuntos(p){
+    p=Math.round(p||0); if(p<=0) return 0;
+    var lab=window.__lab; if(lab&&lab.sumar) lab.sumar(p).then(function(t){ if(t!=null) RANK.t=0; });
+    return p;
+  }
+  function puntosHTML(p){ return p>0&&window.__lab?'<p class="es-puntos">+'+p+' puntos para el ranking</p>':''; }
+
+  /* ── ranking del mes ── */
+  var RANK={t:0,lista:null,mio:null,ganador:null,cargando:false,msg:null};
+  function refrescarRanking(forzar){
+    var lab=window.__lab; if(!lab||RANK.cargando) return;
+    if(!forzar&&RANK.t&&Date.now()-RANK.t<60000) return;
+    RANK.cargando=true;
+    /* si quedaron puntos sin enviar (se jugó sin conexión), van primero */
+    (lab.pendientes&&lab.pendientes()?lab.sumar(0):Promise.resolve()).then(function(){
+      return Promise.all([lab.ranking(),lab.miMes(),lab.ganadorAnterior()]);
+    }).then(function(r){
+      RANK.lista=r[0]; RANK.mio=r[1]; RANK.ganador=r[2]; RANK.t=Date.now(); RANK.cargando=false;
+      if(!S&&!ESPERA&&!V.m&&!V.l&&(!V.modo||V.rank)) pintar();
+    },function(){ RANK.cargando=false; RANK.t=Date.now(); });
+  }
+  function mesActual(){ return MESES[new Date().getMonth()]; }
+  function filaRanking(x,ap){ return '<li'+(ap&&x.apodo.toLowerCase()===ap.toLowerCase()?' class="yo"':'')+'><span class="es-rank-n">'+x.puesto+'</span><span class="es-rank-a">'+esc(x.apodo)+'</span><b>'+miles(x.puntos)+'</b></li>'; }
+  function rankingHTML(){
+    var lab=window.__lab; if(!lab) return '';
+    refrescarRanking(false);
+    var L=RANK.lista, mio=RANK.mio, ap=lab.apodoGuardado(), mes=mesActual();
+    var h='<section class="es-rank" aria-label="Ranking de '+mes+'"><div class="es-rank-cab"><span class="es-form-ico">'+ICO_RANK+'</span><span><b>Ranking de '+mes+'</b><small>'+
+      (mio&&mio.puntos?plural(mio.puntos,"punto","puntos")+' este mes'+(mio.puesto?' · puesto '+mio.puesto:' · sin apodo, no apareces'):'Cada fórmula suma puntos')+'</small></span></div>';
+    if(RANK.ganador) h+='<p class="es-rank-gana">¡Ganaste el ranking de '+esc(RANK.ganador)+'! Muéstrale esta pantalla al Centro de Estudiantes.</p>';
+    if(L&&L.length) h+='<ol class="es-rank-top">'+L.slice(0,3).map(function(x){ return filaRanking(x,ap); }).join("")+'</ol>';
+    else if(L) h+='<p class="es-pista">Nadie en el ranking todavía. Elige un apodo y sé el primero.</p>';
+    else h+='<p class="es-pista">'+(RANK.t?'El ranking se ve con conexión a internet.':'Cargando el ranking…')+'</p>';
+    return h+'<button type="button" class="es-btn2" data-es="ranking">'+(ap?'Ver el ranking completo':'Ver el ranking y elegir apodo')+'</button></section>';
+  }
+  function vistaRanking(){
+    var lab=window.__lab; refrescarRanking(false);
+    var L=RANK.lista, mio=RANK.mio, ap=lab?lab.apodoGuardado():"", mes=mesActual();
+    var h='<div class="es-top"><button type="button" class="es-volver" data-es="rank-volver">‹ Iuris Lab</button></div><h1 class="h1 serif">Ranking de '+mes+'</h1>'+
+      '<p class="lead">Cada fórmula suma puntos: 1 por tarjeta repasada, 5 por respuesta correcta y 10 por acierto en Rosco y Tres vidas, con un tope de 400 al día. El ranking es opcional y muestra solo apodos.</p>';
+    if(RANK.ganador) h+='<p class="es-rank-gana">¡Ganaste el ranking de '+esc(RANK.ganador)+'! Muéstrale esta pantalla al Centro de Estudiantes.</p>';
+    if(mio&&mio.puntos) h+='<p class="es-puntos">Tienes '+plural(mio.puntos,"punto","puntos")+' este mes'+(mio.puesto?' · puesto '+mio.puesto:'')+'</p>';
+    if(L&&L.length) h+='<ol class="es-rank-top es-rank-todo">'+L.map(function(x){ return filaRanking(x,ap); }).join("")+'</ol>';
+    else h+='<p class="es-pista">'+(L?'Nadie en el ranking todavía. Elige un apodo y sé el primero.':RANK.t?'El ranking se ve con conexión a internet.':'Cargando el ranking…')+'</p>';
+    h+='<section class="es-apodo" aria-labelledby="esApodoT"><b id="esApodoT">Tu apodo</b><p class="es-pista">'+(ap?'Apareces como «'+esc(ap)+'».':'Sin apodo no apareces en el ranking, pero tus puntos se guardan igual.')+'</p>'+
+      '<label for="esApodo" class="sr-solo">Apodo para el ranking</label><input id="esApodo" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(ap)+'" placeholder="Por ejemplo, Ulpiano">'+
+      '<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="apodo-guardar">Guardar apodo</button>'+(ap?'<button type="button" class="es-btn2" data-es="apodo-quitar">Salir del ranking</button>':'')+'</div>'+
+      (RANK.msg?'<p class="es-pista" role="status">'+esc(RANK.msg)+'</p>':'')+
+      '<p class="es-nota">Usa un apodo, no tu nombre ni el de otra persona: de 3 a 16 letras o números. Al ganador del mes el Centro de Estudiantes le pide permiso antes de publicarlo en el mural.</p></section>';
+    return h;
+  }
+  function guardarApodo(texto){
+    var lab=window.__lab; if(!lab) return;
+    var a=String(texto||"").replace(/\s+/g," ").trim();
+    if(a&&!/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ _.-]{3,16}$/.test(a)){ RANK.msg="El apodo debe tener de 3 a 16 letras o números."; pintar(); return; }
+    RANK.msg="Guardando…"; pintar();
+    lab.apodo(a).then(function(r){
+      RANK.msg=r==="ok"?"Listo: apareces como «"+a+"».":r==="quitado"?"Saliste del ranking. Tus puntos se siguen guardando.":r==="ocupado"?"Ese apodo ya lo usa otra persona. Prueba con otro.":"Ese apodo no se puede usar. Prueba con otro.";
+      refrescarRanking(true); pintar();
+    },function(){ RANK.msg="No se pudo guardar: revisa tu conexión."; pintar(); });
+  }
+
+  /* ── Rosco: una definición por letra; se responde escribiendo el término, con tolerancia a tildes y erratas ── */
+  var LETRAS="ABCDEFGHIJLMNÑOPQRSTUVXYZ".split(""), relojRosco=null, VACIAS=["de","del","la","el","los","las","lo","y","e","en","a","al","un","una","por","para","con"];
+  function normN(s){ return String(s||"").toLowerCase().replace(/ñ/g,"\u0001").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\u0001/g,"ñ").replace(/[^a-z0-9ñ]+/g," ").trim(); }
+  function sinArt(s){ return s.replace(/^(el|la|los|las|lo|un|una)\s+/,""); }
+  function claveR(t){ return sinArt(normN(String(t).replace(/\([^)]*\)/g," ").split(/\s+[\/–—-]\s+|[;:,]/)[0])); }
+  function ocultarR(d,t){
+    var raices=normN(String(t).replace(/\([^)]*\)/g," ")).split(" ").filter(function(w){ return w.length>=4&&VACIAS.indexOf(w)<0; }).map(function(w){ return w.slice(0,5); });
+    if(!raices.length) return String(d);
+    return String(d).replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,function(w){ var n=normN(w); return n.length>=4&&raices.indexOf(n.slice(0,5))>=0?"___":w; });
+  }
+  function lev(a,b){
+    if(a===b) return 0; var v=[], i, j;
+    for(j=0;j<=b.length;j++) v[j]=j;
+    for(i=1;i<=a.length;i++){ var p=v[0]; v[0]=i; for(j=1;j<=b.length;j++){ var t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a.charAt(i-1)===b.charAt(j-1)?0:1)); p=t; } }
+    return v[b.length];
+  }
+  function aciertaR(resp,it){
+    var a=sinArt(normN(resp)), b=it.k; if(!a) return false; if(a===b) return true;
+    var tol=b.length<=5?0:(b.length<=10?1:2), sv=function(x){ return x.split(" ").filter(function(w){ return VACIAS.indexOf(w)<0; }).join(" "); };
+    return lev(a,b)<=tol||lev(sv(a),sv(b))<=tol;
+  }
+  function armarRosco(mazos){
+    var C=[], vistos={}, usadas={}, por={};
+    mazos.forEach(function(m){ MAZOS[m].tarjetas.forEach(function(t){
+      if(!t.t||!t.d) return; var k=claveR(t.t); if(k.length<3||k.split(" ").length>4||vistos[k]) return; vistos[k]=1; C.push({m:m,t:t,k:k}); }); });
+    function tomar(Lt,lista,modo){ var c=lista[Math.floor(Math.random()*lista.length)]; usadas[c.k]=1; por[Lt]={l:Lt,modo:modo,m:c.m,id:c.t.id,t:c.t.t,d:ocultarR(c.t.d,c.t.t),k:c.k,e:"pend",r:""}; }
+    LETRAS.forEach(function(Lt){ var l=Lt.toLowerCase(), e=C.filter(function(c){ return !usadas[c.k]&&c.k.charAt(0)===l; }); if(e.length) tomar(Lt,e,"empieza"); });   /* primero las que empiezan con la letra */
+    LETRAS.forEach(function(Lt){ if(por[Lt]) return; var l=Lt.toLowerCase(), e=C.filter(function(c){ return !usadas[c.k]&&c.k.indexOf(l)>0; }); if(e.length) tomar(Lt,e,"contiene"); });
+    return LETRAS.filter(function(Lt){ return !!por[Lt]; }).map(function(Lt){ return por[Lt]; });
+  }
+  function iniciarRosco(mazos,nombre){
+    var L=armarRosco(mazos), nom=nombre||MAZOS[mazos[0]].ramo;
+    if(L.length<6){ S={tipo:"r",m:mazos[0],mazos:mazos,nombre:nom,L:[],pocas:true,listo:true}; pintar(); return; }
+    S={tipo:"r",m:mazos[0],mazos:mazos,nombre:nom,L:L,i:0,t0:Date.now(),lim:Math.max(60,Math.min(240,L.length*12))*1000,ok:0,mal:0,ult:null,listo:false};
+    registrar(mazos.length>1?"rosco de la línea":"rosco"); pintar(); andarRosco();
+  }
+  function restanteR(){ return (S&&S.tipo==="r"&&!S.listo)?Math.max(0,S.lim-(Date.now()-S.t0)):0; }
+  function andarRosco(){
+    pararReloj();
+    relojRosco=setInterval(function(){
+      if(!S||S.tipo!=="r"||S.listo){ pararReloj(); return; }
+      var r=restanteR(), el=document.getElementById("esRoscoT");
+      if(el){ el.textContent=mmss(r); el.classList.toggle("poco",r<=20000); }
+      if(r<=0) terminarRosco();
+    },500);
+  }
+  function sigPendiente(desde){ var n=S.L.length; for(var k=1;k<=n;k++){ var j=(desde+k)%n; if(S.L[j].e==="pend"||S.L[j].e==="pasa") return j; } return -1; }
+  function responderRosco(txt){
+    if(!S||S.tipo!=="r"||S.listo) return;
+    txt=String(txt||"").trim(); if(!txt){ pasarRosco(); return; }
+    var it=S.L[S.i], bien=aciertaR(txt,it);
+    it.e=bien?"ok":"mal"; it.r=txt.slice(0,60); if(bien) S.ok++; else S.mal++;
+    var h=hist(); h.tot++; if(bien) h.ok++; anotar(it.m,it.id,bien?1:0); guardar();
+    S.ult={ok:bien,l:it.l,t:it.t};
+    var j=sigPendiente(S.i); if(j<0) terminarRosco(); else { S.i=j; pintar(); }
+  }
+  function pasarRosco(){
+    if(!S||S.tipo!=="r"||S.listo) return;
+    var it=S.L[S.i]; it.e="pasa"; S.ult={pasa:true,l:it.l};
+    var j=sigPendiente(S.i); if(j>=0) S.i=j; pintar();
+  }
+  function terminarRosco(){
+    if(!S||S.tipo!=="r"||S.listo) return;
+    var resto=restanteR(), todas=S.L.every(function(x){ return x.e==="ok"||x.e==="mal"; });
+    pararReloj(); S.listo=true; S.usado=Math.min(S.lim,Date.now()-S.t0);
+    S.pts=sumarPuntos(S.ok*10+(todas?Math.floor(resto/10000)*2:0));
+    pintar(); window.scrollTo(0,0);
+  }
+  function vistaRosco(){
+    if(S.pocas) return '<div class="es-fin"><p class="es-etq">Rosco</p><p class="es-grande">Faltan tarjetas</p><p>'+esc(S.nombre)+' tiene pocas tarjetas para armar un rosco. Prueba con toda la línea, que junta las tarjetas de todos sus ramos.</p>'+
+      '<div class="es-botones"><button type="button" class="es-btn2" data-es="salir">Volver</button></div></div>';
+    var n=S.L.length, letras='';
+    S.L.forEach(function(x,k){ letras+='<span class="es-rl e-'+x.e+(k===S.i&&!S.listo?' act':'')+'" style="--a:'+(k*360/n).toFixed(2)+'deg" aria-hidden="true">'+x.l+'</span>'; });
+    var r=S.listo?Math.max(0,S.lim-S.usado):restanteR();
+    var rueda='<div class="es-rosco" role="img" aria-label="Rosco de '+n+' letras: '+plural(S.ok,"acierto","aciertos")+' y '+plural(S.mal,"error","errores")+'">'+letras+
+      '<div class="es-rosco-c"><b id="esRoscoT"'+(r<=20000?' class="poco"':'')+'>'+mmss(r)+'</b><small>'+plural(S.ok,"acierto","aciertos")+'</small></div></div>';
+    if(S.listo){
+      var falta=S.L.filter(function(x){ return x.e!=="ok"; }), sinR=S.L.filter(function(x){ return x.e==="pend"||x.e==="pasa"; }).length;
+      var h='<div class="es-fin"><p class="es-etq">Rosco · '+esc(S.nombre)+'</p>'+rueda+'<p class="es-grande">'+S.ok+' de '+n+'</p><p>'+plural(S.mal,"error","errores")+' · '+sinR+' sin responder · '+mmss(S.usado)+'</p>'+puntosHTML(S.pts);
+      if(falta.length) h+='<div class="es-malas"><b>Para repasar</b>'+falta.map(function(x){ var t=tarjeta(x.m,x.id);
+        return '<div><p><b>'+x.l+' · '+esc(x.t)+'</b>'+(x.e==="mal"?' <small>(respondiste «'+esc(x.r)+'»)</small>':'')+'</p><p>'+esc(t?t.d:x.d)+'</p></div>'; }).join("")+'</div>';
+      return h+'<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="rosco-otro">Otro rosco</button><button type="button" class="es-btn2" data-es="salir">Volver</button></div></div>';
+    }
+    var it=S.L[S.i], fb='', cls='';
+    if(S.ult){ fb=S.ult.pasa?'Pasapalabra: la '+S.ult.l+' vuelve al final.':(S.ult.ok?'¡Bien! ':'No era. ')+S.ult.l+': '+S.ult.t+'.'; cls=S.ult.pasa?'':(S.ult.ok?' ok':' mal'); }
+    return '<div class="es-prog"><button type="button" class="es-volver" data-es="salir" aria-label="Salir del rosco">✕</button><span class="es-barra"><i style="width:'+((S.ok+S.mal)/n*100)+'%"></i></span><span>'+(S.ok+S.mal)+' de '+n+'</span></div>'+rueda+
+      '<p class="es-rosco-pista"><b>'+(it.modo==="empieza"?'Empieza con la ':'Contiene la ')+it.l+'</b></p><p class="es-rosco-def">'+esc(it.d)+'</p>'+
+      '<form class="es-rosco-f" autocomplete="off"><label for="esRoscoIn" class="sr-solo">Tu respuesta para la '+it.l+'</label><input id="esRoscoIn" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Escribe el término"><button type="submit" class="es-btn">Responder</button></form>'+
+      '<div class="es-acciones"><button type="button" class="es-btn2" data-es="rosco-pasa">Pasapalabra</button></div>'+
+      (fb?'<p class="es-rosco-fb'+cls+'" role="status">'+esc(fb)+'</p>':'');
+  }
+
+  /* ── Tres vidas: preguntas del ramo hasta perder las tres. Sin vidas, un amigo que juega desde otro teléfono devuelve una ── */
+  var VIDAS=3, KPART="lab_partida_v1", relojVida=null;
+  function iniciarVidas(m){
+    var P=mezclar(MAZOS[m].preguntas.slice()); if(!P.length) return;
+    S={tipo:"v",m:m,pregs:P,cola:P.map(function(q){ return {id:q.id,orden:mezclar(q.o.map(function(_,i){ return i; }))}; }),i:0,elegida:null,vidas:VIDAS,ok:0,racha:0,mejor:0,pts:0,enviado:0,
+       sinVidas:false,fin:false,inv:null,invErr:null,invMsg:null,rep:null,repOk:null};
+    registrar("tres vidas"); pintar();
+  }
+  function responderVida(idx){
+    if(!S||S.tipo!=="v"||S.elegida!==null||S.sinVidas||S.fin) return;
+    var it=S.cola[S.i], q=pregunta(S.m,it.id), bien=it.orden[idx]===q.ok;
+    S.elegida=idx; S.revive=false;
+    if(bien){ S.ok++; S.racha++; S.mejor=Math.max(S.mejor,S.racha); S.pts+=10+(S.racha>=3?5:0); } else { S.vidas--; S.racha=0; }
+    var h=hist(); h.tot++; if(bien) h.ok++; anotar(S.m,q.id,bien?1:0); guardar(); pintar();
+  }
+  function enviarPendientes(){ var p=S.pts-S.enviado; if(p>0){ S.enviado=S.pts; sumarPuntos(p); } }
+  function sigVida(){
+    if(!S||S.tipo!=="v"||S.elegida===null) return;
+    S.elegida=null; S.rep=null; S.repOk=null;
+    if(S.vidas<=0){ S.sinVidas=true; enviarPendientes(); pintar(); window.scrollTo(0,0); return; }
+    S.i++;
+    if(S.i>=S.cola.length){ S.fin=true; S.completo=true; S.pts+=30; enviarPendientes(); borrarPartida(); }
+    pintar();
+  }
+  function enlaceVida(c,m){ return location.origin+location.pathname+"#vida="+c+"&m="+m; }
+  function textoVida(){ return "Me quedé sin vidas en Iuris Lab (UApp). Responde 5 preguntas de "+MAZOS[S.m].ramo+" y me devuelves una: "+S.inv.link; }
+  function invitarVida(){
+    var lab=window.__lab; if(!S||S.tipo!=="v"||!lab||S.invitando) return;
+    var s=S; s.invErr=null; s.invitando=true; pintar();
+    lab.invitar(s.m).then(function(c){ s.invitando=false; s.inv={codigo:c,link:enlaceVida(c,s.m)}; if(S===s){ guardarPartida(); pintar(); esperarVida(); } },
+      function(e){ s.invitando=false; s.invErr=(e&&e.message&&!/fetch|conexi|network/i.test(e.message))?e.message:"No se pudo crear la invitación. Revisa tu conexión."; if(S===s) pintar(); });
+  }
+  function esperarVida(){
+    if(relojVida) clearInterval(relojVida);
+    relojVida=setInterval(function(){
+      var sec=document.getElementById("estudio");
+      if(!S||S.tipo!=="v"||!S.inv||!S.sinVidas){ clearInterval(relojVida); relojVida=null; return; }
+      if(sec&&sec.style.display!=="none") revisarVida(true);
+    },(+window.__vidaPausa)||6000);
+  }
+  function revisarVida(silencio){
+    var lab=window.__lab, s=S; if(!lab||!s||s.tipo!=="v"||!s.inv) return;
+    lab.vida(s.inv.codigo).then(function(r){
+      if(S!==s||!s.inv) return;
+      if(r==="lista"){ s.vidas=1; s.sinVidas=false; s.inv=null; s.invMsg=null; s.revive=true; borrarPartida(); s.i++; if(s.i>=s.cola.length){ s.fin=true; enviarPendientes(); } pintar(); }
+      else if(!silencio){ s.invMsg=r==="pendiente"?"Tu amigo todavía no termina sus 5 preguntas.":r==="cobrada"?"Ya recuperaste esa vida.":"Esa invitación ya no sirve. Crea otra."; if(r!=="pendiente"){ s.inv=null; borrarPartida(); } pintar(); }
+    },function(){ if(!silencio&&S===s){ s.invMsg="Sin conexión: revisa de nuevo en un rato."; pintar(); } });
+  }
+  function guardarPartida(){
+    try{ localStorage.setItem(KPART,JSON.stringify({m:S.m,q:S.cola.map(function(x){ return x.id; }),o:S.cola.map(function(x){ return x.orden.join(""); }),i:S.i,ok:S.ok,pts:S.pts,env:S.enviado,mej:S.mejor,c:S.inv.codigo,f:Date.now()})); }catch(e){}
+  }
+  function leerPartida(){
+    try{
+      var p=JSON.parse(localStorage.getItem(KPART)||"null");
+      if(!esObj(p)||!Object.prototype.hasOwnProperty.call(INDICE,p.m)||!/^[A-Z2-9]{8}$/.test(p.c||"")||!Array.isArray(p.q)||!Array.isArray(p.o)||!(Date.now()-num(p.f)<3*864e5)) return null;
+      return p;
+    }catch(e){ return null; }
+  }
+  function borrarPartida(){ try{ localStorage.removeItem(KPART); }catch(e){} }
+  function botonPartida(p){ return '<button type="button" class="es-repaso es-hoy" data-es="vida-retomar"><span class="es-ico">'+ICO_VIDA+'</span><span><b>Tres vidas en pausa</b> <small>'+esc(MAZOS[p.m].ramo)+': revisa si tu amigo ya jugó.</small></span><span class="i2-avc-ir">Retomar</span></button>'; }
+  function retomarPartida(){
+    var p=leerPartida(); if(!p) return;
+    V.m=p.m; V.l=lineaDe(p.m); V.modo=null; V.rank=false;
+    conMazo(p.m,function(){
+      var M=MAZOS[p.m], P=[], cola=[];
+      p.q.forEach(function(id,k){ var q=M.preguntas.filter(function(x){ return x.id===id; })[0]; if(!q) return;
+        var o=String(p.o[k]||"").split("").map(Number), bien=o.length===q.o.length&&o.slice().sort().every(function(x,j){ return x===j; });
+        P.push(q); cola.push({id:id,orden:bien?o:q.o.map(function(_,j){ return j; })}); });
+      if(!cola.length){ borrarPartida(); pintar(); return; }
+      S={tipo:"v",m:p.m,pregs:P,cola:cola,i:Math.max(0,Math.min(num(p.i),cola.length-1)),elegida:null,vidas:0,ok:num(p.ok),racha:0,mejor:num(p.mej),pts:num(p.pts),enviado:num(p.env),
+         sinVidas:true,fin:false,inv:{codigo:p.c,link:enlaceVida(p.c,p.m)},invErr:null,invMsg:null,rep:null,repOk:null};
+      pintar(); revisarVida(true); esperarVida();
+    });
+    window.scrollTo(0,0);
+  }
+  function corazones(n){ var h=''; for(var k=0;k<VIDAS;k++) h+='<i class="es-cor'+(k<n?'':' vacio')+'">'+COR+'</i>'; return '<span class="es-cors" role="img" aria-label="'+plural(Math.max(0,n),"vida","vidas")+'">'+h+'</span>'; }
+  function vistaVidas(){
+    var M=MAZOS[S.m], L="ABCD", h;
+    if(S.fin) return '<div class="es-fin"><p class="es-etq">Tres vidas · '+esc(M.ramo)+'</p><p class="es-grande">'+plural(S.ok,"correcta","correctas")+'</p><p>'+(S.completo?'¡Respondiste todas las preguntas del ramo!':'Tu mejor racha: '+S.mejor)+'</p>'+puntosHTML(S.pts)+
+      '<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="vidas-otra">Otra partida</button><button type="button" class="es-btn2" data-es="salir">Volver al ramo</button></div></div>';
+    if(S.sinVidas){
+      h='<div class="es-fin es-sinvidas"><p class="es-etq">Tres vidas · '+esc(M.ramo)+'</p>'+corazones(0)+'<p class="es-grande">Sin vidas</p><p>'+plural(S.ok,"correcta","correctas")+' · mejor racha: '+S.mejor+'</p>'+puntosHTML(S.enviado);
+      if(!window.__lab) h+='<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="vida-terminar">Terminar</button></div>';
+      else if(!S.inv) h+='<p>Invita a un amigo: cuando responda 5 preguntas de este ramo desde su teléfono, recuperas una vida y sigues donde ibas.</p>'+
+        '<div class="es-botones"><button type="button" class="es-btn2 es-prim" data-es="vida-invitar"'+(S.invitando?' disabled':'')+'>'+(S.invitando?'Creando la invitación…':'Invitar a un amigo')+'</button><button type="button" class="es-btn2" data-es="vida-terminar">Terminar</button></div>'+
+        (S.invErr?'<p class="es-pista es-centro" role="alert">'+esc(S.invErr)+'</p>':'');
+      else h+='<p>Envía la invitación. Cuando tu amigo termine sus 5 preguntas, la vida se suma sola y sigues donde ibas.</p>'+
+        '<div class="es-desafio"><button type="button" class="es-btn2 es-wa" data-es="vida-wa">Enviar por WhatsApp</button><button type="button" class="es-btn2" data-es="vida-copiar">Copiar enlace</button></div>'+
+        (S.copiado?'<p class="es-pista es-centro" role="status">Enlace copiado.</p>':'')+(S.enlace?'<label class="es-enlace">Copia el mensaje con el enlace:<textarea readonly rows="3">'+esc(S.enlace)+'</textarea></label>':'')+
+        '<p class="es-espera-vida" role="status">'+esc(S.invMsg||'Esperando a tu amigo…')+'</p>'+
+        '<div class="es-botones"><button type="button" class="es-btn2" data-es="vida-revisar">Revisar ahora</button><button type="button" class="es-btn2" data-es="vida-terminar">Terminar sin la vida</button></div>';
+      return h+'</div>';
+    }
+    var it=S.cola[S.i], q=pregunta(S.m,it.id), lista='';
+    it.orden.forEach(function(real,idx){ var cls="es-op"; if(S.elegida!==null){ if(real===q.ok) cls+=" ok"; else if(idx===S.elegida) cls+=" mal"; }
+      lista+='<button type="button" class="'+cls+'" data-es="vop" data-v="'+idx+'"'+(S.elegida!==null?' disabled':'')+'><b>'+L.charAt(idx)+'</b><span>'+esc(q.o[real])+'</span></button>'; });
+    h='<div class="es-prog es-vprog"><button type="button" class="es-volver" data-es="salir" aria-label="Salir de Tres vidas">✕</button>'+corazones(S.vidas)+'<span class="es-vpts">'+S.pts+' pts'+(S.racha>=3?' · racha de '+S.racha:'')+'</span></div>'+
+      (S.revive?'<p class="es-filtro" role="status">¡Tu amigo te devolvió una vida!</p>':'')+
+      (q.cita?'<blockquote class="es-cita">'+esc(q.cita)+'</blockquote>':'')+'<p class="es-preg">'+esc(q.q)+'</p><div class="es-ops">'+lista+'</div>';
+    if(S.elegida!==null){
+      var bien=it.orden[S.elegida]===q.ok;
+      h+='<div class="es-por" role="status"><b>'+(bien?'Correcto'+(S.racha>=3?' · ¡racha de '+S.racha+'!':''):(S.vidas>0?'Pierdes una vida. ':'Era tu última vida. ')+'La correcta era la '+L.charAt(it.orden.indexOf(q.ok)))+'</b><p>'+esc(q.por)+'</p>'+refs(q)+bloqueReporte(q.id,"pregunta")+'</div>'+
+         '<div class="es-acciones"><button type="button" class="es-btn" data-es="vsig">'+(S.vidas<=0?'Ver resultado':'Siguiente')+'</button></div>';
+    }
+    return h;
+  }
+  /* quien recibe la invitación: 5 preguntas del ramo; al terminarlas, se le avisa a la base y su amigo recupera la vida */
+  function leerVida(h){ var x=/^#vida=([A-Z2-9]{8})&m=([a-z0-9-]{1,60})$/.exec(h||""); if(!x||!Object.prototype.hasOwnProperty.call(INDICE,x[2])) return null; return {c:x[1],m:x[2]}; }
+  function abrirVidaDelEnlace(){
+    var d=leerVida(location.hash); if(!d) return;
+    try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    var b=document.querySelector('.tab[data-tab="estudio"]'); if(b) b.click();
+    V.m=d.m; V.vt=false; V.l=lineaDe(d.m); V.modo=null; V.rank=false; S=null;
+    conMazo(d.m,function(){
+      var P=mezclar(MAZOS[d.m].preguntas.slice()).slice(0,5); if(!P.length){ pintar(); return; }
+      iniciarPreguntas(d.m,P,d.m+"#ayuda"); S.ayuda={c:d.c,estado:null}; pintar();
+    });
+    window.scrollTo(0,0);
+  }
+  function avisarAyuda(){
+    var lab=window.__lab, s=S; if(!s||!s.ayuda) return;
+    if(!lab){ s.ayuda.estado="error"; return; }
+    s.ayuda.estado="enviando";
+    lab.jugar(s.ayuda.c).then(function(r){ s.ayuda.estado=r||"no"; if(S===s) pintar(); },function(){ s.ayuda.estado="error"; if(S===s) pintar(); });
+  }
+  function lineaAyuda(){
+    var a=S.ayuda; if(!a) return '';
+    var t={enviando:'Avisándole a tu amigo…',ok:'¡Listo! Tu amigo recuperó una vida.',ya:'Otra persona ya respondió esta invitación.',propia:'Esta invitación es tuya: envíasela a un amigo.',no:'Esta invitación ya venció.',error:'No se pudo avisar a tu amigo. Revisa tu conexión y vuelve a intentarlo.'}[a.estado]||'';
+    return '<p class="es-reto'+(a.estado==="ok"?' ok':'')+'" role="status">'+t+'</p>'+(a.estado==="error"?'<p class="es-centro"><button type="button" class="es-btn2" data-es="ayuda-reintentar">Reintentar</button></p>':'')+
+      '<p class="es-centro"><button type="button" class="es-btn2 es-prim" data-es="vidas-jugar">Jugar Tres vidas tú también</button></p>';
   }
 
   /* ── tarjeta en Inicio ── */
@@ -799,9 +1158,31 @@
       var b=e.target.closest?e.target.closest("[data-es]"):null; if(!b) return;
       var a=b.getAttribute("data-es"), v=b.getAttribute("data-v");
       var f=S&&S.f?S.f:null;   /* lo que se lanza desde el final de una sesión por temas sigue en esos temas */
-      if(a==="abrir"){ V.m=v; V.vt=false; V.l=V.l||lineaDe(v); S=null; pintar(); window.scrollTo(0,0); cargarMazo(v).catch(function(){}); }   /* el contenido se adelanta mientras mira el ramo */
+      if(a==="abrir"&&V.modo){ jugarModo(V.modo,v); }   /* v2.12: con una fórmula elegida, el ramo la empieza */
+      else if(a==="abrir"){ V.m=v; V.vt=false; V.l=V.l||lineaDe(v); S=null; pintar(); window.scrollTo(0,0); cargarMazo(v).catch(function(){}); }   /* el contenido se adelanta mientras mira el ramo */
+      else if(a==="formula"){ V.modo=v; V.l=null; V.m=null; V.vt=false; V.rank=false; S=null; pintar(); window.scrollTo(0,0); }
+      else if(a==="modo-volver"){ V.l=null; V.m=null; S=null; pintar(); window.scrollTo(0,0); }
+      else if(a==="ranking"){ V.rank=true; RANK.msg=null; S=null; refrescarRanking(true); pintar(); window.scrollTo(0,0); }
+      else if(a==="rank-volver"){ V.rank=false; RANK.msg=null; pintar(); window.scrollTo(0,0); }
+      else if(a==="apodo-guardar"){ var ia=document.getElementById("esApodo"); guardarApodo(ia?ia.value:""); }
+      else if(a==="apodo-quitar") guardarApodo("");
+      else if(a==="rosco-linea"){ var LR=linea(v); if(LR){ var mzL=mazosDeLinea(LR).filter(function(m){ return MAZOS[m].tarjetas.length>0; }); if(mzL.length){ V.m=mzL[0]; conMazos(mzL,function(){ iniciarRosco(mzL,LR.titulo); }); window.scrollTo(0,0); } } }
+      else if(a==="rosco-pasa") pasarRosco();
+      else if(a==="rosco-otro"){ if(S&&S.mazos){ var mzO=S.mazos, nO=S.nombre; conMazos(mzO,function(){ iniciarRosco(mzO,nO); }); window.scrollTo(0,0); } }
+      else if(a==="vop") responderVida(+v);
+      else if(a==="vsig") sigVida();
+      else if(a==="vida-invitar") invitarVida();
+      else if(a==="vida-wa"){ if(S&&S.inv){ try{ window.open("https://wa.me/?text="+encodeURIComponent(textoVida()),"_blank","noopener"); }catch(x){} registrar("tres vidas: invitación enviada"); } }
+      else if(a==="vida-copiar"){ if(S&&S.inv){ var tv=textoVida(), okV=function(){ S.copiado=true; S.enlace=null; pintar(); }, manoV=function(){ S.enlace=tv; S.copiado=false; pintar(); };
+        try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tv).then(okV,manoV); else manoV(); }catch(x){ manoV(); } } }
+      else if(a==="vida-revisar") revisarVida(false);
+      else if(a==="vida-terminar"){ if(S&&S.tipo==="v"){ S.fin=true; S.sinVidas=false; S.inv=null; borrarPartida(); enviarPendientes(); pintar(); window.scrollTo(0,0); } }
+      else if(a==="vida-retomar") retomarPartida();
+      else if(a==="vidas-otra"){ if(S){ var mV=S.m; conMazo(mV,function(){ iniciarVidas(mV); }); window.scrollTo(0,0); } }
+      else if(a==="vidas-jugar"){ if(S){ var mJ=S.m; V.m=mJ; conMazo(mJ,function(){ iniciarVidas(mJ); }); window.scrollTo(0,0); } }
+      else if(a==="ayuda-reintentar"){ avisarAyuda(); pintar(); }
       else if(a==="linea"){ V.l=v; V.m=null; V.vt=false; S=null; pintar(); window.scrollTo(0,0); }
-      else if(a==="lineas"){ V.l=null; V.m=null; V.vt=false; S=null; pintar(); window.scrollTo(0,0); }
+      else if(a==="lineas"){ V.l=null; V.m=null; V.vt=false; V.modo=null; V.rank=false; S=null; pintar(); window.scrollTo(0,0); }
       else if(a==="ramos"){ V.m=null; V.vt=false; S=null; pintar(); window.scrollTo(0,0); }   /* del ramo vuelve a su línea */
       else if(a==="repasar"){ V.m=v; V.vt=false; V.l=lineaDe(v); conMazo(v,function(){ iniciarTarjetas(v); }); window.scrollTo(0,0); }
       else if(a==="temas"){ V.vt=true; S=null; pintar(); window.scrollTo(0,0); }
@@ -848,7 +1229,7 @@
       var r=e.target.closest?e.target.closest("[data-ir2]"):null;
       if(r){ var m=r.getAttribute("data-ir2"); if(!MAZOS[m]) m=null; abrirDesdeInicio(m,!!m&&empezado(m)&&resumen(m).vencidas>0); return; }
       if(e.target.closest&&e.target.closest('.tab[data-tab="estudio"]')){
-        if(enIurisLab&&!S){ V.m=null; V.l=null; V.vt=false; ESPERA=null; }   /* v2.11 · tocar la pestaña Iuris Lab estando ahí vuelve a las líneas */
+        if(enIurisLab&&!S){ V.m=null; V.l=null; V.vt=false; V.modo=null; V.rank=false; ESPERA=null; }   /* v2.11 · tocar la pestaña Iuris Lab estando ahí vuelve a la portada */
         setTimeout(pintar,0);
       }
       if(e.target.closest&&e.target.closest('.tab[data-tab="mural"],.brand2')) setTimeout(pintarRepaso,0);
@@ -863,14 +1244,23 @@
       }else if(S.tipo==="p"){
         if(S.elegida===null&&/^[1-4]$/.test(e.key)) responder(+e.key-1);
         else if(S.elegida!==null&&e.key==="Enter"){ if(enBoton) return; e.preventDefault(); siguiente(); }
+      }else if(S.tipo==="v"&&!S.sinVidas&&!S.fin){
+        if(S.elegida===null&&/^[1-4]$/.test(e.key)) responderVida(+e.key-1);
+        else if(S.elegida!==null&&e.key==="Enter"){ if(enBoton) return; e.preventDefault(); sigVida(); }
       }else if(S.tipo==="s"&&!S.listo){
         if(/^[1-4]$/.test(e.key)) elegirSim(+e.key-1);
         else if(e.key==="Enter"){ if(enBoton) return; e.preventDefault(); sigSim(); }
       }
     });
+    if(app) app.addEventListener("submit",function(e){   /* v2.12: la respuesta del Rosco */
+      var fo=e.target; if(!fo||!fo.classList||!fo.classList.contains("es-rosco-f")) return;
+      e.preventDefault(); var inp=fo.querySelector("input"); responderRosco(inp?inp.value:"");
+    });
     pintar();
     abrirDesafioDelEnlace();   /* v2.8: si se abrió un enlace de desafío */
+    abrirVidaDelEnlace();      /* v2.12: si se abrió una invitación de Tres vidas */
     window.addEventListener("hashchange",abrirDesafioDelEnlace);
+    window.addEventListener("hashchange",abrirVidaDelEnlace);
     setTimeout(guardarEmpezados,4000);   /* cuando la app ya se mostró, sin competir con lo que se está viendo */
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",iniciar); else setTimeout(iniciar,0);
@@ -878,5 +1268,6 @@
     lineas:LINEAS, lineaDe:lineaDe, indice:INDICE, listos:LISTOS, cargar:cargarMazo,
     medir:{aciertos:aciertos,temasDebiles:temasDebiles,actividad:actividad,dominio:dominio,proxima:proxima,planNuevas:planNuevas,nota:nota,simulacros:historialSim},
     articulos:function(m){ return preguntasDeArticulos(m).length; },
-    recargar:function(){ E=cargar(); V={m:null,l:null,vt:false,sel:{}}; S=null; pintar(); }};
+    sesion:function(){ return S; },   /* v2.12: para las pruebas (Rosco y Tres vidas) */
+    recargar:function(){ E=cargar(); V={m:null,l:null,vt:false,sel:{},modo:null,rank:false}; S=null; pintar(); }};
 })();

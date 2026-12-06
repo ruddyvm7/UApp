@@ -258,6 +258,64 @@ reset role;
 select prueba.da('Dona con IA · la limpieza diaria está programada', $q$select schedule from cron.job where jobname = 'uapp-dona-limpieza'$q$, '23 7 * * *');
 select prueba.hace('Dona con IA · la limpieza diaria funciona', (select command from cron.job where jobname = 'uapp-dona-limpieza'));
 
+-- ══ Iuris Lab (v2.12): puntaje, ranking del mes e invitaciones de «Tres vidas» ══
+reset role;
+set role anon;
+select prueba.hace('Iuris Lab: la app no lee las tablas directo', 'select * from public.lab_jugadores', '42501');
+select prueba.hace('Iuris Lab: la app no escribe puntos directo', $q$insert into public.lab_puntos values ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', current_date, 999)$q$, '42501');
+select prueba.hace('Iuris Lab: un teléfono con formato raro se rechaza', $q$select public.lab_sumar('mi-telefono', 10)$q$, 'P0001');
+select prueba.hace('Iuris Lab: más de 150 puntos en una ronda se rechazan', $q$select public.lab_sumar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 151)$q$, 'P0001');
+select prueba.da('Iuris Lab: los puntos se suman en el día', $q$select public.lab_sumar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 100) + 0 * public.lab_sumar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 1)$q$, '100');
+do $$ declare t int; begin
+  for k in 1..5 loop t := public.lab_sumar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 150); end loop;
+  if t = 400 then raise notice '✅ Iuris Lab: el día tiene un tope de 400 puntos';
+  else raise notice '❌ Iuris Lab: el día debía topar en 400 y quedó en %', t; end if;
+end $$;
+select prueba.da('Iuris Lab: sin apodo no se aparece en el ranking', $q$select count(*)::text from public.lab_ranking()$q$, '0');
+select prueba.da('Iuris Lab: se elige un apodo', $q$select public.lab_apodo('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '  La   Kelseniana ')$q$, 'ok');
+select prueba.da('Iuris Lab: otro teléfono no puede usar el mismo apodo (sin importar mayúsculas)', $q$select public.lab_apodo('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'la kelseniana')$q$, 'ocupado');
+select prueba.da('Iuris Lab: un apodo ofensivo se rechaza', $q$select public.lab_apodo('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'El Hu3v0n')$q$, 'no_permitido');
+select prueba.da('Iuris Lab: un apodo con signos raros se rechaza', $q$select public.lab_apodo('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '<b>yo</b>')$q$, 'no_permitido');
+select prueba.da('Iuris Lab: el segundo teléfono elige otro apodo', $q$select public.lab_apodo('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Ulpiano')$q$, 'ok');
+select prueba.da('Iuris Lab: suma sus puntos', $q$select public.lab_sumar('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 60)::text$q$, '60');
+select prueba.da('Iuris Lab: el ranking del mes muestra apodos, puestos y puntos, sin códigos de teléfono',
+  $q$select string_agg(puesto || '. ' || apodo || ' ' || puntos, ' | ' order by puesto) from public.lab_ranking()$q$, '1. La Kelseniana 400 | 2. Ulpiano 60');
+select prueba.da('Iuris Lab: cada uno ve su puesto del mes', $q$select puntos || ' ' || apodo || ' ' || puesto from public.lab_mi_mes('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb')$q$, '60 Ulpiano 2');
+select prueba.da('Iuris Lab: se puede quitar el apodo', $q$select public.lab_apodo('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '')$q$, 'quitado');
+select prueba.da('  y eso saca del ranking', $q$select count(*)::text from public.lab_ranking()$q$, '1');
+select prueba.da('Iuris Lab: sin apodo, se ven los puntos pero no el puesto', $q$select puntos || ' ' || coalesce(puesto::text, 'sin puesto') from public.lab_mi_mes('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb')$q$, '60 sin puesto');
+do $$ declare c text; r text; begin
+  c := public.lab_invitar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'bienes');
+  if c ~ '^[A-Z2-9]{8}$' then raise notice '✅ Tres vidas: la invitación tiene un código de 8 letras'; else raise notice '❌ Tres vidas: código raro %', c; end if;
+  r := public.lab_vida('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', c);
+  if r = 'pendiente' then raise notice '✅ Tres vidas: antes de que el amigo juegue, la vida está pendiente'; else raise notice '❌ Tres vidas: se esperaba pendiente y resultó %', r; end if;
+  r := public.lab_jugar(c, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+  if r = 'propia' then raise notice '✅ Tres vidas: no se puede jugar la invitación propia'; else raise notice '❌ Tres vidas: se esperaba propia y resultó %', r; end if;
+  r := public.lab_jugar(c, 'cccccccc-cccc-4ccc-8ccc-cccccccccccc');
+  if r = 'ok' then raise notice '✅ Tres vidas: el amigo juega desde otro teléfono'; else raise notice '❌ Tres vidas: se esperaba ok y resultó %', r; end if;
+  r := public.lab_jugar(c, 'dddddddd-dddd-4ddd-8ddd-dddddddddddd');
+  if r = 'ya' then raise notice '✅ Tres vidas: una invitación se juega una sola vez'; else raise notice '❌ Tres vidas: se esperaba ya y resultó %', r; end if;
+  r := public.lab_vida('cccccccc-cccc-4ccc-8ccc-cccccccccccc', c);
+  if r = 'no' then raise notice '✅ Tres vidas: la vida solo la cobra quien invitó'; else raise notice '❌ Tres vidas: se esperaba no y resultó %', r; end if;
+  r := public.lab_vida('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', c) || ' ' || public.lab_vida('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', c);
+  if r = 'lista cobrada' then raise notice '✅ Tres vidas: la vida vuelve una sola vez'; else raise notice '❌ Tres vidas: se esperaba «lista cobrada» y resultó %', r; end if;
+end $$;
+do $$ begin
+  perform public.lab_invitar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'bienes');
+  perform public.lab_invitar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'bienes');
+  begin
+    perform public.lab_invitar('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'bienes');
+    raise notice '❌ Tres vidas: la cuarta invitación del día debía rechazarse';
+  exception when raise_exception then
+    raise notice '✅ Tres vidas: hasta 3 invitaciones por teléfono al día';
+  end;
+end $$;
+select prueba.hace('Tres vidas: un ramo con formato raro se rechaza', $q$select public.lab_invitar('cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Bienes Raros')$q$, 'P0001');
+select prueba.hace('Iuris Lab: la app no llama la función interna de alta', $q$select public.lab_alta('cccccccc-cccc-4ccc-8ccc-cccccccccccc')$q$, '42501');
+reset role;
+select prueba.da('Iuris Lab: la limpieza diaria está programada', $q$select schedule from cron.job where jobname = 'uapp-lab-limpieza'$q$, '29 7 * * *');
+select prueba.hace('Iuris Lab: la limpieza diaria funciona', (select command from cron.job where jobname = 'uapp-lab-limpieza'));
+
 -- ══ Estructura ══
 reset role;
 select set_config('request.jwt.claims', '', false);
@@ -269,10 +327,10 @@ select prueba.da('Ninguna tabla da a la API permisos de vaciar, referenciar, dis
      from pg_class c join pg_namespace n on n.oid = c.relnamespace cross join lateral aclexplode(c.relacl) a
      where n.nspname = 'public' and c.relkind = 'r' and a.grantee in ('anon'::regrole, 'authenticated'::regrole)
        and a.privilege_type not in ('SELECT', 'INSERT', 'UPDATE', 'DELETE')$q$, '');
-select prueba.da('Desde la API solo se llaman las funciones del modo en vivo',
+select prueba.da('Desde la API solo se llaman las funciones del modo en vivo y de Iuris Lab',
   $q$select string_agg(p.proname, ', ' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))$q$,
-  'vivo_crear, vivo_estado, vivo_mover, vivo_responder, vivo_resultados');
+  'lab_apodo, lab_invitar, lab_jugar, lab_mi_mes, lab_ranking, lab_sumar, lab_vida, vivo_crear, vivo_estado, vivo_mover, vivo_responder, vivo_resultados');
 -- rls_auto_enable solo usa nombres completos (esquema.tabla), así que le basta pg_catalog
 select prueba.da('Las funciones con permisos de su dueño tienen la ruta de búsqueda fija, terminada en pg_temp',
   $q$select coalesce(string_agg(p.proname, ', ' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace

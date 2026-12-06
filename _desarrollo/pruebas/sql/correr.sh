@@ -43,7 +43,8 @@ done
 
 # Dona con IA (v2.10): sus permisos para la clave secreta (service_role) no salen en la exportación, así que se
 # vuelve a ejecutar su archivo (no borra nada) y se cargan los artículos, que las pruebas revisan
-for f in "$des/dona-ia/dona-ia.sql" "$des/dona-ia/articulos.sql"; do
+# Iuris Lab (v2.12): puntaje, ranking e invitaciones; hasta que se exporte de nuevo esquema.sql, se carga su archivo
+for f in "$des/dona-ia/dona-ia.sql" "$des/dona-ia/articulos.sql" "$des/iuris-lab.sql"; do
   if cargar -f "$f" 2>&1; then echo "✅ $(basename "$f") se aplica sin errores"
   else echo "❌ $(basename "$f") falló"; mal=$((mal + 1)); fi
 done

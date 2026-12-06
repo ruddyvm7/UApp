@@ -654,7 +654,7 @@
   /* Enlaces directos por jornada: /derechodiurno, ?j=tech, #vespertino… (+ "fijo" oculta el cambio) */
   function jornadaFromURL(){
     /* 1º el query/hash explícito (la carpeta /prueba-diurno/ contiene "diurn" y no debe ganar) */
-    var q=(location.search+location.hash).toLowerCase();
+    var q=(location.search+(/^#(vida|desafio)/.test(location.hash)?"":location.hash)).toLowerCase();   /* v2.12: los códigos de invitaciones y desafíos no son jornadas */
     if(q.indexOf("tech")>=0||q.indexOf("trimestral")>=0)return "tech";
     if(q.indexOf("vespertino")>=0||q.indexOf("vreg")>=0||q.indexOf("regular")>=0)return "vregular";
     if(q.indexOf("diurn")>=0)return "diurno";
