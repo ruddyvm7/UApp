@@ -33,9 +33,24 @@
     return u;
   }
   function lugar(c){ return enLinea(c)?"En línea":((c.sala&&c.sala!=="—")?"Sala "+c.sala:""); }
-  function proxima(desde){
+  function enLugar(c){ var l=lugar(c); return l?", "+l.charAt(0).toLowerCase()+l.slice(1):""; }
+  /* v2.13.3 · el período de clases (extras-horario.js) y la semana de exámenes (pruebas.js) */
+  function periodo(){ try{ return (typeof window.__periodoClases==="function")?window.__periodoClases():null; }catch(e){ return null; } }
+  function examenes(){ try{ return (typeof window.__pruExamenes==="function")?window.__pruExamenes():null; }catch(e){ return null; } }
+  function nombrePeriodo(){ try{ var D=window.__pruDatos&&window.__pruDatos(); return (D&&D.REG==="sem")?"semestre":"trimestre"; }catch(e){ return "trimestre"; } }
+  function fecha(f){ var p=String(f).split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function diaLargo(d){ return DIAS[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()]; }
+  function entre(a,b){
+    var A=fecha(a), B=fecha(b);
+    if(a===b) return "el "+diaLargo(A);
+    if(A.getMonth()===B.getMonth()) return "entre el "+A.getDate()+" y el "+B.getDate()+" de "+MESES[B.getMonth()];
+    return "entre el "+A.getDate()+" de "+MESES[A.getMonth()]+" y el "+B.getDate()+" de "+MESES[B.getMonth()];
+  }
+  /* la próxima clase en las dos semanas siguientes, sin pasar del último día de clases («hasta») */
+  function proxima(desde,hasta){
     for(var k=1;k<=14;k++){
       var d=new Date(desde.getTime()); d.setDate(d.getDate()+k);
+      if(hasta && iso(d)>hasta) return null;
       if(FERIADOS[iso(d)]) continue;
       var s=sesionesDe(LETRA[d.getDay()]);
       if(s.length) return {d:d,k:k,c:s[0]};
@@ -47,7 +62,8 @@
     if(p.k<7) return "el "+DIAS[p.d.getDay()];
     return "el "+DIAS[p.d.getDay()]+" "+p.d.getDate();
   }
-  function irA(tab){ var t=document.querySelector('.tab[data-tab="'+tab+'"]'); if(t) t.click(); }
+  /* una pestaña, o una parte de ella como Fechas («pru»), que no tiene pestaña propia */
+  function irA(tab){ var t=document.querySelector('.tab[data-tab="'+tab+'"]'); if(t){ t.click(); return; } try{ if(typeof go==="function") go(tab); }catch(e){} }
   function enlazar(el){ el.querySelectorAll("[data-i2]").forEach(function(b){ b.addEventListener("click",function(){ irA(b.getAttribute("data-i2")); }); }); }
 
   function pintarInicio(){
@@ -59,14 +75,39 @@
         '<button type="button" class="i2-btn2" data-i2="hor">Ir a Horario</button></div>';
       enlazar(box); return;
     }
+    var per=periodo()||{}, finP=per.fin||null;
+    /* v2.13.3 · antes de que empiece el período: cuándo es la primera clase */
+    if(per.ini && hoy<per.ini){
+      var ant=fecha(per.ini); ant.setDate(ant.getDate()-1);
+      var p0=proxima(ant,finP);
+      box.innerHTML=saludo+'<h1 class="i2-h1">Las clases empiezan el '+esc(diaLargo(fecha(per.ini)))+'</h1><div class="i2-suave">'+
+        (p0?'<p>Tu primera clase es <b>el '+esc(diaLargo(p0.d))+' a las '+esc(p0.c.ini)+'</b>: '+esc(p0.c.ramo)+esc(enLugar(p0.c))+'.</p>':'<p>Revisa tu horario en Mi semana.</p>')+
+        '<button type="button" class="i2-btn2" data-i2="hor">Ver mi semana</button></div>';
+      enlazar(box); return;
+    }
+    /* v2.13.3 · terminadas las clases: primero los exámenes y, después, las vacaciones */
+    if(finP && hoy>finP){
+      var ex=examenes(), np=nombrePeriodo();
+      if(ex && hoy<=ex.fin){
+        box.innerHTML=saludo+'<h1 class="i2-h1">Terminaron las clases del '+np+'</h1><div class="i2-suave">'+
+          '<p>Si te toca examen, es <b>'+esc(entre(ex.ini,ex.fin))+'</b>. En Fechas ves cuándo es el de cada ramo.</p>'+
+          '<button type="button" class="i2-btn2" data-i2="pru">Ver mis fechas</button></div>';
+      } else {
+        box.innerHTML=saludo+'<h1 class="i2-h1">Terminó el '+np+'</h1><div class="i2-suave">'+
+          '<p>¡Buenas vacaciones! Marca en Mi carrera los ramos que aprobaste. Cuando salga el horario del próximo período, vuelve a marcar tus ramos en Mi semana.</p>'+
+          '<button type="button" class="i2-btn2" data-i2="malla">Ver mi avance</button></div>';
+      }
+      enlazar(box); return;
+    }
     var noche=(jor()!=="diurno");
     var clases=FERIADOS[hoy]?[]:sesionesDe(LETRA[ahora.getDay()]);
     var quedan=clases.filter(function(c){ return min(c.fin)>nm; });
     if(!quedan.length){
       var titulo=FERIADOS[hoy]?"Hoy es feriado":(!clases.length?"Hoy no tienes clases":"Tus clases de hoy terminaron");
-      var p=proxima(ahora);
-      var txt=p ? '<p>Tu próxima clase es <b>'+esc(cuando(p))+' a las '+esc(p.c.ini)+'</b>: '+esc(p.c.ramo)+(lugar(p.c)?', '+esc(lugar(p.c).charAt(0).toLowerCase()+lugar(p.c).slice(1)):'')+'.</p>'
-                : '<p>No encontramos clases en los próximos días.</p>';
+      var p=proxima(ahora,finP);
+      var txt=p ? '<p>Tu próxima clase es <b>'+esc(cuando(p))+' a las '+esc(p.c.ini)+'</b>: '+esc(p.c.ramo)+esc(enLugar(p.c))+'.</p>'
+                : (finP && iso(new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate()+14))>=finP
+                   ? '<p>No te quedan más clases este '+nombrePeriodo()+'.</p>' : '<p>No encontramos clases en los próximos días.</p>');
       box.innerHTML=saludo+'<h1 class="i2-h1">'+titulo+'</h1><div class="i2-suave">'+txt+'<button type="button" class="i2-btn2" data-i2="hor">Ver mi semana</button></div>';
       enlazar(box); return;
     }

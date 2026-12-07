@@ -131,6 +131,16 @@ var PON_NA={"1":{"n":"Departamento 3 evaluaciones","ev":[10,20,40],"p":30},"2":{
 var PRU_DIURNO_NOTE="Calendario oficial de la Carrera, primavera 2026. Exámenes finales: semana del 5 al 11 de diciembre.";
 var EVALS=EVALS_TECH, PRU_REG="tri", PRU_NOTE=PRU_TECH_NOTE;
 window.__pruDatos=function(){ return {EVALS:EVALS, REG:PRU_REG}; };
+/* v2.13.3 · semana de exámenes de las jornadas semestrales, y la ventana de exámenes del período para Inicio
+   (trimestral: del primer al último «fin» del calendario; semestral: PRU_SEM_EXAMEN) */
+var PRU_SEM_EXAMEN="12-05~12-11";
+window.__pruExamenes=function(){
+  var md=[];
+  if(PRU_REG==="sem") md=PRU_SEM_EXAMEN.split("~");
+  else EVALS.forEach(function(e){ if(e.fin&&/^\d\d-\d\d$/.test(e.fin)) md.push(e.fin); });
+  if(!md.length) return null;
+  md.sort(); return {ini:PRU_ANIO+"-"+md[0], fin:PRU_ANIO+"-"+md[md.length-1]};
+};
 let pruMode="mine";
 const DOW=["dom","lun","mar","mié","jue","vie","sáb"];
 function fmtOne(md){
@@ -232,7 +242,7 @@ window.__fechas={proxima:function(nombre){
       if(!ids.some(function(id){ var p=String(insc[id]||"").indexOf("na_")===0?"na":"aj"; return (e[p]||[]).indexOf(id)>=0; }))return null;
       cols=[{lbl:"1ª evaluación",mds:e.e1||[]},{lbl:"2ª evaluación",mds:e.e2||[]}];
       if(e.e3&&e.e3.length)cols.push({lbl:"3ª evaluación",mds:e.e3});
-      cols.push({lbl:"Examen",mds:e.noExam?[]:["12-05~12-11"],na:!!e.noExam});
+      cols.push({lbl:"Examen",mds:e.noExam?[]:[PRU_SEM_EXAMEN],na:!!e.noExam});
     } else {
       var idIns=_pruIdIns(e,ids); if(idIns==null)return null;
       var sec=keySec(insc[idIns]);
@@ -281,7 +291,7 @@ function renderPru(mode,dest){
       const tieneE3=!!(e.e3&&e.e3.length);
       const cols=[{lbl:"1ª evaluación",mds:e.e1||[],html:colD(e.e1)},{lbl:"2ª evaluación",mds:e.e2||[],html:colD(e.e2)}];
       if(tieneE3)cols.push({lbl:"3ª evaluación",mds:e.e3,html:colD(e.e3)});
-      cols.push({lbl:"Examen",mds:e.noExam?[]:["12-05~12-11"],na:!!e.noExam,html:ex});
+      cols.push({lbl:"Examen",mds:e.noExam?[]:[PRU_SEM_EXAMEN],na:!!e.noExam,html:ex});
       const t=_pruTarjeta(cols), gridCls=tieneE3?"ecols ecols4":"ecols ecols3";
       return {next:t.next,term:t.term,html:`<div class="ecard${t.term?" eterm":""}"><div class="ehead"><b>${e.asig}</b><span class="eniv">Nivel ${e.niv}${e.plan==="na"?" · No ajustada":""}${e.alt?" · alterna":""}${secTxt}</span></div><div class="${gridCls}">${cols.map((c,i)=>_pruColHTML(c,i===t.ip?t.falta:"")).join("")}</div>${e.note?`<div class="enote">${e.note}</div>`:""}</div>`};
     }

@@ -18,21 +18,28 @@
   };
   var FERIADOS_2026=["2026-10-12","2026-10-31","2026-11-01","2026-12-08"];
   var LETRA=["D","L","M","X","J","V","S"];
+  /* jornadas semestrales: las clases duran hasta la última evaluación de su calendario */
+  function finSemestral(){
+    var fin="2026-12-04";
+    try{
+      var D=window.__pruDatos&&window.__pruDatos(), y=new Date().getFullYear();
+      (D&&D.EVALS||[]).forEach(function(e){ ["e1","e2","e3"].forEach(function(k){ (e[k]||[]).forEach(function(v){
+        var md=String(Array.isArray(v)?v[0]:v).split("~").pop(); if(/^\d\d-\d\d$/.test(md)&&md!=="99-99"){ var f=y+"-"+md; if(f>fin) fin=f; } }); }); });
+    }catch(e){}
+    return fin;
+  }
   function periodo(){
     var j=window.__jornada||"tech", hoy=dia(new Date());
     var P=PERIODOS[j];
-    if(!P){
-      /* jornadas semestrales: hasta la última evaluación de su calendario */
-      var fin="2026-12-04";
-      try{
-        var D=window.__pruDatos&&window.__pruDatos(), y=new Date().getFullYear();
-        (D&&D.EVALS||[]).forEach(function(e){ ["e1","e2","e3"].forEach(function(k){ (e[k]||[]).forEach(function(v){
-          var md=String(Array.isArray(v)?v[0]:v).split("~").pop(); if(/^\d\d-\d\d$/.test(md)&&md!=="99-99"){ var f=y+"-"+md; if(f>fin) fin=f; } }); }); });
-      }catch(e){}
-      P={ini:hoy,fin:fin,sin:FERIADOS_2026};
-    }
+    if(!P) P={ini:hoy,fin:finSemestral(),sin:FERIADOS_2026};
     return {ini:(P.ini>hoy?P.ini:hoy),fin:P.fin,sin:P.sin};
   }
+  /* v2.13.3 · el período de clases de la jornada, para Inicio: antes de «ini» y después de «fin» no muestra clases.
+     Al cargar el horario de un período nuevo hay que poner al día PERIODOS (y la fecha base de finSemestral). */
+  window.__periodoClases=function(){
+    var P=PERIODOS[window.__jornada||"tech"];
+    return P?{ini:P.ini,fin:P.fin}:{ini:null,fin:finSemestral()};
+  };
   function clasesDeLaSemana(){
     var I={},H={};
     try{ I=(typeof insc!=="undefined"&&insc)?insc:{}; H=(typeof HOR!=="undefined"&&HOR)?HOR:{}; }catch(e){}

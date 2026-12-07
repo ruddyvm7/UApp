@@ -15,7 +15,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `estudiar/mazos/<ramo>.json` | Contenido de cada ramo: tarjetas, preguntas y temas. Un archivo por ramo. |
 | `respaldo/respaldo.js`, `respaldo/respaldo.css` | Más › Respaldo: descarga y carga un archivo con lo que la app guarda en el teléfono. No envía nada a internet. |
 | `envivo/envivo.js`, `envivo/envivo.css` | Modo en vivo para ayudantías: salas con código, preguntas proyectadas y respuestas del curso (Supabase). |
-| `datos/tech.js` | Malla (ajustada y no ajustada), créditos SCT y horarios del Vespertino TECH, más la regla de prerrequisitos (`prerrequisitosDe`). Desde la v2.8.2 es un solo archivo para la app y para `carga-2026/`: los horarios de cada período se cambian **solo aquí**. |
+| `datos/tech.js` | Malla (ajustada y no ajustada), créditos SCT y horarios del Vespertino TECH, más la regla de prerrequisitos (`prerrequisitosDe`). Desde la v2.8.2 es un solo archivo para la app y para `carga-2026/`: los horarios de cada período se cambian **solo aquí**. Desde la v2.13.3, al cargar un período nuevo hay que poner al día también sus fechas de clases en `PERIODOS` (`app/extras-horario.js`) y los exámenes en `app/pruebas.js` (el campo `fin` de cada ramo TECH y `PRU_SEM_EXAMEN`): Inicio no muestra clases antes de `ini` ni después de `fin`. |
 | `ilustraciones/` | Desde la v2.11: Dona (avatar), el estudiante de la bienvenida y la cabecera de Iuris Lab, en WebP sin fondo. Las hicieron Gemini (Dona y el estudiante) y ChatGPT (Iuris Lab); hay que declararlo en «Acerca de UApp». |
 | `fuentes/` | Letras servidas desde el propio sitio (licencia OFL): Geist para la app desde la v2.11 (antes Nunito, que sigue declarada) e IBM Plex Sans (un archivo variable, con su versión angosta) para la coordinación. Sin Google Fonts desde la v2.8.2. |
 | `sw.js` | Service worker: hace que la app funcione sin conexión (ver «Cómo llega la app al teléfono»). |
@@ -225,6 +225,9 @@ las funciones de `envivo.sql`; `pruebas-lab.js` (v2.12) hace lo mismo con Iuris 
 completo, Tres vidas con el amigo en otro teléfono, el ranking con apodo y el juego sin conexión, contra `iuris-lab.sql` simulado.
 `pruebas-fallo.js` (v2.13) revisa el fallo de la semana con Supabase simulado: que salga en su módulo de Inicio y no en el
 mural, la vigencia, el máximo de dos, el HTML escapado y la ventana con el enlace al fallo.
+`pruebas-fin-periodo.js` (v2.13.3) revisa que Inicio respete el período de clases: antes de que empiece anuncia la
+primera clase; terminadas las clases muestra la semana de exámenes (TECH y Diurno) y, después, las vacaciones; la
+última semana de clases no ofrece una clase posterior al fin del período.
 Si se le pasa una versión anterior de `index.html` como segundo argumento, además compara que todas las pantallas de
 Estudiar se vean igual. Todas usan una fecha fija (desde la v2.8.1 también `pruebas-notas.js` y `pruebas-semana.js`), así
 que deben pasar completas cualquier día.
