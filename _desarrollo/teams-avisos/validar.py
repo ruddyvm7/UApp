@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Revisa los avisos que manda la tarea programada «Avisos de Teams a UApp» y los deja listos para guardar.
+"""Revisa los avisos que mandan las tareas programadas y los deja listos para guardar.
+Dos clases: los avisos del Teams de la carrera (origen «teams:…», van al mural de cada jornada) y el
+fallo de la semana (origen «fallo:…», va a su módulo de Inicio con la jornada «todas»).
 
 Uso (en el workflow teams-avisos.yml):  AVISOS='[...]' python3 validar.py /tmp/avisos.json
 
 Entrada: una lista JSON. Cada aviso:
-  origen     "teams:<id del mensaje de Teams>"            (obligatorio)
-  jornadas   ["tech", "diurno", "vregular"], una o varias (obligatorio)
+  origen     "teams:<id del mensaje de Teams>" o "fallo:AAAA-MM-DD-1" (o -2) (obligatorio)
+  jornadas   ["tech", "diurno", "vregular"], una o varias (obligatorio en los de Teams; el fallo va a «todas»)
   titulo     texto corto, 3 a 120 caracteres                (obligatorio)
   texto      el aviso en texto simple, hasta 4000 caracteres (obligatorio)
   nivel      "normal", "importante", "info" o "evento"      (si falta: normal)
@@ -14,7 +16,10 @@ Entrada: una lista JSON. Cada aviso:
   doc_url    enlace https para el botón del aviso o null
   doc_label  texto del botón, hasta 60 caracteres, o null
 
-Salida: una fila por aviso y jornada, con origen "teams:<id>:<jornada>" (así no se duplica).
+En el fallo, el texto parte con una línea de datos (tribunal, rol, fecha, ramo), un párrafo en blanco y el
+comentario; nivel, jornada y firma los pone este archivo.
+
+Salida: una fila por aviso y jornada, con origen "<origen>:<jornada>" (así no se duplica).
 Además desenvuelve los enlaces de Outlook (safelinks), que llevan el correo de quien los pegó,
 y quita etiquetas HTML que hayan quedado. No imprime el contenido: solo cuántos avisos llegaron.
 Si algo no cumple, termina con error y dice qué aviso y qué campo.
@@ -92,8 +97,10 @@ def revisar(a):
     if not isinstance(a, dict):
         raise Error("no es un objeto")
     origen = a.get("origen")
+    if isinstance(origen, str) and re.fullmatch(r"fallo:\d{4}-\d{2}-\d{2}-[12]", origen):
+        return revisar_fallo(a, origen)
     if not isinstance(origen, str) or not re.fullmatch(r"teams:\d{6,24}", origen):
-        raise Error("origen debe ser teams:<id del mensaje>")
+        raise Error("origen debe ser teams:<id del mensaje> o fallo:AAAA-MM-DD-1")
     jornadas = a.get("jornadas")
     if isinstance(jornadas, str):
         jornadas = [jornadas]
@@ -120,8 +127,31 @@ def revisar(a):
         "texto": texto(a.get("texto"), "texto", 1, 4000),
         "nivel": nivel, "desde": desde, "hasta": hasta,
         "doc_url": doc_url, "doc_label": doc_label if doc_url else None,
+        "autor": "Carrera de Derecho · Teams", "mostrar_vigencia": True,
     }
     return [dict(base, origen=f"{origen}:{j}", jornada=j) for j in dict.fromkeys(jornadas)]
+
+
+def revisar_fallo(a, origen):
+    """El fallo de la semana: va a todas las jornadas, sin vigencia visible, firmado por el Centro de Estudiantes."""
+    cuerpo = texto(a.get("texto"), "texto", 200, 4000)
+    partes = re.split(r"\n\s*\n", cuerpo, maxsplit=1)
+    if len(partes) < 2 or len(partes[0]) > 160 or "\n" in partes[0]:
+        raise Error("el texto del fallo debe partir con una línea de datos (tribunal, rol, fecha, ramo) y un párrafo en blanco")
+    desde, hasta = fecha(a.get("desde"), "desde"), fecha(a.get("hasta"), "hasta")
+    if not (desde and hasta) or hasta < desde:
+        raise Error("el fallo necesita desde y hasta, y hasta no puede ser anterior")
+    doc_url = a.get("doc_url")
+    doc_url = limpiar(doc_url) if isinstance(doc_url, str) else ""
+    if not re.fullmatch(r"https://\S{4,600}", doc_url):
+        raise Error("el fallo necesita doc_url: el enlace https a la sentencia o a su fuente pública")
+    doc_label = texto(a.get("doc_label") or "Leer el fallo", "doc_label", 2, 60)
+    return [{
+        "titulo": texto(a.get("titulo"), "titulo", 3, 120), "texto": cuerpo,
+        "nivel": "fallo", "desde": desde, "hasta": hasta, "doc_url": doc_url, "doc_label": doc_label,
+        "autor": "Centro de Estudiantes", "mostrar_vigencia": False,
+        "origen": f"{origen}:todas", "jornada": "todas",
+    }]
 
 
 def main():

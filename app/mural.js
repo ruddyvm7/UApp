@@ -100,7 +100,46 @@ function linkify(escaped){
   });
 }
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* ═══ v2.13 · Fallo de la semana: módulo de Inicio, aparte del mural ═══
+   Son filas de la tabla avisos con nivel «fallo» y jornada «todas». El mural nunca las muestra, porque
+   filtra por la jornada del estudiante (también en las versiones viejas de la app). Llegan como borrador
+   desde la tarea programada y se publican en el panel. Se muestran los vigentes (desde ≤ hoy ≤ hasta),
+   a lo más dos, el más reciente primero. El texto parte con una línea de datos (tribunal, rol, fecha y
+   ramo), un párrafo en blanco y el comentario; la tarjeta muestra esa línea y el primer párrafo. */
+async function renderFallo(){
+  const box=document.getElementById("falloBox"); if(!box) return;
+  let filas=[];
+  if(sbc){
+    try{
+      const q=sbc.from('avisos').select('*').eq('publicado',true).eq('nivel','fallo').order('created_at',{ascending:false});
+      const r=await Promise.race([q,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),6000))]);
+      if(r && !r.error && Array.isArray(r.data)) filas=r.data;
+    }catch(e){}
+  }
+  const d0=new Date(), HOY=d0.getFullYear()+"-"+("0"+(d0.getMonth()+1)).slice(-2)+"-"+("0"+d0.getDate()).slice(-2);
+  const vig=filas.filter(a=>a && a.nivel==="fallo" && (!a.desde||a.desde<=HOY) && (!a.hasta||a.hasta>=HOY)).slice(0,2);
+  window.__fallos=vig.map(a=>({tipo:"Fallo de la semana",nivel:"fallo",titulo:a.titulo||"",texto:a.texto||"",desde:a.desde||null,hasta:a.hasta||null,
+    autor:a.autor||"Centro de Estudiantes",fecha:a.created_at||null,verVig:false,dleft:null,
+    cta:(a.doc_url&&String(a.doc_url).trim())?{url:String(a.doc_url).trim(),label:(a.doc_label&&String(a.doc_label).trim())||"Leer el fallo"}:null}));
+  if(!window.__fallos.length){ box.innerHTML=""; box.hidden=true; return; }
+  box.innerHTML='<div class="i2-fallo"><div class="fx-head"><span class="fx-ico" aria-hidden="true">⚖️</span><div>'+
+    '<h2 class="fx-h">Fallo de la semana</h2><p class="fx-sub">Jurisprudencia reciente, comentada por el Centro de Estudiantes.</p></div></div>'+
+    window.__fallos.map(function(a,k){
+      var partes=String(a.texto).split(/\n\s*\n/), meta=partes.length>1?partes[0].trim():"";
+      var ext=(partes.length>1?partes[1]:partes[0]).replace(/\*\*/g,"").trim();
+      return '<article class="fx-card" data-k="'+k+'" tabindex="0" role="button" aria-label="Leer el comentario: '+esc(a.titulo)+'">'+
+        (meta?'<p class="fx-meta">'+esc(meta)+'</p>':'')+'<h3 class="fx-t">'+esc(a.titulo)+'</h3>'+
+        '<p class="fx-x">'+esc(ext)+'</p><span class="fx-mas">Leer el comentario →</span></article>';
+    }).join("")+'</div>';
+  box.hidden=false;
+  box.querySelectorAll(".fx-card").forEach(function(c){
+    var go=function(){ if(typeof logInteraccion==="function")logInteraccion("fallo","abrir"); openAviso(+c.dataset.k,window.__fallos); };
+    c.onclick=go;
+    c.onkeydown=function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); go(); } };
+  });
+}
 async function renderMural(){
+  renderFallo();
   const box=document.getElementById("muralList"); if(!box) return;
   const jornada=(function(){try{return localStorage.getItem("jornada3_v1")||"tech";}catch(e){return "tech";}})();
   const TIPO={importante:"Importante",info:"Información",evento:"Evento",normal:"Aviso"};
@@ -223,10 +262,10 @@ function cerrarHistorial(){
   try{document.body.style.overflow="";}catch(e){}
 }
 /* Ventana con el aviso completo y sus datos */
-function openAviso(ix){
-  var items=window.__muralItems||[]; var a=items[ix]; if(!a)return;
+function openAviso(ix,lista){
+  var items=lista||window.__muralItems||[]; var a=items[ix]; if(!a)return;
   if(typeof logInteraccion==="function")logInteraccion("mural","abrir aviso");
-  var NIV={importante:{c:"#8b0c0c",bg:"#fdeaea"},info:{c:"#1d4ed8",bg:"#e9f0fd"},evento:{c:"#9a6b00",bg:"#fbf3df"},normal:{c:"#6c0909",bg:"#fffdf8"}};
+  var NIV={importante:{c:"#8b0c0c",bg:"#fdeaea"},info:{c:"#1d4ed8",bg:"#e9f0fd"},evento:{c:"#9a6b00",bg:"#fbf3df"},normal:{c:"#6c0909",bg:"#fffdf8"},fallo:{c:"#1f5f5b",bg:"#e6f2f0"}};
   var n=NIV[a.nivel]||NIV.normal;
   var fmt=function(d){ try{ return new Date(d).toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return ""; } };
   var meta=[];

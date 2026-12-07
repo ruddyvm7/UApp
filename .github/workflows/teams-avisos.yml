@@ -1,12 +1,13 @@
-# Avisos desde el Teams de la carrera (v2.13.1).
-# Lo dispara la tarea programada «Avisos de Teams a UApp» (Claude), que de lunes a sábado, a las 10:41 y a las 18:41,
-# lee los canales AVISOS y General del equipo «2026 CARRERA DERECHO TEMUCO».
-# Guarda cada aviso nuevo en la tabla avisos, uno por jornada, y desde la v2.13.1 lo deja PUBLICADO en UApp
-# (con publicar = false queda como borrador, para publicarlo desde el panel).
-# No duplica: cada fila lleva su origen (teams:<id del mensaje>:<jornada>) en creado_por, y si ya existe no la toca.
+# Avisos desde el Teams de la carrera (v2.13.1) y fallo de la semana (v2.13.2).
+# Lo disparan dos tareas programadas de Claude:
+#   «Avisos de Teams a UApp», de lunes a sábado a las 10:41 y a las 18:41: los canales AVISOS y General del equipo
+#   «2026 CARRERA DERECHO TEMUCO» (origen teams:…, una fila por jornada, van al mural). Quedan PUBLICADOS.
+#   «Fallo de la semana», los lunes: uno o dos fallos comentados (origen fallo:…, jornada «todas», van a su módulo de
+#   Inicio). La tarea manda publicar = false: quedan como borradores y se publican desde el panel.
+# No duplica: cada fila lleva su origen (<origen>:<jornada>) en creado_por, y si ya existe no la toca.
 # Usa la misma clave secreta del respaldo (SUPABASE_DB_URL). El registro muestra solo cuántos avisos llegaron.
 # Detalle, formato y prueba a mano: _desarrollo/teams-avisos/LEEME.md
-name: Avisos desde Teams
+name: Avisos desde Teams y fallo de la semana
 on:
   workflow_dispatch:
     inputs:

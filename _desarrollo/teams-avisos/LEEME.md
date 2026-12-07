@@ -1,7 +1,9 @@
-# Avisos desde el Teams de la carrera (v2.13, publicación directa desde la v2.13.1)
+# Avisos desde el Teams de la carrera (v2.13, publicación directa desde la v2.13.1) y fallo de la semana (v2.13.2)
 
-Los avisos que la carrera publica en Teams llegan solos a UApp y quedan **publicados**. Desde el panel se corrigen,
-se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy pidió el 7 de diciembre que se publicaran solos.)
+Los avisos que la carrera publica en Teams llegan solos a UApp y quedan **publicados**. Desde el panel
+(`miuapp.cl/panel-admin.html`) se corrigen, se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy
+pidió el 7 de diciembre que se publicaran solos.) El fallo de la semana, en cambio, llega como **borrador** y se publica
+desde el panel (ver más abajo).
 
 ## Cómo funciona
 
@@ -23,6 +25,22 @@ se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy pidió 
 4. En el panel, el aviso aparece con «registrado por teams:…». Ahí se corrige, se despublica con el interruptor o se
    borra. Un aviso para varias jornadas son varias filas, una por jornada.
 
+## Fallo de la semana
+
+Módulo propio en Inicio, aparte del mural (`renderFallo` en `app/mural.js`). Lo prepara cada lunes la tarea programada
+de Claude «Fallo de la semana»: elige uno o dos fallos recientes de la Corte Suprema útiles para los ramos, escribe un
+comentario propio a partir de la sentencia pública (qué pasó, qué resolvió, por qué importa) y lo manda a este mismo
+workflow con origen `fallo:AAAA-MM-DD-1` (o `-2`) y `publicar = false`: queda como borrador hasta que Ruddy lo publica en el panel. Sus instrucciones están solo en la tarea programada.
+
+- Se guarda en `avisos` con nivel `fallo`, jornada `todas`, firma «Centro de Estudiantes» y sin vigencia visible.
+  Como el mural filtra por la jornada del estudiante, nunca lo muestra (tampoco las versiones viejas de la app).
+- El texto parte con una línea de datos («Corte Suprema · Rol … · fecha · ramo»), un párrafo en blanco y el comentario.
+  La tarjeta de Inicio muestra esa línea, el título y el primer párrafo; al tocarla se abre completo con el botón
+  «Leer el fallo» (`doc_url`, obligatorio).
+- Inicio muestra los vigentes (`desde` ≤ hoy ≤ `hasta`), a lo más dos, el más reciente primero. Sin fallos vigentes, el
+  módulo no aparece.
+- En el panel, el nivel «Fallo de la semana» pone solo la jornada «Todas», y «Todas» no se acepta con otro nivel.
+
 ## Formato que recibe el workflow
 
 ```json
@@ -32,6 +50,8 @@ se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy pidió 
 ```
 
 Jornadas: `tech`, `diurno`, `vregular`. Niveles: `normal`, `importante`, `info`, `evento`. Hasta 40 avisos por vez.
+El fallo lleva `origen` `fallo:AAAA-MM-DD-1`, `titulo`, `texto`, `desde`, `hasta` y `doc_url` (`doc_label` es opcional:
+«Leer el fallo»); nivel, jornada y firma los pone `validar.py`.
 
 Opciones del workflow (si no se mandan, valen las de siempre):
 - `publicar` (por defecto `true`): con `false` los avisos nuevos quedan como borradores en el panel.

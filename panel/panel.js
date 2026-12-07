@@ -135,6 +135,9 @@
     const texto  = $('f_texto').value.trim();
     if (!titulo){ show($('formMsg'),'err','Ponle un título al aviso.'); $('f_titulo').focus(); return; }
     if (!texto){ show($('formMsg'),'err','Escribe el texto del aviso.'); $('f_texto').focus(); return; }
+    /* v2.13: el fallo de la semana va siempre con la jornada «todas» (así no aparece en el mural, sino en su módulo de Inicio) */
+    if ($('f_nivel').value === 'fallo') $('f_jornada').value = 'todas';
+    else if ($('f_jornada').value === 'todas'){ show($('formMsg'),'err','La jornada «Todas» es solo para el fallo de la semana. Elige una jornada o cambia el nivel.'); $('f_jornada').focus(); return; }
 
     const fila = {
       titulo, texto,

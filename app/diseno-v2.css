@@ -256,6 +256,21 @@ body.dark{--u2-ok:#16301F;--u2-okb:#2C5A3A;--u2-okt:#8FD3A6;--u2-no:#3A1F1C;--u2
 .tile.open .tstat{color:var(--wine)!important}
 .tile.lock{background:var(--bg)!important;border-style:dashed!important;opacity:.78}
 
+/* ── Inicio: Fallo de la semana (v2.13), módulo aparte del mural ── */
+#falloBox[hidden]{display:none}
+.i2-fallo{background:var(--card);border-radius:28px;padding:18px;box-shadow:var(--u2-sombra);display:flex;flex-direction:column;gap:12px}
+.fx-head{display:flex;gap:12px;align-items:center}
+.fx-ico{flex:0 0 40px;height:40px;border-radius:14px;background:var(--u2-tinte);display:flex;align-items:center;justify-content:center;font-size:20px}
+.fx-h{margin:0;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fx-sub{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.fx-card{border:1px solid var(--cb);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .2s}
+.fx-card:hover{border-color:var(--wine)}
+.fx-card:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.fx-meta{margin:0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+.fx-t{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:var(--ink)}
+.fx-x{margin:0;font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fx-mas{font-size:14px;font-weight:800;color:var(--wine)}
+
 /* ── Inicio: Tu avance compacto, al final ── */
 .i2-avc{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border:0;border-radius:22px;
   background:var(--card);box-shadow:var(--u2-sombra);font:inherit;color:inherit;text-align:left;cursor:pointer}
