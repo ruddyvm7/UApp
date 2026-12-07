@@ -1,6 +1,7 @@
-# Avisos desde el Teams de la carrera (v2.13)
+# Avisos desde el Teams de la carrera (v2.13, publicación directa desde la v2.13.1)
 
-Los avisos que la carrera publica en Teams llegan solos al panel de UApp como **borradores**, y se publican desde ahí.
+Los avisos que la carrera publica en Teams llegan solos a UApp y quedan **publicados**. Desde el panel se corrigen,
+se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy pidió el 7 de diciembre que se publicaran solos.)
 
 ## Cómo funciona
 
@@ -15,11 +16,12 @@ Los avisos que la carrera publica en Teams llegan solos al panel de UApp como **
    La tarea no puede escribir directo en Supabase: la red de su espacio de trabajo no lo alcanza, pero sí GitHub.
 3. El workflow revisa la lista (`validar.py`): formato, jornadas, fechas y largo; desenvuelve los enlaces de Outlook
    (safelinks), que llevan el correo de quien los pegó, y quita el HTML que quede. Luego `guardar.sql` inserta una
-   fila por jornada con `publicado = false`, autor «Carrera de Derecho · Teams» y el origen
-   `teams:<id del mensaje>:<jornada>` en `creado_por`. Si ese origen ya existe, no hace nada: no duplica aunque la
-   tarea mande el mismo aviso dos veces. Usa la clave secreta del respaldo (`SUPABASE_DB_URL`).
-4. En el panel, el borrador aparece con «registrado por teams:…». Se revisa, se corrige si hace falta y se publica
-   con el interruptor. Un aviso para varias jornadas son varias filas: hay que publicar cada una.
+   fila por jornada con `publicado = true`, autor «Carrera de Derecho · Teams» y el origen
+   `teams:<id del mensaje>:<jornada>` en `creado_por`. Si ese origen ya existe, no lo toca: no duplica aunque la
+   tarea mande el mismo aviso dos veces, y si Ruddy despublicó o corrigió un aviso en el panel, el siguiente envío
+   no lo vuelve a publicar. Usa la clave secreta del respaldo (`SUPABASE_DB_URL`).
+4. En el panel, el aviso aparece con «registrado por teams:…». Ahí se corrige, se despublica con el interruptor o se
+   borra. Un aviso para varias jornadas son varias filas, una por jornada.
 
 ## Formato que recibe el workflow
 
@@ -31,15 +33,24 @@ Los avisos que la carrera publica en Teams llegan solos al panel de UApp como **
 
 Jornadas: `tech`, `diurno`, `vregular`. Niveles: `normal`, `importante`, `info`, `evento`. Hasta 40 avisos por vez.
 
+Opciones del workflow (si no se mandan, valen las de siempre):
+- `publicar` (por defecto `true`): con `false` los avisos nuevos quedan como borradores en el panel.
+- `borradores` (por defecto `false`, **solo a mano**): con `true` además publica los borradores que ya estaban de los
+  avisos de la lista. Sirve para los que llegaron como borradores antes de la v2.13.1. La tarea programada nunca lo usa,
+  porque volvería a publicar lo que Ruddy despublicó.
+
 ## Probar o cargar a mano
 
 GitHub › Actions › «Avisos desde Teams» › Run workflow, pegando la lista JSON. O desde la terminal:
 `gh api -X POST repos/ruddyvm7/UApp/actions/workflows/teams-avisos.yml/dispatches -f ref=main -f "inputs[avisos]=$(cat avisos.json)"`
+(agregando `-f "inputs[borradores]=true"` para publicar borradores que ya estaban, o `-f "inputs[publicar]=false"` para dejarlos como borradores)
 (`gh workflow run` también sirve en un computador normal, pero no desde las sesiones de Claude, que no tienen GraphQL).
 Probado el 7 de diciembre de 2026: el primer envío dejó 1 borrador y el segundo, con el mismo aviso, 0.
+La v2.13.1 se probó con PostgreSQL local: avisos nuevos publicados, reenvío sin cambios, borradores publicados a mano
+y un aviso despublicado que la tarea reenvía y sigue despublicado.
 La validación se prueba sin base: `AVISOS="$(cat avisos.json)" python3 _desarrollo/teams-avisos/validar.py /tmp/salida.json`.
 
-## Más adelante
+## Para volver a borradores
 
-Cuando los borradores salgan bien unas semanas, los de las cuentas «Derecho Temuco» y «Derecho Temuco 01» pueden
-publicarse solos: basta con que `guardar.sql` inserte `publicado = true` para esos orígenes.
+Si algún día conviene revisar antes de publicar, la tarea puede mandar `-f "inputs[publicar]=false"` al disparar el
+workflow (y hay que decirlo también en `tarea.md` y en la tarea programada).
