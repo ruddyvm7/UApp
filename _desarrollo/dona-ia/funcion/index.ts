@@ -36,7 +36,7 @@ export const SIN_RESPALDO = 'No encontré en los reglamentos un artículo que re
 
 /* v2.11 · Ficha de la carrera: datos prácticos que no están en los reglamentos. Se cita igual que un artículo
    (ids «ficha-…»). Al cambiar un dato: editar el texto, cambiar FICHA_FECHA y volver a publicar la función. */
-export const FICHA_FECHA = '6 de diciembre de 2026';
+export const FICHA_FECHA = '7 de diciembre de 2026';
 export const FICHA = [
   {
     id: 'ficha-ccee', seccion: 'Centro de Estudiantes',
@@ -44,7 +44,7 @@ export const FICHA = [
   },
   {
     id: 'ficha-autoridades', seccion: 'Autoridades y contacto',
-    texto: 'Facultad de Derecho: decano, Sebastián Bozzo. Sede Temuco: Reinaldo Osorio, vicedecano de la Facultad de Derecho y director subrogante; Francisca Game Musante, secretaria académica (francisca.game@uautonoma.cl); Fernando Bravo Alarcón, coordinador vespertino (fernando.bravo@uautonoma.cl); Daniela Mella Tapia, secretaria administrativa (derecho.temuco01@cloud.uautonoma.cl, +56 45 289 5078). Las solicitudes a la Dirección de Carrera se hacen a través de la Secretaría Administrativa.',
+    texto: 'Facultad de Derecho: decano, Sebastián Bozzo. Sede Temuco: Jorge Reinoso Elgueda, vicedecano de la Facultad de Derecho y director interino de la carrera; Camila Fernández Rodríguez, secretaria académica (camila.fernandez01@uautonoma.cl); Fernando Bravo Alarcón, coordinador vespertino (fernando.bravo@uautonoma.cl); Daniela Mella Tapia, secretaria administrativa (derecho.temuco01@cloud.uautonoma.cl, +56 45 289 5078). Las solicitudes a la Dirección de Carrera se hacen a través de la Secretaría Administrativa.',
   },
   {
     id: 'ficha-servicios', seccion: 'Servicios de la sede Temuco',

@@ -36,6 +36,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `.github/workflows/pruebas.yml` | Integración continua: en cada cambio, GitHub revisa versiones, corre todas las pruebas de la app y prueba la base en un PostgreSQL 17. |
 | `.github/workflows/respaldo.yml` | Cada día corre `respaldo.sh` y guarda el archivo cifrado 35 días en la ejecución (Actions › Respaldo › Artifacts). Necesita las claves secretas `SUPABASE_DB_URL` y `RESPALDO_CLAVE`. |
 | `.github/workflows/monitoreo.yml` | Cada hora corre `monitoreo.sh`; si algo falla dos veces seguidas abre un aviso («issue») en el repositorio y lo cierra solo cuando vuelve. GitHub pausa las tareas programadas tras 60 días sin cambios en el repositorio: basta un commit para reactivarlas. |
+| `.github/workflows/teams-avisos.yml` y `_desarrollo/teams-avisos/` | Desde la v2.13: los avisos del Teams de la carrera (canales AVISOS y General) llegan al panel como borradores. Los lee la tarea programada de Claude «Avisos de Teams a UApp» (lunes a sábado, 10:41 y 18:41) y los entrega a este workflow, que los revisa (`validar.py`) y los guarda sin duplicar (`guardar.sql`) con la clave `SUPABASE_DB_URL`. Las instrucciones de la tarea están en `tarea.md`; el detalle, en `LEEME.md`. |
 | `_desarrollo/dona-ia/` | Dona con IA (v2.10): los seis reglamentos por artículo, las tablas y funciones de Supabase y la función «dona» que llama a Claude. Instalación y mantención en `_desarrollo/dona-ia/LEEME.md`. |
 | `_desarrollo/pruebas/` | Pruebas automáticas (ver más abajo). |
 

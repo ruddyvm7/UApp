@@ -31,8 +31,8 @@
    // Centro de Estudiantes
    {c:"⚖️ Centro de Estudiantes",q:"¿Cómo contacto al Centro de Estudiantes?",k:"centro estudiantes contacto contactar ccee instagram correo redes hablar ustedes",a:"Escríbenos por Instagram <b>@ccee.derechouatco</b> o al correo <b>cceedereua@gmail.com</b>. ¡Estamos para ayudarte!",j:"tech"},
    // Autoridades
-   {c:"👤 Autoridades",q:"¿Quién es el Vicedecano / Director de Sede?",k:"director directora vicedecano vicedecana decano decana reinaldo osorio autoridad jefe jefa direccion sede subrogante",a:"<b>Reinaldo Osorio</b> — Vicedecano de la Facultad de Derecho y Director subrogante de la Sede Temuco."},
-   {c:"👤 Autoridades",q:"¿Quién es la Secretaria académica?",k:"secretaria academica francisca game",a:"<b>Francisca Game Musante</b> — Secretaria académica.<br>📧 francisca.game@uautonoma.cl"},
+   {c:"👤 Autoridades",q:"¿Quién es el Vicedecano / Director de carrera?",k:"director directora vicedecano vicedecana decano decana jorge reinoso elgueda autoridad jefe jefa direccion sede carrera interino",a:"<b>Jorge Reinoso Elgueda</b> — Vicedecano de la Facultad de Derecho y Director interino de la carrera en la Sede Temuco."},
+   {c:"👤 Autoridades",q:"¿Quién es la Secretaria académica?",k:"secretaria academica camila fernandez rodriguez",a:"<b>Camila Fernández Rodríguez</b> — Secretaria académica.<br>📧 camila.fernandez01@uautonoma.cl"},
    {c:"👤 Autoridades",q:"¿Quién es el Coordinador vespertino?",k:"coordinador vespertino fernando bravo coordinacion jornada",a:"<b>Fernando Bravo Alarcón</b> — Coordinador vespertino.<br>📧 fernando.bravo@uautonoma.cl",j:"vesp"},
    {c:"👤 Autoridades",q:"¿Cómo contacto a secretaría de Derecho?",k:"secretaria administrativa daniela mella administracion telefono carrera contacto derecho",a:"<b>Daniela Mella Tapia</b> — Secretaria Administrativa.<br>📧 derecho.temuco01@cloud.uautonoma.cl · 📞 +56 45 289 5078"},
    // Servicios

@@ -1,0 +1,43 @@
+# Avisos desde el Teams de la carrera (v2.13).
+# Lo dispara la tarea programada «Avisos de Teams a UApp» (Claude), que de lunes a sábado, a las 10:41 y a las 18:41,
+# lee los canales AVISOS y General del equipo «2026 CARRERA DERECHO TEMUCO».
+# Guarda cada aviso nuevo en la tabla avisos como BORRADOR (publicado = false), uno por jornada: se publican desde el panel.
+# No duplica: cada fila lleva su origen (teams:<id del mensaje>:<jornada>) en creado_por.
+# Usa la misma clave secreta del respaldo (SUPABASE_DB_URL). El registro muestra solo cuántos avisos llegaron.
+# Detalle, formato y prueba a mano: _desarrollo/teams-avisos/LEEME.md
+name: Avisos desde Teams
+on:
+  workflow_dispatch:
+    inputs:
+      avisos:
+        description: "Avisos en JSON (ver _desarrollo/teams-avisos/LEEME.md)"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: teams-avisos
+  cancel-in-progress: false
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar los avisos
+        env:
+          AVISOS: ${{ inputs.avisos }}
+        run: python3 _desarrollo/teams-avisos/validar.py /tmp/avisos.json
+      - name: Instalar psql
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq postgresql-client >/dev/null
+          fi
+      - name: Guardar como borrador
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB" ]; then echo "Falta la clave SUPABASE_DB_URL (ver respaldo.yml)." >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          n=$(psql "$DB" -X -q -t -A -v ON_ERROR_STOP=1 -v datos="$(cat /tmp/avisos.json)" -f _desarrollo/teams-avisos/guardar.sql)
+          echo "Borradores nuevos en el panel: $n" | tee -a "$GITHUB_STEP_SUMMARY"
