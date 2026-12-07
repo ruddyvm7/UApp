@@ -34,7 +34,9 @@ Jornadas: `tech`, `diurno`, `vregular`. Niveles: `normal`, `importante`, `info`,
 ## Probar o cargar a mano
 
 GitHub › Actions › «Avisos desde Teams» › Run workflow, pegando la lista JSON. O desde la terminal:
-`gh workflow run teams-avisos.yml -R ruddyvm7/UApp -f avisos="$(cat avisos.json)"`.
+`gh api -X POST repos/ruddyvm7/UApp/actions/workflows/teams-avisos.yml/dispatches -f ref=main -f "inputs[avisos]=$(cat avisos.json)"`
+(`gh workflow run` también sirve en un computador normal, pero no desde las sesiones de Claude, que no tienen GraphQL).
+Probado el 7 de diciembre de 2026: el primer envío dejó 1 borrador y el segundo, con el mismo aviso, 0.
 La validación se prueba sin base: `AVISOS="$(cat avisos.json)" python3 _desarrollo/teams-avisos/validar.py /tmp/salida.json`.
 
 ## Más adelante

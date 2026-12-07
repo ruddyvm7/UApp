@@ -19,8 +19,8 @@ Eres la tarea programada «Avisos de Teams a UApp» del Centro de Estudiantes de
    Los enlaces de Outlook (safelinks.protection.outlook.com) pueden quedar tal cual: el workflow los desenvuelve. No copies imágenes ni adjuntos.
 
 3. Enviar a UApp. Escribe la lista JSON con todos los avisos en un archivo avisos.json y dispara el workflow una sola vez:
-   gh workflow run teams-avisos.yml -R ruddyvm7/UApp -f avisos="$(cat avisos.json)"
-   Si gh no tiene acceso al repositorio, agrega ruddyvm7/UApp con add_repo (acceso push) y reintenta una vez. El workflow no duplica: si un aviso ya estaba, lo ignora.
-   Espera unos 60 segundos y revisa con «gh run list -R ruddyvm7/UApp --workflow teams-avisos.yml -L 1» que terminó bien. Si falló, mira «gh run view <id> -R ruddyvm7/UApp --log-failed».
+   gh api -X POST repos/ruddyvm7/UApp/actions/workflows/teams-avisos.yml/dispatches -f ref=main -f "inputs[avisos]=$(cat avisos.json)"
+   (No uses «gh workflow run»: necesita GraphQL, que no está disponible en estas sesiones.) Si gh no tiene acceso al repositorio, agrega ruddyvm7/UApp con add_repo (acceso push) y reintenta una vez. El workflow no duplica: si un aviso ya estaba, lo ignora.
+   Espera unos 60 segundos y revisa con «gh run list -R ruddyvm7/UApp --workflow teams-avisos.yml -L 1» que terminó bien. El registro dice cuántos borradores nuevos quedaron: «gh run view <id> -R ruddyvm7/UApp --log | grep "Borradores nuevos"» (0 significa que ya estaban). Si falló, mira «gh run view <id> -R ruddyvm7/UApp --log-failed».
 
 4. Informar. Termina con un mensaje corto para Ruddy, que le llega al teléfono: cuántos borradores nuevos quedaron, con sus títulos, y que se publican desde el panel (miuapp.cl/panel). Si algo falló (Microsoft 365 sin conexión, GitHub o el workflow), dilo en una línea con el motivo.
