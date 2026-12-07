@@ -2,8 +2,8 @@
 
 Los avisos que la carrera publica en Teams llegan solos a UApp y quedan **publicados**. Desde el panel
 (`miuapp.cl/panel-admin.html`) se corrigen, se despublican o se borran. (En la v2.13 llegaban como borradores; Ruddy
-pidió el 7 de diciembre que se publicaran solos.) El fallo de la semana, en cambio, llega como **borrador** y se publica
-desde el panel (ver más abajo).
+pidió el 7 de diciembre que se publicaran solos.) El fallo de la semana se publica directo cuando Ruddy da el visto
+bueno en el chat de la tarea (ver más abajo).
 
 ## Cómo funciona
 
@@ -30,7 +30,9 @@ desde el panel (ver más abajo).
 Módulo propio en Inicio, aparte del mural (`renderFallo` en `app/mural.js`). Lo prepara cada lunes la tarea programada
 de Claude «Fallo de la semana»: elige uno o dos fallos recientes de la Corte Suprema útiles para los ramos, escribe un
 comentario propio a partir de la sentencia pública (qué pasó, qué resolvió, por qué importa) y lo manda a este mismo
-workflow con origen `fallo:AAAA-MM-DD-1` (o `-2`) y `publicar = false`: queda como borrador hasta que Ruddy lo publica en el panel. Sus instrucciones están solo en la tarea programada.
+workflow con origen `fallo:AAAA-MM-DD-1` (o `-2`). Desde el 7 de diciembre no deja borradores: primero le muestra a
+Ruddy en el chat qué fallo subirá, y solo con su visto bueno lo envía con `publicar = true`. Sin respuesta, no se publica
+nada. Un fallo que haya quedado como borrador se publica enviándolo de nuevo con `borradores = true`. Sus instrucciones están solo en la tarea programada.
 
 - Se guarda en `avisos` con nivel `fallo`, jornada `todas`, firma «Centro de Estudiantes» y sin vigencia visible.
   Como el mural filtra por la jornada del estudiante, nunca lo muestra (tampoco las versiones viejas de la app).

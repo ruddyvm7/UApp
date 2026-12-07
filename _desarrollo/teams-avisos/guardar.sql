@@ -1,6 +1,6 @@
 -- Avisos desde el Teams de la carrera (v2.13.1) y fallo de la semana (v2.13.2): guarda lo que revisó validar.py.
 -- Los avisos, uno por jornada; el fallo, con la jornada «todas». Con publicar = true quedan PUBLICADOS (lo normal en
--- los avisos de Teams); con publicar = false, como borradores (lo que manda la tarea del fallo de la semana).
+-- los avisos de Teams y en el fallo de la semana que Ruddy ya aprobó en el chat); con publicar = false, como borradores.
 -- No duplica: cada fila trae su origen (teams:<id del mensaje>:<jornada>) y se guarda en creado_por, que el
 -- disparador avisos_conserva_creador mantiene aunque el aviso se edite en el panel. Si el origen ya existe, no lo toca:
 -- así, si Ruddy despublica o corrige un aviso en el panel, el siguiente envío de la tarea no lo vuelve a publicar.
@@ -28,7 +28,7 @@ with datos as (
   set publicado = true
   from datos d
   where :'borradores'::boolean
-    and d.origen like 'teams:%'
+    and (d.origen like 'teams:%' or d.origen like 'fallo:%')
     and v.creado_por = d.origen
     and v.publicado = false
   returning v.id
