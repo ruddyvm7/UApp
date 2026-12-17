@@ -1,6 +1,6 @@
 {
   "ramo": "Recursos",
-  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. Si encuentras un error, usa «Reportar un error» en la tarjeta o la pregunta.",
   "revision": null,
   "tarjetas": [
     {"id":"re01","t":"Recurso procesal","d":"Medio que la ley concede a la parte agraviada por una resolución judicial para obtener su modificación o invalidación.","r":"Doctrina"},

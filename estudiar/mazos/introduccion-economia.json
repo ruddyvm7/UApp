@@ -1,6 +1,6 @@
 {
   "ramo": "Introducción a la Economía",
-  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "nota": "Contenido inicial basado en la doctrina y en los textos de referencia del ramo. Si encuentras un error, usa «Reportar un error» en la tarjeta o la pregunta.",
   "revision": null,
   "tarjetas": [
     {"id":"iec01","t":"Escasez","d":"Es el problema económico básico: las necesidades humanas son ilimitadas y los recursos para satisfacerlas, limitados. Por eso hay que elegir.","r":"Doctrina"},

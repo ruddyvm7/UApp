@@ -49,3 +49,6 @@ body { padding-top: var(--dg-alto) !important; }
 .dg-globo button:focus-visible, .dg-tarjeta button:focus-visible { outline: 3px solid #8E1F24; outline-offset: 2px; }
 @media (max-width: 640px) { .dg-globo { left: 12px; right: 12px; width: auto; padding: 14px 16px 12px; } .dg-globo h2 { font-size: 18px; } .dg-globo p { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .dg-luz, .dg-globo { transition: none; } }
+
+/* La solicitud de toma de carga manual (formulario de la Carrera) no se muestra en la versión de prueba */
+#solicBox { display: none !important; }

@@ -85,6 +85,7 @@ async function abrir(momento, real) {
 
   /* Franja y recorrido */
   const sel = doc.getElementById('dgMomento');
+  ok('La bienvenida no describe a un estudiante en particular', !/tercer año/.test(leer('demo/guia.js')));
   ok('Franja «Versión de prueba»: momento (4), «Recorrido guiado» y «Salir» a la app', !!sel && sel.options.length === 4 && sel.value === 'clases' && !!doc.getElementById('dgRecorrido') && doc.querySelector('.dg-franja a[href="/"]') !== null);
   ok('  recorrido del día de clases: 16 pasos, sin los de la toma de carga', w.__demoRecorrido.pasos === 16);
 
@@ -97,10 +98,11 @@ async function abrir(momento, real) {
   ok('  el Planificador propone los 4 ramos del nivel 9', /Ramos propuestos \(4\)/.test(T(doc.getElementById('planOut'))) && !!doc.getElementById('usarProp'));
   doc.getElementById('usarProp').click(); await sleep(300);
   const box = doc.getElementById('solicBox');
-  ok('  «Usar esta propuesta» marca los ramos y aparece la solicitud de toma de carga', Object.keys(JSON.parse(w.localStorage.getItem('insc_sec_v1_2026-T3') || '{}')).length === 4 && box.style.display !== 'none' && !!doc.getElementById('btnSolic'));
-  doc.getElementById('btnSolic').click(); await sleep(100);
-  ok('  «Enviar solicitud» no abre el formulario: explica que es una prueba', abiertas.length === 0 && /Formulario de la Carrera/.test(T(doc.querySelector('.dg-tarjeta'))));
-  ok('  recorrido de la toma de carga: 17 pasos, con planificador, propuesta y solicitud', w.__demoRecorrido.pasos === 17);
+  ok('  «Usar esta propuesta» marca los 4 ramos', Object.keys(JSON.parse(w.localStorage.getItem('insc_sec_v1_2026-T3') || '{}')).length === 4);
+  ok('  la solicitud de toma de carga manual no se muestra en la versión de prueba', w.getComputedStyle(box).display === 'none' && /#solicBox\s*\{\s*display:\s*none\s*!important/.test(leer('demo/guia.css')));
+  doc.getElementById('btnSolic') && doc.getElementById('btnSolic').click(); await sleep(100);
+  ok('  y aunque se active su botón, el formulario no se abre', abiertas.length === 0);
+  ok('  recorrido de la toma de carga: 16 pasos, con planificador y propuesta, sin la solicitud', w.__demoRecorrido.pasos === 16 && !/solicBox/.test(leer('demo/guia.js')));
   ok('  no se conectó a la base', !red.some(u => /supabase/.test(u)));
 
   /* ═══ Exámenes y vacaciones ═══ */

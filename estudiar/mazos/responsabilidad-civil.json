@@ -1,6 +1,6 @@
 {
   "ramo": "Responsabilidad Civil",
-  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. Si encuentras un error, usa «Reportar un error» en la tarjeta o la pregunta.",
   "revision": null,
   "tarjetas": [
     {"id":"rc01","t":"Delito civil","d":"Hecho ilícito cometido con intención de dañar.","r":"Art. 2284 CC"},

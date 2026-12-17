@@ -1,6 +1,6 @@
 {
   "ramo": "Teoría de la Reacción Penal",
-  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "nota": "Contenido inicial basado en la legislación vigente y la doctrina nacional. En noviembre de 2026 se contrastaron con LeyChile (BCN) los artículos citados de la Constitución, de los códigos Penal, del Trabajo, de Comercio y Tributario y de las leyes 18.575, 18.834, 18.046 y 19.880. Si encuentras un error, usa «Reportar un error» en la tarjeta o la pregunta.",
   "revision": null,
   "tarjetas": [
     {"id":"rpe01","t":"Fines de la pena","d":"Las teorías absolutas ven en la pena una retribución por el delito; las relativas buscan prevenir: la prevención general actúa sobre la comunidad y la especial, sobre el condenado.","r":"Doctrina"},

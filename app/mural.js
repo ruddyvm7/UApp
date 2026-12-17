@@ -119,11 +119,11 @@ async function renderFallo(){
   const d0=new Date(), HOY=d0.getFullYear()+"-"+("0"+(d0.getMonth()+1)).slice(-2)+"-"+("0"+d0.getDate()).slice(-2);
   const vig=filas.filter(a=>a && a.nivel==="fallo" && (!a.desde||a.desde<=HOY) && (!a.hasta||a.hasta>=HOY)).slice(0,2);
   window.__fallos=vig.map(a=>({tipo:"Fallo de la semana",nivel:"fallo",titulo:a.titulo||"",texto:a.texto||"",desde:a.desde||null,hasta:a.hasta||null,
-    autor:a.autor||"Centro de Estudiantes",fecha:a.created_at||null,verVig:false,dleft:null,
+    autor:a.autor||"UApp",fecha:a.created_at||null,verVig:false,dleft:null,
     cta:(a.doc_url&&String(a.doc_url).trim())?{url:String(a.doc_url).trim(),label:(a.doc_label&&String(a.doc_label).trim())||"Leer el fallo"}:null}));
   if(!window.__fallos.length){ box.innerHTML=""; box.hidden=true; return; }
   box.innerHTML='<div class="i2-fallo"><div class="fx-head"><span class="fx-ico" aria-hidden="true">⚖️</span><div>'+
-    '<h2 class="fx-h">Fallo de la semana</h2><p class="fx-sub">Jurisprudencia reciente, comentada por el Centro de Estudiantes.</p></div></div>'+
+    '<h2 class="fx-h">Fallo de la semana</h2><p class="fx-sub">Jurisprudencia reciente, comentada para estudiar.</p></div></div>'+
     window.__fallos.map(function(a,k){
       var partes=String(a.texto).split(/\n\s*\n/), meta=partes.length>1?partes[0].trim():"";
       var ext=(partes.length>1?partes[1]:partes[0]).replace(/\*\*/g,"").trim();

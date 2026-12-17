@@ -1,6 +1,6 @@
 # Dona con IA (v2.10)
 
-Cuando ninguna respuesta guardada del Centro de Estudiantes calza bien con la pregunta, Dona la envía a la función
+Cuando ninguna respuesta guardada de la app calza bien con la pregunta, Dona la envía a la función
 «dona» de Supabase. Esa función responde con **Claude Haiku 5.5** (Anthropic) usando **solo** seis reglamentos de la
 UA, y la app muestra la respuesta, el **texto literal** de cada artículo citado y la etiqueta «Generada con IA».
 

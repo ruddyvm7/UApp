@@ -1,6 +1,6 @@
 {
   "ramo": "Acto Jurídico",
-  "nota": "Contenido inicial basado en el Código Civil y la doctrina nacional. Si encuentras un error, avísale al Centro de Estudiantes.",
+  "nota": "Contenido inicial basado en el Código Civil y la doctrina nacional. Si encuentras un error, usa «Reportar un error» en la tarjeta o la pregunta.",
   "revision": null,
   "tarjetas": [
     {"id":"aj01","t":"Acto jurídico","d":"Manifestación de voluntad hecha con el propósito de crear, modificar o extinguir derechos, que produce los efectos queridos por su autor o por las partes porque el derecho la sanciona.","r":"Doctrina"},

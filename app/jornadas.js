@@ -588,7 +588,7 @@
     curJornada=j; window.__jornada=curJornada;
     if(typeof setHorJornada==='function')setHorJornada(j);
     var nm=names[j];
-    var sub=document.querySelector(".brandtxt span"); if(sub)sub.textContent=nm+" · Derecho · UA Temuco";
+    var sub=document.querySelector(".brandtxt span"); if(sub)sub.textContent=nm+" · Derecho · Universidad Autónoma de Chile";
     document.title="UApp · "+nm+" · Derecho";
     var bn=document.getElementById("jornadaBarName"); if(bn)bn.textContent=nm;
     var bar=document.getElementById("jornadaBar"); if(bar)bar.style.display="flex";
@@ -615,8 +615,6 @@
     }
     if(typeof aplicaVisPru==="function")aplicaVisPru();
     if(typeof renderMural==='function')renderMural();
-    /* Info: bloque del Centro de Estudiantes solo en TECH */
-    var cc=document.getElementById("infoCCEE"); if(cc)cc.style.display=(j==="tech")?"":"none";
     var tgl=document.getElementById("mallaToggle");
     var note=document.getElementById("mallaNote");
     if(j==="tech"){

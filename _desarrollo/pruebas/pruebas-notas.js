@@ -66,15 +66,15 @@ const DET=[{jornada:'tech',fecha:dia(1),asignatura:'Derecho Mercantil',seccion:'
   doc.querySelector('.tab[data-tab="hor"]').click(); doc.querySelector('#hor [data-ir="pru"]').click(); await sleep(250);
   confirmados=0; doc.getElementById('icsPru').click(); await sleep(150);
   ok('Sin ramos marcados, pregunta antes de agregar toda la jornada', confirmados===1 && (w.__ultimoICS||'').split('BEGIN:VEVENT').length>10);
-  /* ═══ Info: Dona y el formulario del Centro ═══ */
+  /* ═══ Info: Dona y los enlaces de la carrera (v2.14: sin la sección del Centro de Estudiantes) ═══ */
   doc.querySelector('.tab[data-tab="info"]').click(); await sleep(250);
-  ok('Info: el formulario del Centro (TECH)', visible(doc.getElementById('infoSolic')) && /forms\.office\.com\/r\/FXArxG0RTW/.test(doc.getElementById('infoSolic').innerHTML));
+  ok('Info: «Derecho en la Universidad», sin el formulario del Centro (TECH)', visible(doc.getElementById('infoUA')) && !doc.getElementById('infoSolic') && /instagram\.com\/derechoautonoma/.test(doc.getElementById('infoUA').innerHTML));
   ok('v2.11 · Dona vuelve a flotar sobre las pantallas, con su cara', w.getComputedStyle(doc.getElementById('chatFab')).display!=='none' && !!doc.querySelector('#chatFab img'));
   doc.getElementById('abrirDona').click(); await sleep(200);
   ok('  se abre desde «Pregúntale a Dona» en Info', visible(doc.getElementById('chatPanel')));
   d=abrir("https://miuapp.cl/?derechodiurno",{evaluaciones:[],avisos:[]}); await sleep(1100); doc=d.window.document;
   doc.querySelector('.tab[data-tab="info"]').click(); await sleep(250);
-  ok('Diurno: sin formulario del Centro (aún no existe esa vía)', !visible(doc.getElementById('infoSolic')));
+  ok('Diurno: también con los enlaces de la carrera y sin formulario del Centro', visible(doc.getElementById('infoUA')) && !doc.getElementById('infoSolic'));
   ok('  pero con Dona', !!doc.getElementById('abrirDona'));
   console.log(R.join('\n')); const f=R.filter(z=>z[0]==='❌').length;
   console.log('\n'+(f===0?'🎉 '+R.length+' checks OK':'⚠️ '+f+' fallos de '+R.length)); process.exit(f===0?0:1);

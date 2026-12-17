@@ -46,7 +46,7 @@
     var velo = el("div", "dg-velo dg-oscuro"), t = el("div", "dg-tarjeta"), mo = D.momentos[D.momento] || {};
     t.setAttribute("role", "dialog"); t.setAttribute("aria-modal", "true"); t.setAttribute("aria-labelledby", "dgBvTit");
     t.innerHTML = '<p class="dg-ceja">Versión de prueba de UApp</p><h2 id="dgBvTit">Así ve UApp un estudiante de Derecho</h2>' +
-      '<p>Esta es la app real con datos ficticios: un estudiante de tercer año de la jornada TECH. Puede tocar y probar todo; nada se guarda ni se envía.</p>' +
+      '<p>Esta es la app real, con datos ficticios. Puede tocar y probar todo; nada se guarda ni se envía.</p>' +
       '<p class="dg-nota"><b>' + esc(mo.nombre || "") + ':</b> ' + esc(mo.desc || "") + ' Puede cambiar el momento del año en la franja de arriba.</p>' +
       '<div class="dg-acciones"><span></span><div class="dg-grupo"><button type="button" class="dg-seg" data-a="explorar">Explorar por mi cuenta</button>' +
       '<button type="button" class="dg-prim" data-a="recorrido">Empezar el recorrido</button></div></div>';
@@ -88,20 +88,21 @@
     { ir: function () { irTab("mural"); }, obj: "#repasoBox", ceja: "Inicio · Iuris Lab", tit: "Repaso de hoy",
       txt: "Las tarjetas que le toca repasar hoy, según cómo le fue la última vez: lo que sabe vuelve en semanas; lo que le costó, mañana." },
     { ir: function () { irTab("mural"); }, obj: "#muralList", ceja: "Inicio", tit: "Avisos de la carrera",
-      txt: "Los avisos que la Dirección publica en Teams llegan solos, dos veces al día y filtrados por jornada; el Centro de Estudiantes también publica aquí. Los de esta prueba son de ejemplo." },
+      txt: "Los avisos que la Dirección publica en Teams llegan solos, dos veces al día y filtrados por jornada; también se pueden publicar avisos propios desde el panel de UApp. Los de esta prueba son de ejemplo." },
     { ir: function () { irTab("mural"); }, obj: "#falloBox", ceja: "Inicio", tit: "Fallo de la semana",
-      txt: "Cada semana, un fallo reciente comentado por el Centro de Estudiantes: qué pasó, qué resolvió la Corte y por qué importa para los ramos." },
-    { solo: ["toma"], ir: abrirPlan, obj: "#planOut", ceja: "Toma de carga · 1", tit: "Planificador de carga",
+      txt: "Cada semana, un fallo reciente comentado para estudiar: qué pasó, qué resolvió la Corte y por qué importa para los ramos." },
+    { solo: ["toma"], ir: abrirPlan, obj: "#planOut", ceja: "Toma de carga", tit: "Planificador de carga",
       txt: "Es la semana de inscripción. El Planificador cruza lo que el estudiante aprobó con la oferta del trimestre y le propone qué tomar: sin choques de horario, respetando prerrequisitos y los topes de créditos y niveles." },
-    { solo: ["toma"], ir: abrirPlan, obj: "#usarProp", ceja: "Toma de carga · 2", tit: "Usar la propuesta",
+    { solo: ["toma"], ir: abrirPlan, obj: "#usarProp", ceja: "Toma de carga", tit: "Usar la propuesta",
       txt: "Con un toque, la propuesta queda marcada en su horario. También puede elegir otra sección de cada ramo, si le acomoda más." },
-    { solo: ["toma"], ir: function () { abrirPlan(); setTimeout(function () { var sb = document.getElementById("solicBox"); if (sb && sb.style.display === "none") tocar("#usarProp"); }, 300); },
-      obj: "#solicBox", ceja: "Toma de carga · 3", tit: "Solicitud de toma de carga",
-      txt: "Si algún ramo no le aparece en el sistema o tiene tope de horario, la app llena el formulario oficial de la Carrera con su selección y prepara el respaldo en PDF. En esta prueba, el formulario no se abre ni se envía." },
-    { ir: function () { irTab("hor"); }, obj: "#horList", ceja: "Mi semana", tit: "Su horario",
+    { ir: function () {
+        /* en la toma de carga, el horario muestra la propuesta del paso anterior */
+        if (MO === "toma") { var ins = {}; try { ins = JSON.parse(localStorage.getItem("insc_sec_v1_2026-T3") || "{}"); } catch (e) {} if (!Object.keys(ins).length) tocar("#usarProp"); }
+        irTab("hor");
+      }, obj: "#horList", ceja: "Mi semana", tit: "Su horario",
       txt: "El horario se arma con los ramos inscritos: sala, profesor y modalidad. Se descarga en PDF o se pasa al calendario del teléfono." },
     { no: ["toma"], ir: abrirPlan, obj: "#planOut", ceja: "Mi semana · Toma de carga", tit: "Planificador de carga",
-      txt: "Cruza el avance del estudiante con la oferta del período y le propone qué tomar, sin choques de horario y respetando prerrequisitos y topes de créditos. En la semana de inscripción, la propuesta pasa al formulario de la Carrera con los ramos ya marcados; elija «Toma de carga» en la franja para verlo." },
+      txt: "Cruza el avance del estudiante con la oferta del período y le propone qué tomar, sin choques de horario y respetando prerrequisitos y topes de créditos. Para verlo en la semana de inscripción, elija «Toma de carga» en la franja." },
     { ir: function () { irTab("hor"); setTimeout(function () { irSub("pru"); }, 150); }, obj: "#pruList", ceja: "Mi semana", tit: "Fechas de pruebas",
       txt: "Las pruebas y exámenes de cada ramo inscrito, con los días que faltan. También se pasan al calendario del teléfono." },
     { ir: function () { irTab("malla"); }, obj: "#years", ceja: "Mi carrera", tit: "Malla interactiva",

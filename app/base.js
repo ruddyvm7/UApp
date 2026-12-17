@@ -7,6 +7,10 @@
    ══════════════════════════════════════════════════════════════ */
 var PRUEBAS_VISIBLES={ tech:true, diurno:true, vregular:false };   /* TECH: 3er trimestre · Diurno: primavera 2026 · V.Regular: pendiente */
 
+/* v2.14 · UApp es una herramienta institucional: el Centro de Estudiantes no aparece como autor de la app.
+   En TECH Temuco los reportes y consultas siguen llegando al CCEE, que es quien los atiende; en las demás jornadas
+   (y en la versión de prueba) van al equipo de UApp. */
+window.__canalCCEE=function(){ try{ if(window.__DEMO) return false; return (localStorage.getItem("jornada3_v1")||"")==="tech"; }catch(e){ return false; } };
 /* ══════════════════════════════════════════════════════════════
    SOLICITUD DE TOMA DE CARGA MANUAL
    Enlaza con el formulario de la Carrera, prellenado con la

@@ -10,7 +10,7 @@ const TXT="Corte Suprema · Rol 1.234-2026 · 24 de noviembre de 2026 · Derecho
   "Un arrendador cortó la luz para presionar el pago. La Corte acogió la protección: nadie puede hacerse justicia por sí mismo.\n\n"+
   "Por qué importa: une la autotutela con las garantías constitucionales.";
 const fallo=(o)=>Object.assign({nivel:"fallo",jornada:"todas",publicado:true,titulo:"Fallo",texto:TXT,desde:"2026-01-01",hasta:"2099-12-31",
-  doc_url:"https://www.pjud.cl/fallo-de-prueba",doc_label:"Leer el fallo",autor:"Centro de Estudiantes",mostrar_vigencia:false,created_at:"2026-12-07T12:00:00Z"},o);
+  doc_url:"https://www.pjud.cl/fallo-de-prueba",doc_label:"Leer el fallo",autor:"UApp",mostrar_vigencia:false,created_at:"2026-12-07T12:00:00Z"},o);
 const FILAS=[
   {nivel:"normal",jornada:"tech",publicado:true,titulo:"Aviso del mural",texto:"Texto del aviso",desde:null,hasta:null,created_at:"2026-12-06T12:00:00Z"},
   fallo({titulo:"¿Puede el arrendador cortar la luz?",created_at:"2026-12-07T12:00:00Z"}),
