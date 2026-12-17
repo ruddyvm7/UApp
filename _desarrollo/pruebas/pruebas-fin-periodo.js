@@ -35,11 +35,15 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
 
   /* ═══ TECH: vacaciones ═══ */
   w=await inicio("https://miuapp.cl/?derechotech",[2026,11,12,10,0],TECH); doc=w.document; box=doc.getElementById('inicioBox');
-  ok('Sábado 12 de diciembre: «Terminó el trimestre» y buenas vacaciones', /Terminó el trimestre/.test(T(box)) && /Buenas vacaciones/.test(T(box)) && !box.querySelector('.i2-noche'));
-  box.querySelector('[data-i2="malla"]').click(); await sleep(200);
-  ok('  «Ver mi avance» abre Mi carrera', vis(doc.getElementById('malla')));
+  ok('Sábado 12 de diciembre: «¡Felices vacaciones!» e invita a repasar en Iuris Lab', /¡Felices vacaciones!/.test(T(box)) && /Terminó el trimestre/.test(T(box)) && /Iuris Lab/.test(T(box)) && !box.querySelector('.i2-noche'));
+  box.querySelector('[data-i2="estudio"]').click(); await sleep(200);
+  ok('  «Ir a Iuris Lab» abre Iuris Lab', vis(doc.getElementById('estudio')) && doc.querySelector('.tab[data-tab="estudio"]').classList.contains('active'));
   w=await inicio("https://miuapp.cl/?derechotech",[2027,0,12,19,40],TECH); box=w.document.getElementById('inicioBox');
-  ok('Martes 12 de enero: tampoco muestra clases', /Terminó el trimestre/.test(T(box)) && !/Esta noche/.test(T(box)));
+  ok('Martes 12 de enero: tampoco muestra clases', /¡Felices vacaciones!/.test(T(box)) && !/Esta noche/.test(T(box)));
+  w=await inicio("https://miuapp.cl/?derechotech",[2026,11,17,12,0],{}); box=w.document.getElementById('inicioBox');
+  ok('Sin ramos marcados, en vacaciones: también «¡Felices vacaciones!» (no pide marcar ramos)', /¡Felices vacaciones!/.test(T(box)) && !/Marca tus ramos/.test(T(box)));
+  w=await inicio("https://miuapp.cl/?derechotech",[2026,10,10,12,0],{}); box=w.document.getElementById('inicioBox');
+  ok('Sin ramos marcados, en clases: sigue pidiendo marcar los ramos', /Marca tus ramos en Horario/.test(T(box)));
 
   /* ═══ TECH: la última semana de clases ═══ */
   w=await inicio("https://miuapp.cl/?derechotech",[2026,11,1,22,30],TECH); box=w.document.getElementById('inicioBox');

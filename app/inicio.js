@@ -70,11 +70,6 @@
     var box=document.getElementById("inicioBox"); if(!box) return;
     var ahora=new Date(), hoy=iso(ahora), nm=ahora.getHours()*60+ahora.getMinutes();
     var saludo='<p class="i2-saludo">¡Hola! Hoy es '+DIAS[ahora.getDay()]+" "+ahora.getDate()+" de "+MESES[ahora.getMonth()]+"</p>";
-    if(!Object.keys(inscritos()).length){
-      box.innerHTML=saludo+'<h1 class="i2-h1">Tu día en UApp</h1><div class="i2-suave"><p><b>Marca tus ramos en Horario</b> y aquí verás tu clase del día, con su sala, su hora y cuánto falta.</p>'+
-        '<button type="button" class="i2-btn2" data-i2="hor">Ir a Horario</button></div>';
-      enlazar(box); return;
-    }
     var per=periodo()||{}, finP=per.fin||null;
     /* v2.13.3 · antes de que empiece el período: cuándo es la primera clase */
     if(per.ini && hoy<per.ini){
@@ -93,10 +88,17 @@
           '<p>Si te toca examen, es <b>'+esc(entre(ex.ini,ex.fin))+'</b>. En Fechas ves cuándo es el de cada ramo.</p>'+
           '<button type="button" class="i2-btn2" data-i2="pru">Ver mis fechas</button></div>';
       } else {
-        box.innerHTML=saludo+'<h1 class="i2-h1">Terminó el '+np+'</h1><div class="i2-suave">'+
-          '<p>¡Buenas vacaciones! Marca en Mi carrera los ramos que aprobaste. Cuando salga el horario del próximo período, vuelve a marcar tus ramos en Mi semana.</p>'+
-          '<button type="button" class="i2-btn2" data-i2="malla">Ver mi avance</button></div>';
+        /* v2.13.4 · en vacaciones, una invitación a repasar en Iuris Lab */
+        box.innerHTML=saludo+'<h1 class="i2-h1">¡Felices vacaciones!</h1><div class="i2-suave">'+
+          '<p>Terminó el '+np+'. Si quieres repasar algo, no dudes en pasar por <b>Iuris Lab</b>: tus ramos te esperan con tarjetas, preguntas y juegos.</p>'+
+          '<button type="button" class="i2-btn2" data-i2="estudio">Ir a Iuris Lab</button></div>';
       }
+      enlazar(box); return;
+    }
+    /* v2.13.4 · sin ramos marcados: la invitación a marcarlos va después del período, para que en vacaciones no la pida */
+    if(!Object.keys(inscritos()).length){
+      box.innerHTML=saludo+'<h1 class="i2-h1">Tu día en UApp</h1><div class="i2-suave"><p><b>Marca tus ramos en Horario</b> y aquí verás tu clase del día, con su sala, su hora y cuánto falta.</p>'+
+        '<button type="button" class="i2-btn2" data-i2="hor">Ir a Horario</button></div>';
       enlazar(box); return;
     }
     var noche=(jor()!=="diurno");
