@@ -1,0 +1,441 @@
+/* UApp · prototipo «Marca UA» (Manual de imagen de marca 2025, pregrado).
+   Solo se activa con body.marca-ua. Colores: rojo #DA291C y gris oscuro #3D3935 (+ blanco y gris #DADADA).
+   Letras: Montserrat (lectura) y Barlow Condensed Bold (títulos, sin itálica). Sin el azul #273473, que es de Postgrados.
+   Logo: el protocolar (escudo + «Universidad Autónoma de Chile»), sin alterar, con su área de reserva. */
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fuentes/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fuentes/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:700;src:url(../fuentes/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:700;src:url(../fuentes/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ── Paleta ── */
+body.marca-ua,body.marca-ua.j-diurno:not(.dark):not(.hc),body.marca-ua.j-vregular:not(.dark):not(.hc){
+  --ua-rojo:#DA291C;--ua-gris:#3D3935;--ua-gris-claro:#DADADA;
+  --wine:#DA291C;--wine-fondo:#DA291C;--wine2:#B8211A;--gold:#3D3935;--gold2:#DA291C;--navy:#3D3935;--cream:#F2F2F2;
+  --bg:#F4F4F4;--card:#FFFFFF;--ink:#3D3935;--muted:#6B6763;--lockbg:#EFEFEF;--cb:#E6E6E6;--cb2:#DADADA;
+  --u2-tinte:#F2F2F2;--u2-sombra:0 1px 2px rgba(61,57,53,.08);
+  --ua-titulo:'Barlow Condensed','Arial Narrow',sans-serif;--ua-texto:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+
+
+/* ── Paleta de la app traducida a la marca (generada por generar.py) ── */
+body.marca-ua{font-family:var(--ua-texto)!important}
+body.marca-ua .serif{font-family:var(--ua-texto)!important}
+body.marca-ua .tabbar{border-bottom:1px solid #E6E6E6!important;scrollbar-color:#DADADA transparent!important}
+body.marca-ua .tabbar::-webkit-scrollbar-thumb{background:#DADADA!important}
+body.marca-ua .brandlogo{border-radius:6px!important}
+body.marca-ua .pbar{background:#E6E6E6!important}
+body.marca-ua .pfill{background:linear-gradient(90deg,#DA291C,var(--wine))!important}
+body.marca-ua .legend{border-top:1px solid #E6E6E6!important;border-bottom:1px solid #E6E6E6!important}
+body.marca-ua .yearcard{border:1px solid #F2F2F2!important;border-radius:6px!important}
+body.marca-ua .tcont{background:#F2F2F2!important;border-radius:6px!important}
+body.marca-ua .th{color:#3D3935!important}
+body.marca-ua .course{border-radius:6px!important}
+body.marca-ua .course.no .cname{color:#DA291C!important}
+body.marca-ua .ctag.sp{border:1px solid #DADADA!important}
+body.marca-ua .ctag.he{border:1px solid #DADADA!important}
+body.marca-ua .resetbtn{background:#F2F2F2!important;border:1px solid #DADADA!important;border-radius:6px!important}
+body.marca-ua .cta{color:#3D3935!important;border-radius:6px!important}
+body.marca-ua .seg{border-radius:6px!important}
+body.marca-ua .erow input{border-radius:6px!important}
+body.marca-ua .del{background:#F2F2F2!important;border-radius:6px!important}
+body.marca-ua .addn{border-radius:6px!important}
+body.marca-ua .calcn{border-radius:6px!important}
+body.marca-ua .result{background:#F2F2F2!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .result .big{font-family:var(--ua-texto)!important}
+body.marca-ua .note{background:#F2F2F2!important;border:1px solid #E6E6E6!important;border-radius:6px!important;color:#3D3935!important}
+body.marca-ua .mh{font-family:var(--ua-texto)!important}
+body.marca-ua .slot{border-radius:6px!important}
+body.marca-ua .test{border-radius:6px!important}
+body.marca-ua .test .dt b{font-family:var(--ua-texto)!important}
+body.marca-ua .icard{border-radius:6px!important}
+body.marca-ua .example{background:#F2F2F2!important;border:1px solid #E6E6E6!important;color:#3D3935!important}
+body.marca-ua .sel2{border-radius:6px!important}
+body.marca-ua .hwrap{border-radius:6px!important}
+body.marca-ua .presum{background:#F2F2F2!important;border:1px solid #E6E6E6!important;border-radius:6px!important;color:#3D3935!important}
+body.marca-ua .pcard{border-radius:6px!important}
+body.marca-ua .popt{border:1px solid var(--cb2,#DADADA)!important;background:var(--soft,#F2F2F2)!important}
+body.marca-ua .solicbox{border-radius:6px!important}
+body.marca-ua .pnrc{color:var(--gold,#3D3935)!important}
+body.marca-ua .pflag3{border-radius:6px!important}
+body.marca-ua .pcard .pt{color:#3D3935!important}
+body.marca-ua .pcard.pc-red{border-left-color:#DA291C!important}
+body.marca-ua .plg-red{border-left-color:#DA291C!important;background:#F2F2F2!important;color:#DA291C!important}
+body.marca-ua .pflag{background:#DA291C!important}
+body.marca-ua .pinfo{border-radius:6px!important}
+body.marca-ua .hortbl th{border:1px solid #DA291C!important}
+body.marca-ua .hortbl td.tm2{background:#F2F2F2!important}
+body.marca-ua .hortbl td.cell{background:#F2F2F2!important;border-color:#E6E6E6!important}
+body.marca-ua .hortbl .cn{color:var(--gold,#3D3935)!important}
+body.marca-ua .autobox{background:var(--soft,#F2F2F2)!important;border:1px dashed var(--cb2,#DADADA)!important;border-radius:6px!important}
+body.marca-ua .autochip{border:1.5px solid var(--cb2,#DADADA)!important}
+body.marca-ua .hortbl .cs{color:#6B6763!important}
+body.marca-ua .hortbl .cp{color:#6B6763!important}
+body.marca-ua .fbk{border-radius:6px!important}
+body.marca-ua footer .fn{font-family:var(--ua-texto)!important}
+body.marca-ua .progpct{font-family:var(--ua-texto)!important}
+body.marca-ua .progbar{background:#E6E6E6!important}
+body.marca-ua .progfill{background:linear-gradient(90deg,var(--wine),var(--gold,#3D3935))!important}
+body.marca-ua .ring-track{stroke:#E6E6E6!important}
+body.marca-ua .ring-pct{font-family:var(--ua-texto)!important}
+body.marca-ua .ynav button{background:var(--soft,#F2F2F2)!important;border:1px solid var(--cb2,#DADADA)!important}
+body.marca-ua .ynav button.on{background:var(--wine-fondo,#DA291C)!important;border-color:var(--wine,#DA291C)!important}
+body.marca-ua .lvl.ystart{border-left:2px dashed #E6E6E6!important}
+body.marca-ua .lvl-num{font-family:var(--ua-texto)!important}
+body.marca-ua .tile{border:1.5px solid #E6E6E6!important;border-radius:6px!important;background:#FFFFFF!important}
+body.marca-ua .tname{color:#3D3935!important}
+body.marca-ua .tstat{color:#3D3935!important}
+body.marca-ua .tpre{color:#3D3935!important;border-top:1px solid #E6E6E6!important}
+body.marca-ua .treq{color:#6B6763!important;border-top:1px solid #E6E6E6!important}
+body.marca-ua .tile.no .treq{color:#E6E6E6!important}
+body.marca-ua .tile.lock .treq{color:#6B6763!important}
+body.marca-ua .tile.no .tname{color:#F2F2F2!important}
+body.marca-ua .tile.no .tstat{color:#E6E6E6!important}
+body.marca-ua .tile.no .abar{background:#DADADA!important}
+body.marca-ua .tile.lock{background:#F2F2F2!important;border-color:#E6E6E6!important}
+body.marca-ua .tile.lock .tname{color:#6B6763!important}
+body.marca-ua .tile.lock .tstat{color:#6B6763!important}
+body.marca-ua .gz-r{stroke:#DA291C!important}
+body.marca-ua .gz-a{stroke:#3D3935!important}
+body.marca-ua .gtick{fill:#6B6763!important}
+body.marca-ua .result{background:#FFFFFF!important;border:1px solid #E6E6E6!important}
+body.marca-ua .seg{border-color:#DADADA!important}
+body.marca-ua .seg button{color:#3D3935!important}
+body.marca-ua .erow input{border:1px solid #E6E6E6!important;background:#FFFFFF!important;border-radius:6px!important}
+body.marca-ua .resetbtn{border:1px solid #DADADA!important}
+body.marca-ua .inscbox{background:#FFFFFF!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .chip{border-radius:6px!important;border:1.5px solid #DADADA!important;color:#3D3935!important}
+body.marca-ua .ecard{background:#FFFFFF!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .erow2{border-top:1px solid #E6E6E6!important}
+body.marca-ua .elab{color:#6B6763!important}
+body.marca-ua .edates{color:#3D3935!important}
+body.marca-ua #miniHor{border:1px solid var(--line,#E6E6E6)!important;border-radius:6px!important}
+body.marca-ua #miniHor .mhh{color:var(--wine,#DA291C)!important}
+body.marca-ua #miniHor .mgc{background:var(--soft,#F2F2F2)!important}
+body.marca-ua #miniPill{background:var(--wine-fondo,#DA291C)!important;border-radius:6px!important}
+body.marca-ua #allHorModal .a11y-box{border-radius:6px!important}
+body.marca-ua .mlink{color:var(--wine,#DA291C)!important}
+body.marca-ua .mlink:hover,body.marca-ua .mlink:focus-visible{color:var(--gold2,#3D3935)!important}
+body.marca-ua .archbtn{border-radius:6px!important}
+body.marca-ua .arow{border-radius:6px!important}
+body.marca-ua .mcard:focus-visible{outline:2px solid var(--gold,#3D3935)!important}
+body.marca-ua .ccempty{border-radius:6px!important}
+body.marca-ua .ccesp{background:#E6E6E6!important;color:#3D3935!important}
+body.marca-ua .ccinput.ccbad{background:#F2F2F2!important}
+body.marca-ua .ccreq{background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua .big.vy,body.marca-ua .vt.vy{color:#3D3935!important}
+body.marca-ua .big.vr,body.marca-ua .vt.vr{color:#DA291C!important}
+body.marca-ua .ecol{background:#F2F2F2!important;border:1px solid #E6E6E6!important}
+body.marca-ua .ecv{color:#3D3935!important}
+body.marca-ua .hortally{border-radius:6px!important}
+body.marca-ua .hortally .htc.over{color:#DA291C!important}
+body.marca-ua .hortally .htover{color:#3D3935!important}
+body.marca-ua .hortoast{border-radius:6px!important}
+body.marca-ua .hortoast.tt-warn{background:#F2F2F2!important;border:1px solid #E6E6E6!important;color:#DA291C!important}
+body.marca-ua .enote{color:#3D3935!important}
+body.marca-ua .ihd{font-family:var(--ua-texto)!important;border-bottom:2px solid #E6E6E6!important}
+body.marca-ua .icard{background:#FFFFFF!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .iname{color:#3D3935!important}
+body.marca-ua .iinfo{color:#3D3935!important}
+body.marca-ua .ilink{background:#FFFFFF!important;border-radius:6px!important}
+body.marca-ua .ilink:active{background:#F2F2F2!important}
+body.marca-ua .svcrow{border-top:1px solid #E6E6E6!important}
+body.marca-ua .svcn{color:#3D3935!important}
+body.marca-ua .svch{color:#3D3935!important}
+body.marca-ua .chatpanel{border-radius:6px!important;border:1px solid #E6E6E6!important}
+body.marca-ua .chatname .ia{color:#F2F2F2!important}
+body.marca-ua .chatmsgs{background:#F2F2F2!important}
+body.marca-ua .cmsg{border-radius:6px!important}
+body.marca-ua .cmsg.bot{border:1px solid #E6E6E6!important;color:#3D3935!important}
+body.marca-ua .ia-contacto{color:#3D3935!important}
+body.marca-ua .ia-art{border:1px solid #E6E6E6!important;border-radius:6px!important;background:#F2F2F2!important}
+body.marca-ua .ia-norma{color:#6B6763!important}
+body.marca-ua .ia-etq{color:#6B6763!important}
+body.marca-ua .ia-util{color:#6B6763!important}
+body.marca-ua .ia-util button{border:1px solid #E6E6E6!important}
+body.marca-ua .ia-espera{color:#6B6763!important}
+body.marca-ua .cchip:active{background:#F2F2F2!important}
+body.marca-ua .mcard{background:#FFFFFF!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .mtitle{font-family:var(--ua-texto)!important;color:#3D3935!important}
+body.marca-ua .mtext{color:#3D3935!important}
+body.marca-ua .volver{color:var(--wine,#DA291C)!important}
+body.marca-ua .disc{background:#F2F2F2!important;border:1px solid #DADADA!important;border-radius:6px!important;color:#3D3935!important}
+body.marca-ua .disc b{color:#3D3935!important}
+body.marca-ua .solbox{background:#FFFFFF!important;border-radius:6px!important}
+body.marca-ua .soltext{color:#3D3935!important}
+body.marca-ua .bkbtn{background:#FFFFFF!important;border-radius:6px!important}
+body.marca-ua .bkbtn:active{background:#F2F2F2!important}
+body.marca-ua .legal-box{border-radius:6px!important}
+body.marca-ua .legal-box p{color:#3D3935!important}
+body.marca-ua .legal-x{background:#E6E6E6!important}
+body.marca-ua #ttsFab.speaking{background:#DA291C!important}
+body.marca-ua.cb .course.no .cname{color:#3D3935!important}
+body.marca-ua.cb .tile.no{background:#3D3935!important;border-color:#3D3935!important}
+body.marca-ua.cb .pcard.pc-red{border-left-color:#3D3935!important}
+body.marca-ua.cb .plg-red{border-left-color:#3D3935!important;background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua.cb .pflag{background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua .a11y-ov.ovc .a11y-box{border-radius:6px!important}
+body.marca-ua .a11y-box{border-radius:6px 6px 0 0!important}
+body.marca-ua .a11y-seg button{border-radius:6px!important}
+body.marca-ua .a11y-tog{background:#DADADA!important}
+body.marca-ua .mallaSwitch .mSwBtn{border:1px solid #DADADA!important;color:#6B6763!important}
+body.marca-ua .mallaSwitch .mSwBtn:hover{background:#F2F2F2!important}
+body.marca-ua .mallaSwitch .mSwBtn.na{background:#F2F2F2!important;border-color:var(--gold,#3D3935)!important;color:#3D3935!important}
+body.marca-ua .mallaNote{color:#3D3935!important;background:#F2F2F2!important;border:1px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua #cierreBox{border-radius:6px!important}
+body.marca-ua #cierreBox .ci-t{color:var(--wine,#DA291C)!important}
+body.marca-ua #cierreBox .ci-op.on[data-v="no"]{background:#DA291C!important;border-color:#DA291C!important}
+body.marca-ua #cierreBox .ci-save{background:var(--wine-fondo,#DA291C)!important}
+body.marca-ua #semanaBox{border-radius:6px!important}
+body.marca-ua #semanaBox .sem-h b{color:var(--wine,#DA291C)!important}
+body.marca-ua .ecard .edet{border-radius:6px!important;background:rgba(218,41,28,.07)!important}
+body.marca-ua .pusar{border-radius:6px!important}
+body.marca-ua .seg2{border-radius:6px!important}
+body.marca-ua .seg2-b{border-radius:6px!important}
+body.marca-ua .infoDona{border-radius:6px!important}
+body.marca-ua #jornadaOverlay.jov{background:linear-gradient(160deg,#3a3630,#3D3935)!important}
+body.marca-ua .doclink{border:1px solid var(--gold,#3D3935)!important;color:var(--wine,#DA291C)!important}
+body.marca-ua .doclink:hover{background:var(--gold,#3D3935)!important}
+body.marca-ua .jov-card{border-radius:6px!important}
+body.marca-ua .jov-logo{border-radius:6px!important}
+body.marca-ua .jov-title{color:#3D3935!important}
+body.marca-ua .jov-sub{color:#6B6763!important}
+body.marca-ua .jov-opt{border:2px solid #E6E6E6!important;border-radius:6px!important}
+body.marca-ua .jov-opt:hover{border-color:#3D3935!important;background:#F2F2F2!important}
+body.marca-ua .jov-op-name{color:#DA291C!important}
+body.marca-ua .jov-op-desc{color:#6B6763!important}
+body.marca-ua #jornadaOverlay [data-j="tech"]{border-left:6px solid #3D3935!important}
+body.marca-ua #jornadaOverlay [data-j="tech"] .jov-op-name{color:#DA291C!important}
+body.marca-ua #jornadaOverlay [data-j="tech"]:hover{border-color:#3D3935!important;background:#F2F2F2!important}
+body.marca-ua .jov-foot{color:#6B6763!important}
+body.marca-ua .jbar{color:#6B6763!important;background:#F2F2F2!important;border-bottom:1px solid #E6E6E6!important}
+body.marca-ua .jbar .dot{background:#3D3935!important}
+body.marca-ua .jbar b{color:#DA291C!important}
+body.marca-ua .jbar .chg{border:1px solid #DADADA!important;color:#6B6763!important}
+body.marca-ua .pendCard{border:1.5px dashed var(--gold,#3D3935)!important;border-radius:6px!important}
+body.marca-ua .pendCard .pt{color:var(--wine,#DA291C)!important}
+body.marca-ua{font-family:var(--ua-texto)!important}
+body.marca-ua .serif{font-family:var(--ua-texto)!important}
+body.marca-ua .brandbar .tabbar{border-radius:6px 6px 0 0!important}
+body.marca-ua .brandbar .tabbar .tab{border-radius:6px!important}
+body.marca-ua .pcard,body.marca-ua .inscbox,body.marca-ua .solbox,body.marca-ua .icard,body.marca-ua .ecard,body.marca-ua .mcard{border-radius:6px!important}
+body.marca-ua .ilink{border-radius:6px!important}
+body.marca-ua .i2-noche{background:#DA291C!important;border-radius:6px!important;box-shadow:0 18px 36px -22px rgba(61,57,53,.75)!important}
+body.marca-ua .i2-chips .i2-encurso{color:#DA291C!important}
+body.marca-ua .i2-btn{color:#DA291C!important}
+body.marca-ua .i2-suave{border-radius:6px!important}
+body.marca-ua .i2-av{border-radius:6px!important}
+body.marca-ua #jornadaOverlay .jov-card{border-radius:6px!important}
+body.marca-ua #jornadaOverlay .jov-opt{border-radius:6px!important}
+body.marca-ua #jornadaOverlay [data-j] .jov-op-name{color:#DA291C!important}
+body.marca-ua #jornadaOverlay [data-j]:hover{border-color:#DA291C!important;background:#FFFFFF!important}
+body.marca-ua #semanaBox{border-radius:6px!important}
+body.marca-ua footer .fn{font-family:var(--ua-texto)!important}
+body.marca-ua .seg,body.marca-ua .seg2{border-radius:6px!important}
+body.marca-ua .seg button,body.marca-ua .seg2-b{border-radius:6px!important}
+body.marca-ua .hortally{border-radius:6px!important}
+body.marca-ua #hor .pcard{border-radius:6px!important}
+body.marca-ua .autobox{border-radius:6px!important}
+body.marca-ua .autochip{border-radius:6px!important}
+body.marca-ua .hwrap{border-radius:6px!important}
+body.marca-ua .hortbl td.cell{border-radius:6px!important}
+body.marca-ua .pinfo{border-radius:6px!important}
+body.marca-ua #pru .pinfo::after{border-radius:6px 0 6px 0!important}
+body.marca-ua .ecard{border-radius:6px!important}
+body.marca-ua .ecol{border-radius:6px!important}
+body.marca-ua #calc .card.ccalc{border-radius:6px!important}
+body.marca-ua .ccinput{border-radius:6px!important}
+body.marca-ua .i2-avtop{border-radius:6px!important}
+body.marca-ua .tile{border-radius:6px!important}
+body.marca-ua .i2-fallo{border-radius:6px!important}
+body.marca-ua .fx-ico{border-radius:6px!important}
+body.marca-ua .fx-card{border-radius:6px!important}
+body.marca-ua .i2-avc{border-radius:6px!important}
+@media (hover:hover){body.marca-ua .ecard:hover,body.marca-ua .ilink:hover,body.marca-ua .i2-avc:hover,body.marca-ua .mSwBtn:hover{box-shadow:0 16px 32px -18px rgba(61,57,53,.42)!important}}
+body.marca-ua .av-res{border-radius:6px!important}
+body.marca-ua .av-bat-cuerpo{border-radius:6px!important}
+body.marca-ua #malla:not(.con-req) .tile{border-radius:6px!important}
+body.marca-ua .cv-card{border-radius:6px!important}
+body.marca-ua .cv-campos input{border-radius:6px!important}
+body.marca-ua .cv-nota{border-radius:6px!important}
+body.marca-ua .guia{border-radius:6px!important}
+body.marca-ua .guia-ico{border-radius:6px!important}
+body.marca-ua .guia-q{border-radius:6px!important}
+body.marca-ua #years.mv-foco .tile.mv-este{box-shadow:0 0 0 3px var(--wine),0 10px 24px -12px rgba(61,57,53,.6)!important}
+body.marca-ua #years.mv-foco .tile.mv-des{box-shadow:0 0 0 3px #3D3935!important}
+body.marca-ua .mv-banner{border-radius:6px!important}
+body.marca-ua .mv-pt.des{background:#3D3935!important}
+body.marca-ua .pr-card{border-radius:6px!important}
+body.marca-ua .pr-valor{border-radius:6px!important}
+body.marca-ua .pr-fila input{border-radius:6px!important}
+body.marca-ua{font-family:var(--ua-texto)!important}
+body.marca-ua .serif{font-family:var(--ua-texto)!important}
+body.marca-ua #chatFab{box-shadow:0 16px 28px -14px rgba(61,57,53,.6),inset 0 1px 0 rgba(255,255,255,.18)!important}
+body.marca-ua .jov-globo{border-radius:6px 6px 4px 6px!important}
+body.marca-ua #jornadaOverlay .jov-opt,body.marca-ua #jornadaOverlay [data-j]{border-radius:6px!important}
+body.marca-ua .es-ramo{border-radius:6px!important}
+body.marca-ua .es-lin{border-radius:6px!important}
+body.marca-ua .es-temas-entrada{border-radius:6px!important}
+body.marca-ua .es-tfila{border-radius:6px!important}
+body.marca-ua .es-tacc{border-radius:6px!important}
+body.marca-ua .es-filtro{border-radius:6px!important}
+body.marca-ua .es-reporte{border-radius:6px!important}
+body.marca-ua .es-reporte textarea{border-radius:6px!important}
+body.marca-ua .es-chip.a{background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua .es-rep{background:#3D3935!important}
+body.marca-ua .es-modo{border-radius:6px!important}
+body.marca-ua .es-modo-ico{border-radius:6px!important}
+body.marca-ua .es-stats{border-radius:6px!important}
+body.marca-ua .es-cara{border-radius:6px!important}
+body.marca-ua .es-tema{border-radius:6px!important}
+body.marca-ua .es-btn{border-radius:6px!important}
+body.marca-ua .es-luz{border-radius:6px!important}
+body.marca-ua .es-luz.r i{background:#DA291C!important}
+body.marca-ua .es-luz.a{background:#F2F2F2!important}
+body.marca-ua .es-luz.a i{background:#3D3935!important}
+body.marca-ua .es-op{border-radius:6px!important}
+body.marca-ua .es-por{border-radius:6px!important}
+body.marca-ua .es-malas div{border-radius:6px!important}
+body.marca-ua .es-repaso{border-radius:6px!important}
+body.marca-ua .es-repaso .es-ico{border-radius:6px!important}
+body.marca-ua .es-ajuste{border-radius:6px!important}
+body.marca-ua .es-rev{background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua .es-cita{border-radius:6px!important}
+body.marca-ua .es-cal{border-radius:6px!important}
+body.marca-ua .es-plan{border-radius:6px!important}
+body.marca-ua .es-reto{border-radius:6px!important}
+body.marca-ua .es-enlace textarea{border-radius:6px!important}
+body.marca-ua .es-cab{border-radius:6px!important}
+body.marca-ua .es-form{border-radius:6px!important}
+body.marca-ua .es-form-ico{border-radius:6px!important}
+body.marca-ua .es-rank{border-radius:6px!important}
+body.marca-ua .es-rank-top li{border-radius:6px!important}
+body.marca-ua .es-rank-top li:first-child .es-rank-n{background:#3D3935!important;color:#3D3935!important}
+body.marca-ua .es-rank-gana{border-radius:6px!important;background:#F2F2F2!important;color:#3D3935!important}
+body.marca-ua .es-apodo input{border-radius:6px!important}
+body.marca-ua .es-rl.e-mal{background:#DA291C!important;border-color:#DA291C!important}
+body.marca-ua .es-rl.e-pasa{background:#DADADA!important;border-color:#3D3935!important;color:#3D3935!important}
+body.marca-ua .es-rosco-c b.poco{color:#DA291C!important}
+body.marca-ua .es-rosco-f input{border-radius:6px!important}
+body.marca-ua .es-rosco-f .es-btn{border-radius:6px!important}
+body.marca-ua .es-rosco-fb.mal{color:#DA291C!important}
+body.marca-ua .es-cor{color:#DA291C!important}
+body.marca-ua .rs-card{border-radius:6px!important}
+body.marca-ua .ev-msj{border-radius:6px!important}
+body.marca-ua .ev-cod{border-radius:6px!important}
+body.marca-ua .ev-btn{border-radius:6px!important}
+body.marca-ua .ev-op{border-radius:6px!important}
+body.marca-ua .ev-por{border-radius:6px!important}
+
+/* ── Letra: Montserrat para leer, Barlow Condensed Bold para titular ── */
+body.marca-ua{font-family:var(--ua-texto);color:var(--ink);background:var(--bg);letter-spacing:0}
+body.marca-ua .serif,body.marca-ua .h1,body.marca-ua .mh,body.marca-ua h1,body.marca-ua h2,body.marca-ua .i2-h1,body.marca-ua .fx-h,
+body.marca-ua .sem-h b,body.marca-ua .mtitle,body.marca-ua .fx-t,body.marca-ua .jov-title{
+  font-family:var(--ua-titulo)!important;font-weight:700!important;font-style:normal!important;letter-spacing:0!important}
+body.marca-ua .i2-h1{font-size:34px!important;line-height:1.05!important;color:var(--ink)!important}
+body.marca-ua .mh,body.marca-ua .h1{font-size:34px!important;line-height:1.05!important;color:var(--ink)!important;text-align:left}
+body.marca-ua button,body.marca-ua input,body.marca-ua select,body.marca-ua textarea{font-family:var(--ua-texto)}
+body.marca-ua .i2-saludo{font-weight:600;color:var(--muted);text-transform:none}
+
+/* ── Formas: cajas rectas, como los bloques del isologo y las señaléticas ── */
+body.marca-ua .mcard,body.marca-ua .fx-card,body.marca-ua #semanaBox,body.marca-ua .i2-fallo,body.marca-ua .es-repaso,
+body.marca-ua .card,body.marca-ua .es-card,body.marca-ua .es-form,body.marca-ua .es-rank{
+  border-radius:6px!important;box-shadow:none!important;border:1px solid var(--cb)!important;background:var(--card)!important}
+body.marca-ua .mcard{border-left:4px solid var(--ua-gris)!important}
+body.marca-ua .mcard.m-importante,body.marca-ua .mcard[data-nivel="importante"]{border-left-color:var(--ua-rojo)!important}
+
+/* ── Cabecera: blanca, con el identificador de la app al estilo de los identificadores internos ── */
+body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none}
+body.marca-ua .brand2 svg{display:none!important}
+body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--ua-rojo);padding:1px 0 1px 9px;line-height:1;text-align:left}
+body.marca-ua .ua-id b{font-family:var(--ua-titulo);font-weight:700;font-size:30px;color:var(--ua-gris);letter-spacing:.005em;line-height:.95}
+body.marca-ua .ua-id span{font-family:var(--ua-texto);font-weight:800;font-size:8.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--ua-rojo);margin-top:3px;white-space:nowrap}
+body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9px;color:var(--ua-gris);margin-top:2px;white-space:nowrap}
+body.marca-ua .brand2{background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
+
+/* pestañas: en el computador, texto con una barra roja debajo; en el teléfono, ícono rojo con una barra arriba */
+body.marca-ua .brandbar .tabbar .tab{font-family:var(--ua-texto);font-weight:600!important;color:var(--ua-gris)}
+body.marca-ua .brandbar .tabbar .tab.active{color:var(--ua-rojo)!important;font-weight:800!important}
+body.marca-ua .brandbar .tabbar .tab.active .ti{background:none!important;color:var(--ua-rojo)!important;animation:none!important}
+@media (max-width:899px){
+  body.marca-ua .brandbar .tabbar{background:#fff!important;border-top:1px solid var(--cb)!important;box-shadow:0 -1px 0 rgba(0,0,0,.02)!important;border-radius:0!important}
+  body.marca-ua .brandbar .tabbar .tab{position:relative}
+  body.marca-ua .brandbar .tabbar .tab.active::before{content:"";position:absolute;top:-8px;left:22%;right:22%;height:3px;background:var(--ua-rojo)}
+}
+@media (min-width:900px){
+  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:64px!important;border-bottom:3px solid transparent!important}
+  body.marca-ua .brandbar .tabbar .tab.active{background:none!important;border-bottom-color:var(--ua-rojo)!important}
+  body.marca-ua .brandbar{padding-top:0!important;padding-bottom:0!important}
+}
+body.marca-ua .jchip{border-radius:4px!important;background:#fff!important;border:1px solid var(--cb2)!important;color:var(--ua-gris)!important;font-family:var(--ua-texto);font-weight:800}
+
+/* ── Inicio: la clase del día como una señalética (fondo rojo, texto blanco) ── */
+body.marca-ua .i2-noche{background:var(--ua-rojo)!important;border-radius:6px!important;box-shadow:none!important}
+body.marca-ua .i2-noche h2{font-family:var(--ua-titulo)!important;font-size:28px!important;line-height:1.05!important}
+body.marca-ua .i2-noche .i2-chips span{border-radius:3px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-weight:600}
+body.marca-ua .i2-noche .i2-chips .i2-encurso{background:#fff!important;color:var(--ua-rojo)!important;font-weight:800}
+body.marca-ua .i2-noche .i2-rail{border-radius:0!important;background:rgba(255,255,255,.25)!important}
+body.marca-ua .i2-noche .i2-rail i{border-radius:0!important;background:#fff!important}
+body.marca-ua .i2-btn{border-radius:4px!important;background:#fff!important;color:var(--ua-rojo)!important;font-weight:800!important;box-shadow:none!important}
+
+/* etiquetas de los avisos: rojo para lo importante, gris para el resto (sin azul ni amarillo) */
+body.marca-ua .mtag{border-radius:2px!important;background:#EFEFEF!important;color:var(--ua-gris)!important;font-weight:800!important}
+body.marca-ua .mcount{color:var(--muted)!important;font-weight:700!important}
+
+/* títulos de bloque con la barra roja de los identificadores */
+body.marca-ua .sem-h b,body.marca-ua .fx-h{border-left:4px solid var(--ua-rojo);padding-left:8px;font-size:24px!important;line-height:1!important}
+body.marca-ua .sem-dia{color:var(--ua-rojo)!important;font-weight:800!important}
+
+/* botones */
+body.marca-ua .mSwBtn,body.marca-ua .pusar-btn,body.marca-ua .calcn,body.marca-ua .es-btn,body.marca-ua .cta{border-radius:4px!important}
+body.marca-ua .pusar-btn,body.marca-ua .calcn{background:var(--ua-rojo)!important;color:#fff!important}
+
+/* Dona */
+body.marca-ua #chatFab{background:var(--ua-rojo)!important;box-shadow:0 8px 18px -10px rgba(61,57,53,.55)!important;font-family:var(--ua-texto)}
+body.marca-ua .chathead{background:var(--ua-rojo)!important;border-radius:0!important}
+body.marca-ua .chatpanel{border-radius:8px!important}
+
+/* ── Pie: logo protocolar con su área de reserva, línea gris oscura como el pie de los correos ── */
+body.marca-ua footer{border-top:3px solid var(--ua-gris);background:#fff!important}
+body.marca-ua .ua-pie-logo{display:block;width:150px;height:auto;margin:6px auto 14px;padding:12px}
+body.marca-ua footer .fn{font-family:var(--ua-titulo)!important;color:var(--ua-gris)!important}
+
+/* ── Bienvenida ── */
+body.marca-ua #jornadaOverlay.jov,body.marca-ua .jov{background:#fff!important}
+body.marca-ua .jov-title{font-size:34px!important;line-height:1.02!important}
+body.marca-ua .jov-circulo{background:#F2F2F2!important}
+body.marca-ua .ua-jov-logo{display:block;width:132px;height:auto;margin:0 auto 6px;padding:10px}
+body.marca-ua .jov-opt{border-radius:6px!important}
+
+/* pestañas de año y selectores: rectángulos, como los bloques de la marca */
+body.marca-ua .ynav button{border-radius:4px!important}
+body.marca-ua .seg2{border-radius:6px!important;background:#E9E9E9!important}
+body.marca-ua .seg2-b{border-radius:4px!important}
+body.marca-ua .seg2-b.on{box-shadow:none!important;color:var(--ua-rojo)!important;font-weight:800!important}
+@media (min-width:900px){
+  body.marca-ua .brand2{margin-right:26px!important}
+  body.marca-ua .ua-id{padding-left:11px}
+  body.marca-ua .ua-id b{font-size:36px}
+  body.marca-ua .ua-id i{font-size:11px;margin-top:3px}
+  body.marca-ua .ua-id span{font-size:10px;margin-top:3px}
+}
+
+/* ── Franja de la versión de prueba, bienvenida y recorrido guiado ── */
+body.marca-ua .dg-franja{background:var(--ua-gris);font-family:var(--ua-texto);box-shadow:0 2px 0 var(--ua-rojo)}
+body.marca-ua .dg-sello small,body.marca-ua .dg-ctrl label{color:var(--ua-gris-claro)}
+body.marca-ua .dg-ctrl select{background:#fff;color:var(--ua-gris);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-btn{background:var(--ua-rojo);border-color:var(--ua-rojo);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-btn.dg-sec{background:transparent;border-color:rgba(255,255,255,.5)}
+body.marca-ua .dg-franja .dg-btn:focus-visible,body.marca-ua .dg-franja select:focus-visible{outline-color:#fff}
+body.marca-ua .dg-velo.dg-oscuro{background:rgba(30,28,27,.55)}
+body.marca-ua .dg-luz{border-radius:8px;box-shadow:0 0 0 4px var(--ua-rojo),0 0 0 9999px rgba(30,28,27,.58)}
+body.marca-ua .dg-globo,body.marca-ua .dg-tarjeta{background:#fff;color:var(--ua-gris);border-radius:8px;border-top:4px solid var(--ua-rojo);font-family:var(--ua-texto)}
+body.marca-ua .dg-ceja{color:var(--ua-rojo)}
+body.marca-ua .dg-globo h2,body.marca-ua .dg-tarjeta h2{font-family:var(--ua-titulo);font-weight:700;letter-spacing:0;line-height:1.05;color:var(--ua-gris)}
+body.marca-ua .dg-globo h2{font-size:25px}
+body.marca-ua .dg-tarjeta h2{font-size:32px}
+body.marca-ua .dg-globo p,body.marca-ua .dg-tarjeta p{color:var(--ua-gris)}
+body.marca-ua .dg-nota,body.marca-ua .dg-cuenta{color:#6B6763!important}
+body.marca-ua .dg-acciones button{border-color:var(--ua-rojo);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-prim{background:var(--ua-rojo);color:#fff}
+body.marca-ua .dg-seg{background:#fff;color:var(--ua-rojo)}
+body.marca-ua .dg-salir{color:#6B6763}
+body.marca-ua .dg-globo button:focus-visible,body.marca-ua .dg-tarjeta button:focus-visible{outline-color:var(--ua-gris)}

@@ -7,7 +7,9 @@ recorrido guiado (demo/guia.js y demo/guia.css). Este script copia index.html y 
     /demo/, cargue los mismos archivos de la app (sin <base>, que haría saltar los enlaces #… a la app real);
   - deja la política de contenidos sin conexión a la base (connect-src 'self');
   - quita supabase-js y el manifiesto (la prueba no se instala), y pide no indexarla;
-  - carga el simulador antes que todo y la guía al final, con su versión (huella del archivo).
+  - carga el simulador antes que todo y la guía al final, con su versión (huella del archivo);
+  - le pone la imagen de la marca UA (demo/marca-ua.css y demo/marca-ua.js, que arma _desarrollo/demo/marca/generar.py):
+    la propuesta según el Manual de Marca UA 2025, que la app real todavía no usa.
 _desarrollo/versionar.py lo llama al terminar (y con --revisar, revisa que demo/index.html esté al día).
 
 Uso:  python3 _desarrollo/demo/armar-demo.py            → rehace demo/index.html
@@ -38,12 +40,14 @@ def generar():
     s = re.sub(r'<link rel="manifest"[^>]*>\n?', "", s)
     s = una(r"<title>[^<]*</title>", "<title>UApp · Versión de prueba</title>", s)
     s = una(r"</title>", '</title>\n<meta name="robots" content="noindex,nofollow">\n'
-            f'<link rel="stylesheet" href="/demo/guia.css?v={huella("demo/guia.css")}">', s)
+            f'<link rel="stylesheet" href="/demo/guia.css?v={huella("demo/guia.css")}">\n'
+            f'<link rel="stylesheet" href="/demo/marca-ua.css?v={huella("demo/marca-ua.css")}">', s)
     primero = re.search(r"<script src=", s)
     if not primero:
         sys.exit("armar-demo: index.html no tiene scripts")
     s = s[:primero.start()] + f'<script src="/demo/simulador.js?v={huella("demo/simulador.js")}"></script>\n' + s[primero.start():]
-    s = una(r"</body>", f'<script src="/demo/guia.js?v={huella("demo/guia.js")}"></script>\n</body>', s)
+    s = una(r"</body>", f'<script src="/demo/guia.js?v={huella("demo/guia.js")}"></script>\n'
+            f'<script src="/demo/marca-ua.js?v={huella("demo/marca-ua.js")}"></script>\n</body>', s)
     aviso = "<!-- Generado por _desarrollo/demo/armar-demo.py a partir de index.html. No editar a mano. -->\n"
     return una(r"<!DOCTYPE html>", "<!DOCTYPE html>\n" + aviso.rstrip("\n"), s, re.I)
 

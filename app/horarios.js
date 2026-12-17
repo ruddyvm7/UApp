@@ -197,7 +197,8 @@ function buildTable(data,key,sel){
   let h='<div class="hwrap"><table class="hortbl"><colgroup><col style="width:9%">'+
         _dias.map(d=>'<col style="width:'+((_usado[d]||_nU===_dias.length)?_wU:_wV).toFixed(2)+'%">').join("")+
         '</colgroup><thead><tr><th class="th-h">Hora</th>';
-  Object.values(DIAS).forEach(n=>h+=`<th>${n}</th>`);
+  /* un día sin sesiones queda angosto: su encabezado va abreviado («Vie», «Sáb») para no montarse sobre el vecino */
+  Object.entries(DIAS).forEach(([k,n])=>{const ang=!_usado[k]&&_nU!==_dias.length;h+=ang?`<th class="th-ang"><abbr title="${n}">${n.slice(0,3)}</abbr></th>`:`<th>${n}</th>`;});
   h+='</tr></thead><tbody>';
   for(let i=firstRow;i<=lastRow;i++){
     h+=`<tr><td class="th-h tm2">${BL[i][0]}<br>${BL[i][1]}</td>`;

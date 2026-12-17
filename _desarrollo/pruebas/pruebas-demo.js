@@ -19,8 +19,14 @@ ok('La política de contenidos no deja conectarse a la base (connect-src \'self\
 ok('Sin supabase-js, sin manifiesto (no se instala) y sin indexar', !/@supabase\//.test(demo) && !/rel="manifest"/.test(demo) && /<meta name="robots" content="noindex,nofollow">/.test(demo));
 const scr = h => [...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 const sDemo = scr(demo), sApp = scr(idx).filter(u => !/^https:/.test(u));
-ok('Carga el simulador antes que todo y la guía al final', /^\/demo\/simulador\.js\?v=/.test(sDemo[0]) && /^\/demo\/guia\.js\?v=/.test(sDemo[sDemo.length - 1]));
-ok('Carga los mismos archivos de la app, en el mismo orden y con la misma versión', JSON.stringify(sDemo.slice(1, -1)) === JSON.stringify(sApp.map(u => '/' + u.replace(/^\.\//, ''))));
+ok('Carga el simulador antes que todo, y la guía y la marca UA al final', /^\/demo\/simulador\.js\?v=/.test(sDemo[0]) && /^\/demo\/guia\.js\?v=/.test(sDemo[sDemo.length - 2]) && /^\/demo\/marca-ua\.js\?v=/.test(sDemo[sDemo.length - 1]));
+ok('Carga los mismos archivos de la app, en el mismo orden y con la misma versión', JSON.stringify(sDemo.slice(1, -2)) === JSON.stringify(sApp.map(u => '/' + u.replace(/^\.\//, ''))));
+/* v2.14 · imagen de la marca UA (Manual de Marca UA 2025, pregrado): solo en la versión de prueba */
+const cssMarca = leer('demo/marca-ua.css'), fuentesMarca = [...cssMarca.matchAll(/url\(\.\.\/(fuentes\/[^)]+)\)/g)].map(m => m[1]);
+ok('Marca UA: la prueba carga demo/marca-ua.css después de la guía, y la app real no la carga', /<link rel="stylesheet" href="\/demo\/guia\.css\?v=[^"]+">\n<link rel="stylesheet" href="\/demo\/marca-ua\.css\?v=[^"]+">/.test(demo) && !/marca-ua/.test(idx));
+ok('  sus letras (Montserrat y Barlow Condensed) están en fuentes/, con su licencia OFL', fuentesMarca.length === 4 && fuentesMarca.every(f => fs.existsSync(path.join(RAIZ, f))) && /montserrat/.test(fuentesMarca.join()) && /barlow-condensed/.test(fuentesMarca.join()) && fs.existsSync(path.join(RAIZ, 'fuentes/OFL-Montserrat.txt')) && fs.existsSync(path.join(RAIZ, 'fuentes/OFL-Barlow-Condensed.txt')));
+const selMarca = [...cssMarca.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(x => !x.startsWith('@')).flatMap(x => x.split(',').map(y => y.trim()));
+ok('  solo usa los colores de la marca de pregrado (sin el azul #273473 de Postgrados) y todo va bajo body.marca-ua', !/#273473/i.test(cssMarca.replace(/\/\*[\s\S]*?\*\//g, '')) && selMarca.length > 300 && selMarca.every(x => x.startsWith('body.marca-ua')));
 ok('La app real no carga nada de la versión de prueba', !/demo\//.test(idx) && !/demo\//.test(leer('app/sw-registro.js')));
 
 /* ── Abrir la prueba en un momento del año ── */
@@ -58,6 +64,10 @@ async function abrir(momento, real, extra) {
   ok('  el reloj avanza (Date.now) y Date sigue funcionando con fechas dadas', w.Date.now() >= ahora.getTime() && new w.Date(2026, 0, 2).getDate() === 2 && typeof w.Date.UTC === 'function');
   ok('  Inicio: está en clase de Procedimientos de Ejecución y Cautela', /Procedimientos de Ejecución y Cautela/.test(T(doc.getElementById('inicioBox'))) && /En curso/.test(T(doc.getElementById('inicioBox'))));
   ok('  Esta semana: mañana, la 1ª prueba de Derecho Mercantil', /Mañana/.test(T(doc.getElementById('semanaBox'))) && /Derecho Mercantil/.test(T(doc.getElementById('semanaBox'))));
+  ok('  Marca UA: identificador «UApp · Carrera de Derecho · Universidad Autónoma de Chile» en la cabecera y logo protocolar en el pie', doc.body.classList.contains('marca-ua') && /UApp\s*Carrera de Derecho\s*Universidad Autónoma de Chile/.test(T(doc.querySelector('.brand2 .ua-id'))) && /\/demo\/ua-protocolar\.png$/.test(doc.querySelector('footer .ua-pie-logo').src) && doc.querySelector('footer .ua-pie-logo').alt === 'Universidad Autónoma de Chile' && fs.existsSync(path.join(RAIZ, 'demo/ua-protocolar.png')));
+  const thAng = [...doc.querySelectorAll('.hortbl th.th-ang abbr')].map(a => a.textContent + '=' + a.title);
+  ok('  Horario: los días sin clases van angostos y con el nombre abreviado («Vie», «Sáb»), sin montarse', thAng.includes('Vie=Viernes') && thAng.includes('Sáb=Sábado') && [...doc.querySelectorAll('.hortbl th:not(.th-ang)')].some(t => T(t) === 'Lunes'));
+  ok('  Mi carrera: «Quitar año» va en su propia línea bajo el nivel en el computador', /@media \(min-width:700px\)\{\s*#malla \.lvl-h\{flex-wrap:wrap\}\s*#malla \.lvl-h \.yrbtn\{flex:1 0 100%/.test(leer('app/diseno-v2.css')) && !!doc.querySelector('#malla .lvl-h .yrbtn'));
   ok('  Es TECH aunque el navegador tenga guardada otra jornada', w.localStorage.getItem('jornada3_v1') === 'tech' && /TECH/.test(T(doc.getElementById('jornadaChip'))));
   ok('  los datos reales del navegador quedan intactos (ni se leen ni se escriben)', ls0.getItem('jornada3_v1') === 'diurno' && ls0.getItem('malla_derecho_v4') === '{"1":"ok"}' && ls0.length === 2);
   ok('  los datos de la prueba viven en la pestaña (sessionStorage) y se pueden recorrer como localStorage', !!w.sessionStorage.getItem('uapp_demo_datos') && w.localStorage.length > 5 && typeof w.localStorage.key(0) === 'string');

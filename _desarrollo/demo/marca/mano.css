@@ -1,0 +1,114 @@
+/* ── Letra: Montserrat para leer, Barlow Condensed Bold para titular ── */
+body.marca-ua{font-family:var(--ua-texto);color:var(--ink);background:var(--bg);letter-spacing:0}
+body.marca-ua .serif,body.marca-ua .h1,body.marca-ua .mh,body.marca-ua h1,body.marca-ua h2,body.marca-ua .i2-h1,body.marca-ua .fx-h,
+body.marca-ua .sem-h b,body.marca-ua .mtitle,body.marca-ua .fx-t,body.marca-ua .jov-title{
+  font-family:var(--ua-titulo)!important;font-weight:700!important;font-style:normal!important;letter-spacing:0!important}
+body.marca-ua .i2-h1{font-size:34px!important;line-height:1.05!important;color:var(--ink)!important}
+body.marca-ua .mh,body.marca-ua .h1{font-size:34px!important;line-height:1.05!important;color:var(--ink)!important;text-align:left}
+body.marca-ua button,body.marca-ua input,body.marca-ua select,body.marca-ua textarea{font-family:var(--ua-texto)}
+body.marca-ua .i2-saludo{font-weight:600;color:var(--muted);text-transform:none}
+
+/* ── Formas: cajas rectas, como los bloques del isologo y las señaléticas ── */
+body.marca-ua .mcard,body.marca-ua .fx-card,body.marca-ua #semanaBox,body.marca-ua .i2-fallo,body.marca-ua .es-repaso,
+body.marca-ua .card,body.marca-ua .es-card,body.marca-ua .es-form,body.marca-ua .es-rank{
+  border-radius:6px!important;box-shadow:none!important;border:1px solid var(--cb)!important;background:var(--card)!important}
+body.marca-ua .mcard{border-left:4px solid var(--ua-gris)!important}
+body.marca-ua .mcard.m-importante,body.marca-ua .mcard[data-nivel="importante"]{border-left-color:var(--ua-rojo)!important}
+
+/* ── Cabecera: blanca, con el identificador de la app al estilo de los identificadores internos ── */
+body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none}
+body.marca-ua .brand2 svg{display:none!important}
+body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--ua-rojo);padding:1px 0 1px 9px;line-height:1;text-align:left}
+body.marca-ua .ua-id b{font-family:var(--ua-titulo);font-weight:700;font-size:30px;color:var(--ua-gris);letter-spacing:.005em;line-height:.95}
+body.marca-ua .ua-id span{font-family:var(--ua-texto);font-weight:800;font-size:8.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--ua-rojo);margin-top:3px;white-space:nowrap}
+body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9px;color:var(--ua-gris);margin-top:2px;white-space:nowrap}
+body.marca-ua .brand2{background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
+
+/* pestañas: en el computador, texto con una barra roja debajo; en el teléfono, ícono rojo con una barra arriba */
+body.marca-ua .brandbar .tabbar .tab{font-family:var(--ua-texto);font-weight:600!important;color:var(--ua-gris)}
+body.marca-ua .brandbar .tabbar .tab.active{color:var(--ua-rojo)!important;font-weight:800!important}
+body.marca-ua .brandbar .tabbar .tab.active .ti{background:none!important;color:var(--ua-rojo)!important;animation:none!important}
+@media (max-width:899px){
+  body.marca-ua .brandbar .tabbar{background:#fff!important;border-top:1px solid var(--cb)!important;box-shadow:0 -1px 0 rgba(0,0,0,.02)!important;border-radius:0!important}
+  body.marca-ua .brandbar .tabbar .tab{position:relative}
+  body.marca-ua .brandbar .tabbar .tab.active::before{content:"";position:absolute;top:-8px;left:22%;right:22%;height:3px;background:var(--ua-rojo)}
+}
+@media (min-width:900px){
+  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:64px!important;border-bottom:3px solid transparent!important}
+  body.marca-ua .brandbar .tabbar .tab.active{background:none!important;border-bottom-color:var(--ua-rojo)!important}
+  body.marca-ua .brandbar{padding-top:0!important;padding-bottom:0!important}
+}
+body.marca-ua .jchip{border-radius:4px!important;background:#fff!important;border:1px solid var(--cb2)!important;color:var(--ua-gris)!important;font-family:var(--ua-texto);font-weight:800}
+
+/* ── Inicio: la clase del día como una señalética (fondo rojo, texto blanco) ── */
+body.marca-ua .i2-noche{background:var(--ua-rojo)!important;border-radius:6px!important;box-shadow:none!important}
+body.marca-ua .i2-noche h2{font-family:var(--ua-titulo)!important;font-size:28px!important;line-height:1.05!important}
+body.marca-ua .i2-noche .i2-chips span{border-radius:3px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-weight:600}
+body.marca-ua .i2-noche .i2-chips .i2-encurso{background:#fff!important;color:var(--ua-rojo)!important;font-weight:800}
+body.marca-ua .i2-noche .i2-rail{border-radius:0!important;background:rgba(255,255,255,.25)!important}
+body.marca-ua .i2-noche .i2-rail i{border-radius:0!important;background:#fff!important}
+body.marca-ua .i2-btn{border-radius:4px!important;background:#fff!important;color:var(--ua-rojo)!important;font-weight:800!important;box-shadow:none!important}
+
+/* etiquetas de los avisos: rojo para lo importante, gris para el resto (sin azul ni amarillo) */
+body.marca-ua .mtag{border-radius:2px!important;background:#EFEFEF!important;color:var(--ua-gris)!important;font-weight:800!important}
+body.marca-ua .mcount{color:var(--muted)!important;font-weight:700!important}
+
+/* títulos de bloque con la barra roja de los identificadores */
+body.marca-ua .sem-h b,body.marca-ua .fx-h{border-left:4px solid var(--ua-rojo);padding-left:8px;font-size:24px!important;line-height:1!important}
+body.marca-ua .sem-dia{color:var(--ua-rojo)!important;font-weight:800!important}
+
+/* botones */
+body.marca-ua .mSwBtn,body.marca-ua .pusar-btn,body.marca-ua .calcn,body.marca-ua .es-btn,body.marca-ua .cta{border-radius:4px!important}
+body.marca-ua .pusar-btn,body.marca-ua .calcn{background:var(--ua-rojo)!important;color:#fff!important}
+
+/* Dona */
+body.marca-ua #chatFab{background:var(--ua-rojo)!important;box-shadow:0 8px 18px -10px rgba(61,57,53,.55)!important;font-family:var(--ua-texto)}
+body.marca-ua .chathead{background:var(--ua-rojo)!important;border-radius:0!important}
+body.marca-ua .chatpanel{border-radius:8px!important}
+
+/* ── Pie: logo protocolar con su área de reserva, línea gris oscura como el pie de los correos ── */
+body.marca-ua footer{border-top:3px solid var(--ua-gris);background:#fff!important}
+body.marca-ua .ua-pie-logo{display:block;width:150px;height:auto;margin:6px auto 14px;padding:12px}
+body.marca-ua footer .fn{font-family:var(--ua-titulo)!important;color:var(--ua-gris)!important}
+
+/* ── Bienvenida ── */
+body.marca-ua #jornadaOverlay.jov,body.marca-ua .jov{background:#fff!important}
+body.marca-ua .jov-title{font-size:34px!important;line-height:1.02!important}
+body.marca-ua .jov-circulo{background:#F2F2F2!important}
+body.marca-ua .ua-jov-logo{display:block;width:132px;height:auto;margin:0 auto 6px;padding:10px}
+body.marca-ua .jov-opt{border-radius:6px!important}
+
+/* pestañas de año y selectores: rectángulos, como los bloques de la marca */
+body.marca-ua .ynav button{border-radius:4px!important}
+body.marca-ua .seg2{border-radius:6px!important;background:#E9E9E9!important}
+body.marca-ua .seg2-b{border-radius:4px!important}
+body.marca-ua .seg2-b.on{box-shadow:none!important;color:var(--ua-rojo)!important;font-weight:800!important}
+@media (min-width:900px){
+  body.marca-ua .brand2{margin-right:26px!important}
+  body.marca-ua .ua-id{padding-left:11px}
+  body.marca-ua .ua-id b{font-size:36px}
+  body.marca-ua .ua-id i{font-size:11px;margin-top:3px}
+  body.marca-ua .ua-id span{font-size:10px;margin-top:3px}
+}
+
+/* ── Franja de la versión de prueba, bienvenida y recorrido guiado ── */
+body.marca-ua .dg-franja{background:var(--ua-gris);font-family:var(--ua-texto);box-shadow:0 2px 0 var(--ua-rojo)}
+body.marca-ua .dg-sello small,body.marca-ua .dg-ctrl label{color:var(--ua-gris-claro)}
+body.marca-ua .dg-ctrl select{background:#fff;color:var(--ua-gris);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-btn{background:var(--ua-rojo);border-color:var(--ua-rojo);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-btn.dg-sec{background:transparent;border-color:rgba(255,255,255,.5)}
+body.marca-ua .dg-franja .dg-btn:focus-visible,body.marca-ua .dg-franja select:focus-visible{outline-color:#fff}
+body.marca-ua .dg-velo.dg-oscuro{background:rgba(30,28,27,.55)}
+body.marca-ua .dg-luz{border-radius:8px;box-shadow:0 0 0 4px var(--ua-rojo),0 0 0 9999px rgba(30,28,27,.58)}
+body.marca-ua .dg-globo,body.marca-ua .dg-tarjeta{background:#fff;color:var(--ua-gris);border-radius:8px;border-top:4px solid var(--ua-rojo);font-family:var(--ua-texto)}
+body.marca-ua .dg-ceja{color:var(--ua-rojo)}
+body.marca-ua .dg-globo h2,body.marca-ua .dg-tarjeta h2{font-family:var(--ua-titulo);font-weight:700;letter-spacing:0;line-height:1.05;color:var(--ua-gris)}
+body.marca-ua .dg-globo h2{font-size:25px}
+body.marca-ua .dg-tarjeta h2{font-size:32px}
+body.marca-ua .dg-globo p,body.marca-ua .dg-tarjeta p{color:var(--ua-gris)}
+body.marca-ua .dg-nota,body.marca-ua .dg-cuenta{color:#6B6763!important}
+body.marca-ua .dg-acciones button{border-color:var(--ua-rojo);border-radius:4px;font-family:var(--ua-texto)}
+body.marca-ua .dg-prim{background:var(--ua-rojo);color:#fff}
+body.marca-ua .dg-seg{background:#fff;color:var(--ua-rojo)}
+body.marca-ua .dg-salir{color:#6B6763}
+body.marca-ua .dg-globo button:focus-visible,body.marca-ua .dg-tarjeta button:focus-visible{outline-color:var(--ua-gris)}
