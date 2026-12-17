@@ -24,6 +24,11 @@
 </div>
 <script>
 (function(){
+  /* disponible solo hasta las 14:00 del 17 de diciembre de 2026 (hora de Chile) */
+  if(Date.now()>=Date.parse("2026-12-17T14:00:00-03:00")){
+    document.body.innerHTML='<p style="color:#FAF7F5;font-size:22px;text-align:center;margin-top:40vh">Esta presentación ya no está disponible. <a href="/" style="color:#F1D9D9">Ir a UApp</a></p>';
+    return;
+  }
   var N=9, i=1, img=document.getElementById("lam"), num=document.getElementById("num"), barra=document.getElementById("barra"), t=null;
   for(var k=2;k<=N;k++){ var pre=new Image(); pre.src="lamina-"+k+".jpg"; }
   function ir(n){ i=Math.max(1,Math.min(N,n)); img.src="lamina-"+i+".jpg"; img.alt="Lámina "+i+" de "+N; num.textContent=i+" / "+N; }
