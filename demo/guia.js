@@ -29,25 +29,33 @@
   /* ── Franja ── */
   function franja() {
     var f = el("div", "dg-franja"); f.setAttribute("role", "region"); f.setAttribute("aria-label", "Versión de prueba");
-    var ops = Object.keys(D.momentos).map(function (k) { return '<option value="' + k + '"' + (k === D.momento ? " selected" : "") + ">" + esc(D.momentos[k].nombre) + "</option>"; }).join("");
-    f.innerHTML = '<span class="dg-sello">🧪 Versión de prueba <small>· datos ficticios, nada se guarda ni se envía</small></span>' +
-      '<span class="dg-ctrl"><label for="dgMomento">Momento</label><select id="dgMomento" data-dg="momento">' + ops + '</select>' +
-      '<button type="button" class="dg-btn" id="dgRecorrido">Recorrido guiado</button>' +
-      '<a class="dg-btn dg-sec" href="/">Salir</a></span>';
+    function ops(lista, actual, nombre) { return Object.keys(lista || {}).map(function (k) { return '<option value="' + k + '"' + (k === actual ? " selected" : "") + ">" + esc(nombre(lista[k])) + "</option>"; }).join(""); }
+    var otraSede = D.sede && D.sede !== "temuco";
+    f.innerHTML = '<span class="dg-sello">🧪 Versión de prueba <small>· datos ficticios' + (otraSede ? ' (los de Temuco)' : '') + ', nada se guarda ni se envía</small></span>' +
+      '<span class="dg-ctrl"><span class="dg-sel">' +
+      '<label for="dgSede">Sede</label><select id="dgSede">' + ops(D.sedes, D.sede, function (x) { return x; }) + '</select>' +
+      '<label for="dgJornada">Jornada</label><select id="dgJornada">' + ops(D.jornadas, D.jornada, function (x) { return window.innerWidth <= 640 ? x.replace("Vespertino ", "Vesp. ") : x; }) + '</select>' +
+      '<label for="dgMomento">Momento</label><select id="dgMomento" data-dg="momento">' + ops(D.momentos, D.momento, function (x) { return x.nombre; }) + '</select>' +
+      '</span><span class="dg-acc"><button type="button" class="dg-btn" id="dgRecorrido">Recorrido guiado</button>' +
+      '<a class="dg-btn dg-sec" href="/">Salir</a></span></span>';
     document.body.appendChild(f);
     function medir() { document.documentElement.style.setProperty("--dg-alto", f.offsetHeight + "px"); }
     medir(); window.addEventListener("resize", medir);
     f.querySelector("#dgMomento").onchange = function () { D.cambiar && D.cambiar(this.value); };
+    f.querySelector("#dgSede").onchange = function () { D.cambiarSede && D.cambiarSede(this.value); };
+    f.querySelector("#dgJornada").onchange = function () { D.cambiarJornada && D.cambiarJornada(this.value); };
     f.querySelector("#dgRecorrido").onclick = function () { empezar(0); };
   }
 
   /* ── Bienvenida ── */
   function bienvenida() {
-    var velo = el("div", "dg-velo dg-oscuro"), t = el("div", "dg-tarjeta"), mo = D.momentos[D.momento] || {};
+    var velo = el("div", "dg-velo dg-oscuro"), t = el("div", "dg-tarjeta"), mo = D.actual || {};
+    var sedeTxt = (D.sedes && D.sedes[D.sede]) || "Temuco", jorTxt = (D.jornadas && D.jornadas[D.jornada]) || "";
     t.setAttribute("role", "dialog"); t.setAttribute("aria-modal", "true"); t.setAttribute("aria-labelledby", "dgBvTit");
     t.innerHTML = '<p class="dg-ceja">Versión de prueba de UApp</p><h2 id="dgBvTit">Así ve UApp un estudiante de Derecho</h2>' +
       '<p>Esta es la app real, con datos ficticios. Puede tocar y probar todo; nada se guarda ni se envía.</p>' +
-      '<p class="dg-nota"><b>' + esc(mo.nombre || "") + ':</b> ' + esc(mo.desc || "") + ' Puede cambiar el momento del año en la franja de arriba.</p>' +
+      '<p class="dg-nota"><b>Sede ' + esc(sedeTxt) + ' · ' + esc(jorTxt) + '.</b> ' + (D.sede && D.sede !== "temuco" ? 'Mientras se cargan los datos de cada sede, la prueba muestra los de Temuco. ' : '') +
+      '<b>' + esc(mo.nombre || "") + ':</b> ' + esc(mo.desc || "") + ' Puede cambiar la sede, la jornada y el momento del año en la franja de arriba.</p>' +
       '<div class="dg-acciones"><span></span><div class="dg-grupo"><button type="button" class="dg-seg" data-a="explorar">Explorar por mi cuenta</button>' +
       '<button type="button" class="dg-prim" data-a="recorrido">Empezar el recorrido</button></div></div>';
     function cerrar() { velo.remove(); t.remove(); try { ss.setItem("uapp_demo_bienvenida", "1"); } catch (e) {} }
@@ -76,12 +84,13 @@
   }
   function porMomento(o) { return o[MO] || o.otro; }
   function abrirPlan() { irTab("hor"); setTimeout(function () { var pl = document.getElementById("plan"); if (!pl || pl.style.display === "none") tocar("#toPlan"); }, 150); }
+  var PER = D.jornada === "diurno" ? "semestre" : "trimestre";
   var PASOS = [
-    { ir: function () { irTab("mural"); }, obj: "#inicioBox", ceja: "Inicio", tit: porMomento({ toma: "Antes de empezar el trimestre", examenes: "Terminaron las clases", vacaciones: "Vacaciones", otro: "Tu día" }),
+    { ir: function () { irTab("mural"); }, obj: "#inicioBox", ceja: "Inicio", tit: porMomento({ toma: "Antes de empezar el " + PER, examenes: "Terminaron las clases", vacaciones: "Vacaciones", otro: "Tu día" }),
       txt: porMomento({
-        toma: "Al abrir la app, el estudiante ve su día. Como aún no marca los ramos del trimestre, la app le pide hacerlo; desde ahí le mostrará cada clase con sala, hora y cuánto falta.",
+        toma: "Al abrir la app, el estudiante ve su día. Como aún no marca los ramos del " + PER + ", la app le pide hacerlo; desde ahí le mostrará cada clase con sala, hora y cuánto falta.",
         examenes: "La portada cambia sola con el calendario: terminadas las clases, muestra cuándo son los exámenes y lleva a las fechas de cada ramo.",
-        vacaciones: "Terminado el trimestre, la app lo despide y lo invita a repasar en Iuris Lab.",
+        vacaciones: "Terminado el " + PER + ", la app lo despide y lo invita a repasar en Iuris Lab.",
         otro: "Al abrir la app, el estudiante ve lo que tiene hoy: su clase, con sala, hora y cuánto lleva. Cambia sola según la hora y el período; pruebe otro momento del año en la franja." }) },
     { no: ["toma", "vacaciones"], ir: function () { irTab("mural"); }, obj: "#semanaBox", ceja: "Inicio", tit: "Esta semana",
       txt: "Las evaluaciones de los próximos siete días, solo de los ramos que el estudiante inscribió." },
@@ -92,7 +101,7 @@
     { ir: function () { irTab("mural"); }, obj: "#falloBox", ceja: "Inicio", tit: "Fallo de la semana",
       txt: "Cada semana, un fallo reciente comentado para estudiar: qué pasó, qué resolvió la Corte y por qué importa para los ramos." },
     { solo: ["toma"], ir: abrirPlan, obj: "#planOut", ceja: "Toma de carga", tit: "Planificador de carga",
-      txt: "Es la semana de inscripción. El Planificador cruza lo que el estudiante aprobó con la oferta del trimestre y le propone qué tomar: sin choques de horario, respetando prerrequisitos y los topes de créditos y niveles." },
+      txt: "Es la semana de inscripción. El Planificador cruza lo que el estudiante aprobó con la oferta del " + PER + " y le propone qué tomar: sin choques de horario, respetando prerrequisitos y los topes de créditos y niveles." },
     { solo: ["toma"], ir: abrirPlan, obj: "#usarProp", ceja: "Toma de carga", tit: "Usar la propuesta",
       txt: "Con un toque, la propuesta queda marcada en su horario. También puede elegir otra sección de cada ramo, si le acomoda más." },
     { ir: function () {
@@ -119,8 +128,8 @@
       txt: "Está en todas las pantallas y responde dudas de la carrera con los reglamentos de la UA." },
     { dona: true, ir: function () { irTab("mural"); preguntarDona("¿Puedo congelar la carrera?"); }, espera: 2600, obj: "#chatPanel", ceja: "Dona", tit: "Una pregunta de ejemplo",
       txt: "Responde en lenguaje simple y muestra los artículos que usó; al tocar uno, se lee el texto del reglamento. En esta prueba responde preguntas de ejemplo; después puede escribirle otras." },
-    { ir: function () { irTab("mural"); }, obj: "#dgMomento", ceja: "Para terminar", tit: "Otro momento del año",
-      txt: "Cambie aquí el momento para ver la app en la toma de carga, en un día de clases, en la semana de exámenes o en vacaciones. Puede volver a empezar el recorrido cuando quiera." }
+    { ir: function () { irTab("mural"); }, obj: ".dg-sel", ceja: "Para terminar", tit: "Sede, jornada y momento del año",
+      txt: "Aquí puede elegir la sede (Providencia, El Llano, Talca o Temuco), la jornada (Diurno o Vespertino TECH) y el momento del año. Mientras se cargan los datos de cada sede, todas muestran los de Temuco. Puede volver a empezar el recorrido cuando quiera." }
   ].filter(function (p) { return (!p.solo || p.solo.indexOf(MO) >= 0) && (!p.no || p.no.indexOf(MO) < 0); });
   var actual = -1, capa = null, reloj = null;
   function techo() {
@@ -211,9 +220,28 @@
     }).observe(msgs, { childList: true, subtree: true });
   }
 
+  /* La sede y la jornada se cambian en la franja: el botón de jornada de la app muestra «Sede · jornada» y explica eso */
+  function chipSede() {
+    var c = document.getElementById("jornadaChip"); if (!c) return;
+    var t = ((D.sedes && D.sedes[D.sede]) || "Temuco") + " · " + ({ diurno: "Diurno", tech: "TECH" }[D.jornada] || "TECH");
+    if (c.textContent !== t) c.textContent = t;
+  }
+  function vigilarJornada() {
+    chipSede();
+    var c = document.getElementById("jornadaChip");
+    if (c && window.MutationObserver) new MutationObserver(chipSede).observe(c, { childList: true, characterData: true, subtree: true });
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("#jornadaChip, #prefJornada, #jornadaChange") : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      window.__demoAviso("Sede y jornada", "En la versión de prueba, la sede (Providencia, El Llano, Talca o Temuco) y la jornada (Diurno o Vespertino TECH) se eligen en la franja de arriba.");
+    }, true);
+  }
+
   function iniciar() {
     franja();
     vigilarDona();
+    vigilarJornada();
     var vista = null; try { vista = ss.getItem("uapp_demo_bienvenida"); } catch (e) {}
     if (!vista) setTimeout(bienvenida, 600);
   }

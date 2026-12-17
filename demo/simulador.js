@@ -12,17 +12,32 @@
 (function () {
   "use strict";
   var R = Date;
+  /* Sede y jornada: por ahora todas las sedes muestran los datos de Temuco; en todas se ofrecen Diurno y TECH */
+  var SEDES = { providencia: "Providencia", elllano: "El Llano", talca: "Talca", temuco: "Temuco" };
+  var JORNADAS = { diurno: "Diurno", tech: "Vespertino TECH" };
+  /* Cada momento tiene su fecha y hora según la jornada (la clase de la tarde en TECH, de la mañana en Diurno) */
   var MOMENTOS = {
-    toma:       { nombre: "Toma de carga",      f: [2026, 8, 8, 18, 25], desc: "Martes 8 de septiembre, 18:25: semana de modificación de inscripción. Todavía no marca sus ramos." },
-    clases:     { nombre: "Día de clases",      f: [2026, 9, 20, 19, 40], desc: "Martes 20 de octubre, 19:40: está en clase y mañana tiene su primera prueba de Derecho Mercantil." },
-    examenes:   { nombre: "Semana de exámenes", f: [2026, 11, 7, 10, 0], desc: "Lunes 7 de diciembre: terminaron las clases y vienen los exámenes." },
-    vacaciones: { nombre: "Vacaciones",         f: [2026, 11, 21, 11, 0], desc: "Lunes 21 de diciembre: terminó el trimestre." }
+    toma: { nombre: "Toma de carga",
+      tech:   { f: [2026, 8, 8, 18, 25], desc: "Martes 8 de septiembre, 18:25: semana de modificación de inscripción. Todavía no marca sus ramos." },
+      diurno: { f: [2026, 7, 6, 10, 0],  desc: "Jueves 6 de agosto, antes de que empiecen las clases del semestre. Todavía no marca sus ramos." } },
+    clases: { nombre: "Día de clases",
+      tech:   { f: [2026, 9, 20, 19, 40], desc: "Martes 20 de octubre, 19:40: está en clase y mañana tiene su primera prueba de Derecho Mercantil." },
+      diurno: { f: [2026, 9, 20, 10, 40], desc: "Martes 20 de octubre, 10:40: está en clase de Teoría de la Reacción Penal." } },
+    examenes: { nombre: "Semana de exámenes",
+      tech:   { f: [2026, 11, 7, 10, 0], desc: "Lunes 7 de diciembre: terminaron las clases y vienen los exámenes." },
+      diurno: { f: [2026, 11, 7, 10, 0], desc: "Lunes 7 de diciembre: semana de exámenes del semestre." } },
+    vacaciones: { nombre: "Vacaciones",
+      tech:   { f: [2026, 11, 21, 11, 0], desc: "Lunes 21 de diciembre: terminó el trimestre." },
+      diurno: { f: [2026, 11, 21, 11, 0], desc: "Lunes 21 de diciembre: terminó el semestre." } }
   };
-  var CLAVE_M = "uapp_demo_momento", CLAVE_LS = "uapp_demo_datos";
+  var CLAVE_M = "uapp_demo_momento", CLAVE_S = "uapp_demo_sede", CLAVE_J = "uapp_demo_jornada", CLAVE_LS = "uapp_demo_datos";
   var ss = window.sessionStorage;
-  var m = null; try { m = ss.getItem(CLAVE_M); } catch (e) {}
+  function leerSS(k) { try { return ss.getItem(k); } catch (e) { return null; } }
+  var m = leerSS(CLAVE_M), sede = leerSS(CLAVE_S), jor = leerSS(CLAVE_J);
   if (!MOMENTOS[m]) m = "clases";
-  var M = MOMENTOS[m];
+  if (!SEDES[sede]) sede = "temuco";
+  if (!JORNADAS[jor]) jor = "tech";
+  var M = { nombre: MOMENTOS[m].nombre, f: MOMENTOS[m][jor].f, desc: MOMENTOS[m][jor].desc };
 
   /* ── 1. Reloj ── */
   var base = new R(M.f[0], M.f[1], M.f[2], M.f[3], M.f[4]).getTime(), real0 = R.now();
@@ -42,15 +57,25 @@
   function dia(d) { var x = new R(base); x.setDate(x.getDate() + (d || 0)); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
   function instante(d, h) { var x = new R(base); x.setDate(x.getDate() + (d || 0)); x.setHours(h || 9, 0, 0, 0); return x.toISOString(); }
 
-  /* ── 2. Datos de la persona de prueba: estudiante de 3er año, jornada TECH, sección 1 del nivel 9 ── */
+  /* ── 2. Datos de la persona de prueba ──
+     TECH: 3er año, sección 1 del nivel 9 (aprobó los niveles 1 a 8).
+     Diurno: 2º año, semestre 4, sección 1 (aprobó los semestres 1 a 3 de la malla semestral, Res. 165/2022). */
+  var DIURNO_APROBADOS = [1, 2, 3, 4, 6, 10, 5, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 20];
+  var DIURNO_SEMESTRE4 = [17, 19, 21, 22, 23, 24];
   function semilla() {
-    var s = {};
-    s["jornada3_v1"] = "tech";
+    var s = {}, malla = {}, ins = {};
+    s["jornada3_v1"] = jor;
     s["malla_sel_v1"] = "ajustada";
-    var malla = {};
-    for (var id = 1; id <= 31; id++) malla[id] = "ok";   /* aprobados los niveles 1 a 8 */
-    s["malla_derecho_v4"] = JSON.stringify(malla);
-    if (m !== "toma") s["insc_sec_v1_2026-T3"] = JSON.stringify({ "32": "n9s1", "33": "n9s1", "34": "n9s1", "35": "n9s1" });
+    if (jor === "diurno") {
+      DIURNO_APROBADOS.forEach(function (id) { malla[id] = "ok"; });
+      s["malla_sem_diurno_v1"] = JSON.stringify(malla);
+      DIURNO_SEMESTRE4.forEach(function (id) { ins[id] = "aj_n4_sec1"; });
+      if (m !== "toma") s["insc_sec_diurno_v1_2026-S2"] = JSON.stringify(ins);
+    } else {
+      for (var id = 1; id <= 31; id++) malla[id] = "ok";
+      s["malla_derecho_v4"] = JSON.stringify(malla);
+      if (m !== "toma") s["insc_sec_v1_2026-T3"] = JSON.stringify({ "32": "n9s1", "33": "n9s1", "34": "n9s1", "35": "n9s1" });
+    }
     s["lab_yo_v1"] = "d3m0d3m0-0000-4000-8000-000000000001";
     s["lab_apodo_v1"] = "Themis";
     s["dona_tel_v1"] = "d3m0d3m0-0000-4000-8000-000000000002";
@@ -222,9 +247,13 @@
     if (a && esFormulario(a.href)) { e.preventDefault(); e.stopPropagation(); avisarFormulario(); }
   }, true);
 
+  function cambiarA(clave, valor, lista) { if (!lista[valor]) return; try { ss.setItem(clave, valor); ss.removeItem(CLAVE_LS); } catch (e) {} location.reload(); }
   window.__DEMO = {
-    momento: m, momentos: MOMENTOS,
-    cambiar: function (n) { if (!MOMENTOS[n]) return; try { ss.setItem(CLAVE_M, n); ss.removeItem(CLAVE_LS); } catch (e) {} location.reload(); },
+    momento: m, momentos: MOMENTOS, actual: M,
+    sede: sede, sedes: SEDES, jornada: jor, jornadas: JORNADAS,
+    cambiar: function (n) { cambiarA(CLAVE_M, n, MOMENTOS); },
+    cambiarSede: function (n) { cambiarA(CLAVE_S, n, SEDES); },
+    cambiarJornada: function (n) { cambiarA(CLAVE_J, n, JORNADAS); },
     reiniciar: function () { try { ss.removeItem(CLAVE_LS); } catch (e) {} location.reload(); }
   };
 })();

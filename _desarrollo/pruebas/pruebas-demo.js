@@ -31,11 +31,13 @@ function pagina() {
   return h;
 }
 const HTML = pagina();
-async function abrir(momento, real) {
+async function abrir(momento, real, extra) {
   const red = [], abiertas = [];
   let ls0 = null;
   const d = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://miuapp.cl/demo/', beforeParse(w) {
     if (momento) w.sessionStorage.setItem('uapp_demo_momento', momento);
+    if (extra && extra.sede) w.sessionStorage.setItem('uapp_demo_sede', extra.sede);
+    if (extra && extra.jornada) w.sessionStorage.setItem('uapp_demo_jornada', extra.jornada);
     w.sessionStorage.setItem('uapp_demo_bienvenida', '1');
     ls0 = w.localStorage; Object.entries(real || {}).forEach(([k, v]) => ls0.setItem(k, v));
     w.Response = Response;
@@ -111,6 +113,29 @@ async function abrir(momento, real) {
   ok('  aquí el fallo del 27 de noviembre sí muestra su fecha', /27 de noviembre de 2026/.test(T(doc.getElementById('falloBox'))));
   ({ w, doc } = await abrir('vacaciones'));
   ok('Vacaciones: «¡Felices vacaciones!» y la invitación a Iuris Lab', /¡Felices vacaciones!/.test(T(doc.getElementById('inicioBox'))) && /Iuris Lab/.test(T(doc.getElementById('inicioBox'))));
+  /* ═══ Sede y jornada (v2.14): cuatro sedes, Diurno y TECH; todas con los datos de Temuco ═══ */
+  ({ w, doc } = await abrir('clases'));
+  const sedes = [...doc.querySelectorAll('#dgSede option')].map(o => o.textContent), jors = [...doc.querySelectorAll('#dgJornada option')].map(o => o.value);
+  ok('Franja: sede (Providencia, El Llano, Talca, Temuco; parte en Temuco) y jornada (Diurno y TECH; parte en TECH)',
+    sedes.join() === 'Providencia,El Llano,Talca,Temuco' && doc.getElementById('dgSede').value === 'temuco' && jors.join() === 'diurno,tech' && doc.getElementById('dgJornada').value === 'tech');
+  ok('  el botón de jornada de la app dice «Temuco · TECH»', T(doc.getElementById('jornadaChip')) === 'Temuco · TECH');
+  doc.getElementById('jornadaChip').click(); await sleep(100);
+  ok('  y no abre el selector de la app: explica que se cambian en la franja', /se eligen en la franja de arriba/.test(T(doc.querySelector('.dg-tarjeta'))) && w.getComputedStyle(doc.getElementById('jornadaOverlay')).display === 'none');
+  ({ w, doc } = await abrir('clases', null, { sede: 'providencia', jornada: 'diurno' }));
+  const ins = JSON.parse(w.localStorage.getItem('insc_sec_diurno_v1_2026-S2') || '{}'), mal = JSON.parse(w.localStorage.getItem('malla_sem_diurno_v1') || '{}');
+  const SEM = Function('return ' + /var SEM_OF=(\{[^}]*\})/.exec(leer('app/jornadas.js'))[1])();
+  ok('Diurno: 2º año, aprobados los semestres 1 a 3 y en el semestre 4, sección 1 (según la malla semestral)',
+    w.localStorage.getItem('jornada3_v1') === 'diurno' && Object.keys(mal).length === Object.keys(SEM).filter(k => SEM[k] <= 3).length && Object.keys(mal).every(k => SEM[k] <= 3) &&
+    Object.keys(ins).length === Object.keys(SEM).filter(k => SEM[k] === 4).length && Object.keys(ins).every(k => SEM[k] === 4 && ins[k] === 'aj_n4_sec1'));
+  ok('  martes 20 de octubre, 10:40: está en clase de Teoría de la Reacción Penal', new w.Date().getHours() === 10 && /Teoría de la Reacción Penal/.test(T(doc.getElementById('inicioBox'))));
+  ok('  Providencia muestra los datos de Temuco y lo dice', T(doc.getElementById('jornadaChip')) === 'Providencia · Diurno' && /los de Temuco/.test(T(doc.querySelector('.dg-sello'))));
+  ({ w, doc } = await abrir('toma', null, { sede: 'talca', jornada: 'diurno' }));
+  doc.querySelector('.tab[data-tab="hor"]').click(); await sleep(150); doc.getElementById('toPlan').click(); await sleep(300);
+  const up = doc.getElementById('usarProp'); if (up) up.click(); await sleep(300);
+  ok('Diurno en la toma de carga: el Planificador propone los 6 ramos del semestre 4 y los marca', !!up && Object.keys(JSON.parse(w.localStorage.getItem('insc_sec_diurno_v1_2026-S2') || '{}')).length === 6);
+  ok('  recorrido en semestre, no en trimestre', w.__demoRecorrido.pasos === 16 && /PER = D\.jornada === "diurno" \? "semestre"/.test(leer('demo/guia.js')));
+  ({ w, doc } = await abrir('otro-momento', null, { sede: 'otra', jornada: 'vregular' }));
+  ok('Una sede o jornada desconocida vuelve a Temuco y TECH', w.__DEMO.sede === 'temuco' && w.__DEMO.jornada === 'tech');
   ({ w, doc } = await abrir('otro-momento'));
   ok('Un momento desconocido vuelve al día de clases', w.__DEMO.momento === 'clases');
 } catch (e) { R.push('❌ ERR ' + (e && e.stack || e)); }
