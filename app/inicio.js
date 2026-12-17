@@ -166,7 +166,7 @@
     return {ok:ok,total:C.length,niveles:niveles,nivel:nivel,pct:Math.round(ok/C.length*100),
             segs:'<span class="i2-seg" style="grid-template-columns:repeat('+niveles+',minmax(0,1fr))" aria-hidden="true">'+segs+'</span>'};
   }
-  /* Inicio: tarjeta compacta al final · Avance: resumen arriba de la malla */
+  /* Inicio: tarjeta compacta al final · Avance: la pila de avance, debajo de la malla */
   function pintarAvance(){
     var d=datosAvance(), mini=document.getElementById("avanceMini"), top=document.getElementById("avanceTop");
     if(mini){
@@ -179,10 +179,12 @@
       enlazar(mini);
     }
     if(top){
+      /* v2.13.5 · debajo de la malla: una pila que se llena a medida que avanzas */
       var faltan=d?d.total-d.ok:0;
-      top.innerHTML=(d&&d.ok)?'<section class="av-res" aria-label="Resumen de tu avance"><div class="av-num"><b>'+d.pct+'\u00a0%</b> <span>de tu carrera aprobada</span></div>'+
-        '<span class="av-barra" role="img" aria-label="'+d.pct+' por ciento aprobado"><i style="width:'+d.pct+'%"></i></span>'+
-        '<p class="av-det">'+d.ok+' de '+d.total+' asignaturas'+(faltan?', te faltan '+faltan:'. ¡Completaste la carrera!')+'</p></section>':"";
+      top.innerHTML=(d&&d.ok)?'<section class="av-res av-pila" aria-label="Tu avance en la carrera">'+
+        '<div class="av-pila-cab"><b>Tu avance en la carrera</b><span>'+d.ok+' de '+d.total+' asignaturas'+(faltan?', te faltan '+faltan:'. ¡Completaste la carrera!')+'</span></div>'+
+        '<div class="av-bat" role="img" aria-label="'+d.pct+' por ciento de la carrera aprobada"><span class="av-bat-cuerpo"><i style="width:'+d.pct+'%"></i></span>'+
+        '<span class="av-bat-polo"></span><b class="av-bat-pct">'+d.pct+'\u00a0%</b></div></section>':"";
     }
   }
 

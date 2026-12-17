@@ -321,6 +321,17 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 .av-barra i{display:block;height:100%;border-radius:999px;background:var(--wine-fondo);transform-origin:left center;animation:u2rail .8s cubic-bezier(.2,.7,.2,1) both}
 .av-det{margin:0;font-size:13px;color:var(--muted)}
 .i2-avc .av-barra{grid-column:1 / -1;height:6px}
+/* v2.13.5 · Avance: la pila de la carrera, debajo de la malla */
+.av-pila{margin:16px 0 8px;gap:12px}
+.av-pila-cab{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.av-pila-cab b{font-size:17px;font-weight:800;color:var(--ink)}
+.av-pila-cab span{font-size:13px;color:var(--muted)}
+.av-bat{display:flex;align-items:center;gap:0}
+.av-bat-cuerpo{position:relative;flex:1;height:40px;border:3px solid var(--ink);border-radius:12px;padding:3px;box-sizing:border-box;background:var(--card);overflow:hidden}
+.av-bat-cuerpo i{display:block;height:100%;border-radius:7px;background:var(--wine-fondo);transform-origin:left center;animation:u2rail 1s cubic-bezier(.2,.7,.2,1) both}
+.av-bat-cuerpo::after{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),var(--card) calc(10% - 3px) 10%);pointer-events:none}
+.av-bat-polo{width:7px;height:16px;border-radius:0 4px 4px 0;background:var(--ink);margin-right:12px}
+.av-bat-pct{font-size:22px;font-weight:900;color:var(--ink);min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
 
 /* Interruptor «Ver requisitos» */
 .mv-tools{display:flex;align-items:center;gap:10px;margin:4px 0 8px}

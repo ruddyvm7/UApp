@@ -77,7 +77,7 @@ async function inicio(url,fecha,ls){ const d=abrir(url,fecha,ls); await sleep(11
   const P2=w.__mallaSnap(), M2=P2[P2.cur]; M2.C.filter(c=>c.t<=8).forEach(c=>{M2.S[c.id]="ok";}); if(P2.guardar)P2.guardar();
   doc.getElementById('malla').click(); await sleep(200);
   const antes=T(doc.getElementById('avanceTop')), n1=+(antes.match(/(\d+) de 55/)||[])[1];
-  ok('v2.2 · Avance muestra arriba el porcentaje aprobado', /\d+\s% de tu carrera aprobada/.test(antes) && /te faltan \d+/.test(antes));
+  ok('v2.13.5 · Avance muestra, debajo de la malla, la pila con el porcentaje aprobado', /Tu avance en la carrera/.test(antes) && /\d+\s%/.test(antes) && /te faltan \d+/.test(antes));
   const libre=doc.querySelector('#malla .tile.open'); if(libre) libre.click(); await sleep(250);
   const n2=+(T(doc.getElementById('avanceTop')).match(/(\d+) de 55/)||[])[1];
   ok('  y se actualiza al marcar un ramo ('+n1+' → '+n2+')', !!libre && n2===n1+1);
