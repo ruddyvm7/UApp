@@ -29,13 +29,14 @@ for (const f of css) {
 ok('Hojas de estilo: las ' + urls + ' rutas url(…) locales de ' + css.length + ' archivos llevan a un archivo que existe',
   urls > 0 && (rotasCss.length === 0 || (console.log('   rotas: ' + rotasCss.join(', ')), false)));
 
-for (const pagina of ['index.html', 'panel-admin.html', 'carga-2026/index.html']) {
+for (const pagina of ['index.html', 'panel-admin.html', 'carga-2026/index.html', 'demo/index.html']) {
   const h = fs.readFileSync(path.join(RAIZ, pagina), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   const rotas = []; let n = 0;
   for (const m of [...h.matchAll(/\s(?:src|href)="([^"]+)"/g), ...h.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)]) {
     if (!local(m[1]) || m[1].endsWith('/')) continue;
     n++;
-    const destino = path.posix.normalize(path.posix.join(path.posix.dirname(pagina), sinConsulta(m[1])));
+    /* la versión de prueba (demo/) carga los archivos de la app con rutas desde la raíz: /app/… */
+    const destino = m[1].startsWith('/') ? path.posix.normalize(sinConsulta(m[1]).slice(1)) : path.posix.normalize(path.posix.join(path.posix.dirname(pagina), sinConsulta(m[1])));
     if (!existe(destino)) rotas.push(m[1]);
   }
   ok(pagina + ': sus ' + n + ' archivos locales (src/href) existen', n > 0 && (rotas.length === 0 || (console.log('   rotas: ' + rotas.join(', ')), false)));

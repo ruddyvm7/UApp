@@ -1,0 +1,117 @@
+/* v2.13.6 · Versión de prueba (miuapp.cl/demo): la app real con datos ficticios, otro reloj y un recorrido guiado.
+   Revisa que esté al día con index.html, que no se conecte a la base ni lea o escriba los datos reales del navegador,
+   que cada momento del año muestre lo suyo, que Dona responda los ejemplos con el texto literal de los artículos y que
+   los formularios de la Carrera no se abran. El recorrido se mira en un navegador (jsdom no calcula posiciones). */
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { JSDOM } = require('jsdom');
+const R = []; const ok = (n, c) => R.push((c ? '✅' : '❌') + ' ' + n);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const RAIZ = path.join(__dirname, '..', '..');
+const leer = r => fs.readFileSync(path.join(RAIZ, r), 'utf8');
+const T = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+const ART = JSON.parse(leer('_desarrollo/dona-ia/articulos.json'));
+
+/* ── La página ── */
+let alDia = true; try { execFileSync('python3', [path.join(RAIZ, '_desarrollo/demo/armar-demo.py'), '--revisar'], { stdio: 'pipe' }); } catch (e) { alDia = false; }
+ok('demo/index.html está al día con index.html (armar-demo.py --revisar)', alDia);
+const idx = leer('index.html'), demo = leer('demo/index.html');
+const csp = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(demo) || [])[1] || '';
+ok('La política de contenidos no deja conectarse a la base (connect-src \'self\')', /(?:^|;)\s*connect-src 'self';/.test(csp) && !/supabase/.test(csp));
+ok('Sin supabase-js, sin manifiesto (no se instala) y sin indexar', !/@supabase\//.test(demo) && !/rel="manifest"/.test(demo) && /<meta name="robots" content="noindex,nofollow">/.test(demo));
+const scr = h => [...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+const sDemo = scr(demo), sApp = scr(idx).filter(u => !/^https:/.test(u));
+ok('Carga el simulador antes que todo y la guía al final', /^\/demo\/simulador\.js\?v=/.test(sDemo[0]) && /^\/demo\/guia\.js\?v=/.test(sDemo[sDemo.length - 1]));
+ok('Carga los mismos archivos de la app, en el mismo orden y con la misma versión', JSON.stringify(sDemo.slice(1, -1)) === JSON.stringify(sApp.map(u => '/' + u.replace(/^\.\//, ''))));
+ok('La app real no carga nada de la versión de prueba', !/demo\//.test(idx) && !/demo\//.test(leer('app/sw-registro.js')));
+
+/* ── Abrir la prueba en un momento del año ── */
+function pagina() {
+  let h = demo;
+  h = h.replace(/<link rel="stylesheet" href="\/([^"?]+)\?v=[^"]+">/g, (m, r) => '<style>' + leer(r) + '</style>');
+  h = h.replace(/<script src="\/([^"?]+)\?v=[^"]+"><\/script>/g, (m, r) => '<script>' + leer(r) + '</script>');
+  return h;
+}
+const HTML = pagina();
+async function abrir(momento, real) {
+  const red = [], abiertas = [];
+  let ls0 = null;
+  const d = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://miuapp.cl/demo/', beforeParse(w) {
+    if (momento) w.sessionStorage.setItem('uapp_demo_momento', momento);
+    w.sessionStorage.setItem('uapp_demo_bienvenida', '1');
+    ls0 = w.localStorage; Object.entries(real || {}).forEach(([k, v]) => ls0.setItem(k, v));
+    w.Response = Response;
+    w.fetch = u => { red.push(String(u)); return Promise.reject(new TypeError('Failed to fetch')); };
+    w.open = u => { abiertas.push(String(u)); return null; };
+    w.scrollTo = () => {}; w.scrollBy = () => {}; w.confirm = () => true; w.HTMLElement.prototype.scrollIntoView = function () {};
+    w.matchMedia = q => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  } });
+  await sleep(1300);
+  return { w: d.window, doc: d.window.document, red, abiertas, ls0 };
+}
+
+(async () => { try {
+  /* ═══ Día de clases (el momento por defecto) ═══ */
+  let { w, doc, red, abiertas, ls0 } = await abrir(null, { jornada3_v1: 'diurno', malla_derecho_v4: '{"1":"ok"}' });
+  const ahora = new w.Date();
+  ok('Por defecto parte en un día de clases: martes 20 de octubre, 19:40', w.__DEMO.momento === 'clases' && ahora.getFullYear() === 2026 && ahora.getMonth() === 9 && ahora.getDate() === 20 && ahora.getHours() === 19 && ahora.getMinutes() === 40 && ahora instanceof w.Date);
+  ok('  el reloj avanza (Date.now) y Date sigue funcionando con fechas dadas', w.Date.now() >= ahora.getTime() && new w.Date(2026, 0, 2).getDate() === 2 && typeof w.Date.UTC === 'function');
+  ok('  Inicio: está en clase de Procedimientos de Ejecución y Cautela', /Procedimientos de Ejecución y Cautela/.test(T(doc.getElementById('inicioBox'))) && /En curso/.test(T(doc.getElementById('inicioBox'))));
+  ok('  Esta semana: mañana, la 1ª prueba de Derecho Mercantil', /Mañana/.test(T(doc.getElementById('semanaBox'))) && /Derecho Mercantil/.test(T(doc.getElementById('semanaBox'))));
+  ok('  Es TECH aunque el navegador tenga guardada otra jornada', w.localStorage.getItem('jornada3_v1') === 'tech' && /TECH/.test(T(doc.getElementById('jornadaChip'))));
+  ok('  los datos reales del navegador quedan intactos (ni se leen ni se escriben)', ls0.getItem('jornada3_v1') === 'diurno' && ls0.getItem('malla_derecho_v4') === '{"1":"ok"}' && ls0.length === 2);
+  ok('  los datos de la prueba viven en la pestaña (sessionStorage) y se pueden recorrer como localStorage', !!w.sessionStorage.getItem('uapp_demo_datos') && w.localStorage.length > 5 && typeof w.localStorage.key(0) === 'string');
+  ok('  Mural: avisos de ejemplo y los dos fallos', /Cambio de sala: Derecho Mercantil/.test(T(doc.getElementById('muralList'))) && /\(aviso de ejemplo\)/.test(T(doc.getElementById('muralList'))) && doc.querySelectorAll('#falloBox article, #falloBox .fallo, #falloBox [class*="fallo"]').length >= 1 && /¿Es válido rematar un inmueble que un juez prohibió enajenar\?/.test(T(doc.getElementById('falloBox'))));
+  ok('  un fallo «del futuro» no muestra su fecha (27 de noviembre) en octubre', /Rol N° 56\.765-2024 · Derecho Mercantil/.test(T(doc.getElementById('falloBox'))) && !/27 de noviembre de 2026/.test(T(doc.getElementById('falloBox'))));
+  ok('  no se conectó a la base (ninguna dirección de Supabase)', !red.some(u => /supabase/.test(u)) && typeof w.supabase.createClient === 'function');
+  ok('  sin service worker: no se registra', (await w.navigator.serviceWorker.getRegistrations()).length === 0 && w.navigator.serviceWorker.controller === null);
+  ok('  Iuris Lab: el estudiante tiene tarjetas para repasar hoy y aparece 2º en el ranking', /tarjetas/.test(T(doc.getElementById('repasoBox'))) && JSON.stringify(((await w.supabase.createClient().rpc('lab_mi_mes')).data)[0]) === JSON.stringify({ puntos: 1615, apodo: 'Themis', puesto: 2 }));
+
+  /* Dona: respuestas de ejemplo con el texto literal de los artículos */
+  const preguntar = q => w.fetch('https://pohrbljeamhfkcjxikct.supabase.co/functions/v1/dona', { method: 'POST', body: JSON.stringify({ pregunta: q, jornada: 'tech' }) }).then(r => r.json());
+  let d1 = await preguntar('¿Puedo congelar la carrera?');
+  const literal = c => { const a = ART.find(x => x.id === c.id); return !!a && a.texto === c.texto && a.nombre === c.nombre && a.norma === c.norma && String(a.articulo) === String(c.articulo) && (a.nota || '') === (c.nota || ''); };
+  ok('Dona: «¿Puedo congelar la carrera?» responde con los arts. 32 a 35, con su texto literal', d1.estado === 'respondida' && d1.citas.map(c => c.articulo).join() === '32,33,34,35' && d1.citas.every(literal));
+  d1 = await preguntar('Me saqué menos de 4 en un ramo');
+  ok('  «menos de 4»: examen de repetición, art. 27', d1.estado === 'respondida' && d1.citas.length === 1 && d1.citas[0].articulo === 27 && d1.citas.every(literal) && /3,5/.test(d1.respuesta));
+  d1 = await preguntar('¿Cuánta asistencia necesito?');
+  ok('  «asistencia»: art. 21 completo (TECH 50 % presencial, 100 % en talleres)', d1.estado === 'respondida' && d1.citas[0].articulo === 21 && d1.citas.every(literal) && /50 %/.test(d1.respuesta));
+  d1 = await preguntar('¿Cuándo es la fiesta?');
+  ok('  otra pregunta: «error», y Dona responde como sin conexión (con sus respuestas guardadas)', d1.estado === 'error');
+  ok('  ninguna pregunta salió a la red', !red.some(u => /functions/.test(u)));
+
+  /* Formularios de la Carrera */
+  ok('Formularios: window.open a forms.cloud.microsoft no abre nada y explica la prueba', w.open('https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x', '_blank') === null && abiertas.length === 0 && /no se abre ni se envía/.test(T(doc.querySelector('.dg-tarjeta'))));
+  doc.querySelector('.dg-tarjeta button').click();
+  ok('  y el aviso se cierra', !doc.querySelector('.dg-tarjeta'));
+
+  /* Franja y recorrido */
+  const sel = doc.getElementById('dgMomento');
+  ok('Franja «Versión de prueba»: momento (4), «Recorrido guiado» y «Salir» a la app', !!sel && sel.options.length === 4 && sel.value === 'clases' && !!doc.getElementById('dgRecorrido') && doc.querySelector('.dg-franja a[href="/"]') !== null);
+  ok('  recorrido del día de clases: 16 pasos, sin los de la toma de carga', w.__demoRecorrido.pasos === 16);
+
+  /* ═══ Toma de carga: planificador y solicitud ═══ */
+  ({ w, doc, red, abiertas } = await abrir('toma'));
+  const t = new w.Date();
+  ok('Toma de carga: martes 8 de septiembre, sin ramos marcados', t.getMonth() === 8 && t.getDate() === 8 && w.localStorage.getItem('insc_sec_v1_2026-T3') === null && /Marca tus ramos en Horario/.test(T(doc.getElementById('inicioBox'))));
+  doc.querySelector('.tab[data-tab="hor"]').click(); await sleep(150);
+  doc.getElementById('toPlan').click(); await sleep(300);
+  ok('  el Planificador propone los 4 ramos del nivel 9', /Ramos propuestos \(4\)/.test(T(doc.getElementById('planOut'))) && !!doc.getElementById('usarProp'));
+  doc.getElementById('usarProp').click(); await sleep(300);
+  const box = doc.getElementById('solicBox');
+  ok('  «Usar esta propuesta» marca los ramos y aparece la solicitud de toma de carga', Object.keys(JSON.parse(w.localStorage.getItem('insc_sec_v1_2026-T3') || '{}')).length === 4 && box.style.display !== 'none' && !!doc.getElementById('btnSolic'));
+  doc.getElementById('btnSolic').click(); await sleep(100);
+  ok('  «Enviar solicitud» no abre el formulario: explica que es una prueba', abiertas.length === 0 && /Formulario de la Carrera/.test(T(doc.querySelector('.dg-tarjeta'))));
+  ok('  recorrido de la toma de carga: 17 pasos, con planificador, propuesta y solicitud', w.__demoRecorrido.pasos === 17);
+  ok('  no se conectó a la base', !red.some(u => /supabase/.test(u)));
+
+  /* ═══ Exámenes y vacaciones ═══ */
+  ({ w, doc } = await abrir('examenes'));
+  ok('Semana de exámenes: «Terminaron las clases» y los tres exámenes en Esta semana', /Terminaron las clases del trimestre/.test(T(doc.getElementById('inicioBox'))) && (T(doc.getElementById('semanaBox')).match(/Examen final/g) || []).length === 3);
+  ok('  aquí el fallo del 27 de noviembre sí muestra su fecha', /27 de noviembre de 2026/.test(T(doc.getElementById('falloBox'))));
+  ({ w, doc } = await abrir('vacaciones'));
+  ok('Vacaciones: «¡Felices vacaciones!» y la invitación a Iuris Lab', /¡Felices vacaciones!/.test(T(doc.getElementById('inicioBox'))) && /Iuris Lab/.test(T(doc.getElementById('inicioBox'))));
+  ({ w, doc } = await abrir('otro-momento'));
+  ok('Un momento desconocido vuelve al día de clases', w.__DEMO.momento === 'clases');
+} catch (e) { R.push('❌ ERR ' + (e && e.stack || e)); }
+console.log(R.join('\n')); console.log('\n' + R.filter(x => x.startsWith('✅')).length + '/' + R.length + ' bien');
+process.exit(0);
+})();

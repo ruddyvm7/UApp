@@ -10,6 +10,8 @@ Qué hace, en orden:
   3. Pone al día la versión (?v=…) de cada archivo que index.html y carga-2026/index.html cargan con
      versión, según su contenido. Así ningún teléfono mezcla un archivo viejo con uno nuevo.
      (Desde la v2.8.2 las dos páginas comparten datos/tech.js: la malla, los créditos y los horarios.)
+  4. Rehace la versión de prueba (demo/index.html, miuapp.cl/demo) a partir de index.html, con
+     _desarrollo/demo/armar-demo.py.
 
 Uso (desde la carpeta del repositorio):
   python3 _desarrollo/versionar.py            → revisa y actualiza
@@ -17,7 +19,7 @@ Uso (desde la carpeta del repositorio):
 
 No necesita instalar nada: solo Python 3.
 """
-import hashlib, json, re, sys
+import hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -177,6 +179,7 @@ def main():
             for c in cambios: print("  ·", c)
             if js_nuevo != js: print("  · el índice de estudiar/estudiar.js no coincide con los mazos")
             sys.exit(1)
+        if demo("--revisar") != 0: sys.exit(1)
         print(f"Todo al día: {len(indice)} mazos, versiones correctas.")
         return
     if js_nuevo != js: JS.write_text(js_nuevo, encoding="utf-8")
@@ -186,6 +189,12 @@ def main():
     print(f"Mazos revisados: {len(indice)} ({tt} tarjetas y {tp} preguntas).")
     print("Versiones:", "sin cambios" if not cambios else "")
     for c in cambios: print("  ·", c)
+    if demo() != 0: sys.exit(1)
+
+
+def demo(*args):
+    """La versión de prueba se arma desde index.html ya versionado (paso 4)."""
+    return subprocess.run([sys.executable, str(RAIZ / "_desarrollo" / "demo" / "armar-demo.py"), *args]).returncode
 
 
 if __name__ == "__main__":

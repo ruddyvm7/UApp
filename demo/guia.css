@@ -1,0 +1,51 @@
+/* UApp · versión de prueba: franja, bienvenida, recorrido guiado y avisos. Solo se carga en miuapp.cl/demo. */
+:root { --dg-alto: 56px; }
+body { padding-top: var(--dg-alto) !important; }
+.dg-franja { position: fixed; top: 0; left: 0; right: 0; z-index: 2147483000; min-height: var(--dg-alto); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 14px;
+  background: #231B1B; color: #FAF7F5; font: 500 14px/1.3 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.dg-sello { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.dg-sello small { font-weight: 500; color: #E8D9D9; }
+.dg-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dg-ctrl label { font-size: 13px; color: #E8D9D9; }
+.dg-ctrl select, .dg-btn { font: inherit; font-size: 14px; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.dg-ctrl select { background: #FAF7F5; color: #231B1B; border: 0; font-weight: 600; }
+.dg-btn { background: #8E1F24; color: #FAF7F5; border: 1px solid #8E1F24; font-weight: 700; }
+.dg-btn.dg-sec { background: transparent; border-color: rgba(250,247,245,.45); color: #FAF7F5; font-weight: 600; text-decoration: none; }
+.dg-franja .dg-btn:focus-visible, .dg-franja select:focus-visible { outline: 3px solid #F1D9D9; outline-offset: 2px; }
+/* la cabecera de la app (fija arriba en el teléfono) queda bajo la franja, no detrás */
+.brandbar { top: var(--dg-alto) !important; }
+#malla .ynav { top: calc(62px + var(--dg-alto)) !important; }
+@media (max-width: 640px) {
+  :root { --dg-alto: 84px; }
+  .dg-franja { padding: 6px 10px; gap: 6px; }
+  .dg-sello { font-size: 13px; } .dg-sello small { display: none; }
+  .dg-ctrl { width: 100%; flex-wrap: nowrap; gap: 6px; }
+  .dg-ctrl label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dg-ctrl select { flex: 1; min-width: 0; padding: 6px 10px; font-size: 13px; }
+  .dg-btn { padding: 6px 11px; font-size: 13px; white-space: nowrap; }
+}
+
+.dg-velo { position: fixed; inset: 0; z-index: 2147483100; background: transparent; }
+.dg-velo.dg-oscuro { background: rgba(28,20,20,.55); }
+.dg-luz { position: fixed; z-index: 2147483200; border-radius: 18px; pointer-events: none;
+  box-shadow: 0 0 0 4px #F1D9D9, 0 0 0 9999px rgba(28,20,20,.58); transition: all .35s cubic-bezier(.2,.7,.2,1); }
+.dg-globo, .dg-tarjeta { position: fixed; z-index: 2147483300; box-sizing: border-box; background: #FFFDFB; color: #231B1B; border-radius: 20px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.28); font: 400 16px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+.dg-globo { width: min(420px, calc(100vw - 24px)); padding: 18px 20px 16px; transition: top .35s, left .35s; }
+.dg-tarjeta { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 28px)); padding: 26px 26px 22px; }
+.dg-ceja { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8E1F24; }
+.dg-globo h2, .dg-tarjeta h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+.dg-tarjeta h2 { font-size: 24px; }
+.dg-globo p, .dg-tarjeta p { margin: 0 0 10px; color: #4A3F3F; }
+.dg-nota { font-size: 14px; color: #6B5F5F !important; }
+.dg-acciones { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.dg-acciones .dg-grupo { display: flex; gap: 8px; }
+.dg-acciones button { font: inherit; font-size: 15px; font-weight: 700; border-radius: 999px; padding: 9px 18px; cursor: pointer; border: 1px solid #8E1F24; }
+.dg-prim { background: #8E1F24; color: #FFFDFB; }
+.dg-seg { background: #FFFDFB; color: #8E1F24; }
+.dg-salir { background: transparent; border-color: transparent !important; color: #6B5F5F; font-weight: 600 !important; padding-left: 0 !important; }
+.dg-cuenta { font-size: 13px; color: #6B5F5F; }
+.dg-globo button:focus-visible, .dg-tarjeta button:focus-visible { outline: 3px solid #8E1F24; outline-offset: 2px; }
+@media (max-width: 640px) { .dg-globo { left: 12px; right: 12px; width: auto; padding: 14px 16px 12px; } .dg-globo h2 { font-size: 18px; } .dg-globo p { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .dg-luz, .dg-globo { transition: none; } }

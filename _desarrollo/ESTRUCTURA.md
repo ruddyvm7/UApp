@@ -22,6 +22,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `manifest.json`, íconos, `logo-ccee.png` | Instalación como app y logo del CCEE. En la v2.8.2 se borraron cinco íconos que ya nadie usaba. |
 | `panel-admin.html`, `panel/panel.js` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa; desde la v2.9 su código está en `panel/panel.js` (un módulo) y el service worker no lo guarda. |
 | `carga-2026/` | Página aparte de la coordinación (carga académica), con su código en `carga.js`. El service worker no la guarda. Toma la malla y los horarios de `datos/tech.js`. |
+| `demo/` | Versión de prueba (miuapp.cl/demo, v2.13.6), para presentar UApp: la app real con datos ficticios de un estudiante de 3er año TECH, un selector del momento del año (toma de carga, día de clases, exámenes, vacaciones) y un recorrido guiado. `simulador.js` mueve el reloj, guarda todo en la pestaña (sessionStorage, nunca en los datos reales) y reemplaza la base por datos de ejemplo; Dona responde preguntas de ejemplo con el texto literal de los artículos; los formularios de la Carrera no se abren. `guia.js` y `guia.css` son la franja, la bienvenida y el recorrido. **`demo/index.html` no se edita a mano:** lo arma `_desarrollo/demo/armar-demo.py` desde `index.html` (lo llama `versionar.py`). El service worker no la guarda. Los avisos y el ranking de ejemplo están en `simulador.js`; al cambiar los períodos de `datos/tech.js`, revisar las fechas de sus momentos (`MOMENTOS`). |
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
@@ -86,7 +87,7 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
 
 4. Cuando hay una versión nueva del service worker, la app no se recarga sola: muestra «Hay una versión nueva de UApp»
    con un botón para actualizar, para no cortar un simulacro o una sala en vivo. En la primera visita no se recarga.
-5. El panel (`panel-admin.html`) y `carga-2026/` quedan fuera del service worker: siempre desde internet, sin copia.
+5. El panel (`panel-admin.html`), `carga-2026/` y la versión de prueba (`demo/`) quedan fuera del service worker: siempre desde internet, sin copia.
    Las respuestas opacas, con error o redirigidas no se guardan.
 
 ## Reglas de trabajo
@@ -100,7 +101,7 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
 3. **Separar lo que calcula de lo que dibuja.** Las funciones que calculan (próxima evaluación, repaso espaciado,
    promedios) no deben tocar la pantalla. Así se prueban solas y se podrían reutilizar si algún día la app pasa a un framework.
 4. **No cambiar las claves guardadas en el teléfono** (tabla de abajo) sin migrar lo guardado, o el estudiante pierde su avance.
-5. **Antes de publicar:** `python3 _desarrollo/versionar.py` (pone al día las versiones de `index.html` y de `carga-2026/index.html`)
+5. **Antes de publicar:** `python3 _desarrollo/versionar.py` (pone al día las versiones de `index.html` y de `carga-2026/index.html`, y rehace `demo/index.html`)
    y las pruebas (`node correr-todas.js`). GitHub las corre de nuevo en cada cambio.
 6. **Accesibilidad** (v2.8.1): el texto en color vino usa `var(--wine)` y los botones con texto blanco `var(--wine-fondo)`
    (en el tema oscuro son colores distintos, para que los dos tengan contraste). Una ventana nueva se abre con
@@ -228,6 +229,10 @@ mural, la vigencia, el máximo de dos, el HTML escapado y la ventana con el enla
 `pruebas-fin-periodo.js` (v2.13.3) revisa que Inicio respete el período de clases: antes de que empiece anuncia la
 primera clase; terminadas las clases muestra la semana de exámenes (TECH y Diurno) y, después, las vacaciones; la
 última semana de clases no ofrece una clase posterior al fin del período.
+`pruebas-demo.js` (v2.13.6) revisa la versión de prueba: que esté al día con `index.html`, que no se conecte a la base ni
+toque los datos reales del navegador, lo que muestra cada momento del año, la toma de carga con el Planificador y la
+solicitud (sin abrir el formulario) y que Dona cite los artículos con su texto literal. El recorrido guiado se revisa en
+un navegador, porque jsdom no calcula posiciones.
 Si se le pasa una versión anterior de `index.html` como segundo argumento, además compara que todas las pantallas de
 Estudiar se vean igual. Todas usan una fecha fija (desde la v2.8.1 también `pruebas-notas.js` y `pruebas-semana.js`), así
 que deben pasar completas cualquier día.
