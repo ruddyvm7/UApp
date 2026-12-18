@@ -15,14 +15,26 @@ body.marca-ua .card,body.marca-ua .es-card,body.marca-ua .es-form,body.marca-ua 
 body.marca-ua .mcard{border-left:4px solid var(--ua-gris)!important}
 body.marca-ua .mcard.m-importante,body.marca-ua .mcard[data-nivel="importante"]{border-left-color:var(--ua-rojo)!important}
 
-/* ── Cabecera: blanca, con el identificador de la app al estilo de los identificadores internos ── */
-body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none}
+/* ── Cabecera: blanca, con el logo protocolar de la Universidad al lado del nombre de la app (v2.15) ──
+   El logo va completo y sin alterar (escudo, «Duc in altum» y nombre: Manual, págs. 14 a 19) y con su área de reserva:
+   el ancho de la «U» del escudo, unos 9 px a este tamaño, queda libre a cada lado. A su derecha, el nombre de la app al
+   estilo de los identificadores de carrera (barra roja, Barlow Condensed Bold y Montserrat: pág. 32). El nombre de la
+   Universidad ya lo dice el logo, así que el identificador no lo repite. */
+body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none;padding:10px 12px!important;gap:8px!important}
+body.marca-ua .brand2{display:flex!important;align-items:center;flex:none;background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
 body.marca-ua .brand2 svg{display:none!important}
-body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--ua-rojo);padding:1px 0 1px 9px;line-height:1;text-align:left}
+body.marca-ua .ua-cab-logo{flex:none;display:block;width:72px;height:54px}
+body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;min-width:0;margin-left:10px;border-left:3px solid var(--ua-rojo);padding:3px 0 3px 9px;line-height:1;text-align:left}
 body.marca-ua .ua-id b{font-family:var(--ua-titulo);font-weight:700;font-size:30px;color:var(--ua-gris);letter-spacing:.005em;line-height:.95}
-body.marca-ua .ua-id span{font-family:var(--ua-texto);font-weight:800;font-size:8.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--ua-rojo);margin-top:3px;white-space:nowrap}
-body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9px;color:var(--ua-gris);margin-top:2px;white-space:nowrap}
-body.marca-ua .brand2{background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
+body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9.5px;color:var(--ua-gris);margin-top:3px;white-space:nowrap}
+@media (max-width:379px){
+  body.marca-ua .brandbar{padding:9px 10px!important;gap:6px!important}
+  body.marca-ua .ua-cab-logo{width:60px;height:45px}
+  body.marca-ua .ua-id{margin-left:8px;padding-left:8px}
+  body.marca-ua .ua-id b{font-size:26px}
+  body.marca-ua .ua-id i{font-size:8.5px}
+}
+@media (max-width:359px){body.marca-ua .ua-id i{display:none}}
 
 /* pestañas: en el computador, texto con una barra roja debajo; en el teléfono, ícono rojo con una barra arriba */
 body.marca-ua .brandbar .tabbar .tab{font-family:var(--ua-texto);font-weight:600!important;color:var(--ua-gris)}
@@ -34,11 +46,23 @@ body.marca-ua .brandbar .tabbar .tab.active .ti{background:none!important;color:
   body.marca-ua .brandbar .tabbar .tab.active::before{content:"";position:absolute;top:-8px;left:22%;right:22%;height:3px;background:var(--ua-rojo)}
 }
 @media (min-width:900px){
-  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:64px!important;border-bottom:3px solid transparent!important}
+  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:88px!important;border-bottom:3px solid transparent!important}
   body.marca-ua .brandbar .tabbar .tab.active{background:none!important;border-bottom-color:var(--ua-rojo)!important}
-  body.marca-ua .brandbar{padding-top:0!important;padding-bottom:0!important}
+  body.marca-ua .brandbar{padding:0 max(32px,calc((100vw - 1180px)/2))!important;gap:12px!important}
 }
 body.marca-ua .jchip{border-radius:4px!important;background:#fff!important;border:1px solid var(--cb2)!important;color:var(--ua-gris)!important;font-family:var(--ua-texto);font-weight:800}
+/* en el teléfono, el botón de sede y jornada cede antes que el logo: si el nombre es largo («Providencia · Diurno»), se corta con puntos */
+@media (max-width:899px){
+  body.marca-ua .jchip{flex:0 1 auto;min-width:0;padding:0 10px!important;font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.marca-ua .jchip-ic{flex:none;padding:0!important}
+}
+body.marca-ua.ua-cab-1 .ua-id i{display:none}
+@media (max-width:899px){body.marca-ua.ua-cab-2 .ua-cab-logo{width:60px;height:45px}}
+@media (max-width:399px){
+  body.marca-ua .brandbar{gap:6px!important}
+  body.marca-ua .jchip{padding:0 8px!important;font-size:12px!important}
+  body.marca-ua .jchip-ic{padding:0!important}
+}
 
 /* ── Inicio: la clase del día como una señalética (fondo rojo, texto blanco) ── */
 body.marca-ua .i2-noche{background:var(--ua-rojo)!important;border-radius:6px!important;box-shadow:none!important}
@@ -85,10 +109,22 @@ body.marca-ua .seg2-b{border-radius:4px!important}
 body.marca-ua .seg2-b.on{box-shadow:none!important;color:var(--ua-rojo)!important;font-weight:800!important}
 @media (min-width:900px){
   body.marca-ua .brand2{margin-right:26px!important}
-  body.marca-ua .ua-id{padding-left:11px}
+  body.marca-ua .ua-cab-logo{width:88px;height:66px}
+  body.marca-ua .ua-id{margin-left:12px;padding:4px 0 4px 11px}
   body.marca-ua .ua-id b{font-size:36px}
-  body.marca-ua .ua-id i{font-size:11px;margin-top:3px}
-  body.marca-ua .ua-id span{font-size:10px;margin-top:3px}
+  body.marca-ua .ua-id i{font-size:11px;margin-top:4px}
+}
+/* computadores angostos y tabletas apaisadas: todo un poco más junto, para que el logo no se monte sobre las pestañas */
+@media (min-width:900px) and (max-width:1179px){
+  body.marca-ua .brandbar{padding:0 16px!important;gap:8px!important}
+  body.marca-ua .brand2{margin-right:8px!important}
+  body.marca-ua .ua-cab-logo{width:76px;height:57px}
+  body.marca-ua .ua-id b{font-size:32px}
+  body.marca-ua .brandbar .tabbar .tab{padding:0 9px!important;font-size:14px!important;gap:6px!important}
+}
+@media (min-width:900px) and (max-width:999px){
+  body.marca-ua .ua-id i{display:none}
+  body.marca-ua .brandbar .tabbar .tab{padding:0 6px!important;font-size:13.5px!important;gap:5px!important}
 }
 
 /* ── Franja de la versión de prueba, bienvenida y recorrido guiado ── */

@@ -469,25 +469,28 @@
     excl.sort(function(a,b){return a.c.t-b.c.t;});
 
     /* Render */
-    var h='<div class="pinfo">Propuesta según tu malla <b>'+(na?"no ajustada (Res. 135/2017)":"vigente (Res. 165/2022)")+'</b> y tu avance marcado en Avance Curricular.</div>';
-    if(!hasHor)h+='<div class="pinfo">📌 Los horarios de esta jornada aún no están publicados: la propuesta considera malla, prerrequisitos y créditos, sin verificación de choques de horario.</div>';
+    /* v2.15 · lo que pide una acción queda a la vista, arriba; lo que solo explica va plegado al final */
+    var warn=(crSum>capBase)?'<p class="u-aviso">Los ramos obligatorios superan el máximo de <b>30 SCT</b> del período: debes regularizar con la Dirección de Carrera, porque inscribir sobre 30 créditos requiere autorización.</p>':'';
+    var h=(apCount===0?'<p class="u-aviso">Aún no marcas ramos aprobados. Hazlo en <b>Avance Curricular</b> para una propuesta real.</p>':'')+warn;
+    if(!hasHor)h+='<p class="u-aviso">Los horarios de esta jornada aún no están publicados: la propuesta considera malla, prerrequisitos y créditos, sin verificar choques de horario.</p>';
+    var semC=list.filter(function(c){return isSemn(c)&&st[c.id]!=="ok";})[0];
+    var semNota=(semC&&hasHor&&offById[semC.id])?'<p class="u-nota">El <b>'+semC.n+'</b> (Seminario de Tesis) lo inscribe la Carrera mediante un formulario habilitado para ese efecto: no lo eliges tú.</p>':'';
     if(chosen.length){
-      h+='<div class="hgrp serif">Ramos propuestos ('+chosen.length+')</div>';
-      if(hasHor) h+='<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las '+chosen.length+' secciones propuestas.</div></div>';
-      h+='<div class="pleg"><span class="plg plg-red">Obligatorio</span><span class="plg plg-blue">Única sección</span><span class="plg plg-green">Varias secciones</span></div>';
+      h+='<div class="hgrp serif">Ramos propuestos ('+chosen.length+')<span class="u-dato">'+crSum+' SCT</span></div>';
+      if(hasHor) h+='<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las '+chosen.length+' secciones propuestas.</div></div>';
       chosen.forEach(function(x){
         var c=x.c,o=x.o;
         var mand=(st[c.id]==="no"||c.t===anchor);
         var nsec=(offById[c.id]||[]).length;
         /* semáforo: rojo=obligatorio · azul=única sección · verde=varias secciones */
         var tone=mand?"pc-red":(nsec>=2?"pc-green":"pc-blue");
-        var rep=(st[c.id]==="no")?' <span class="pflag">repite · obligatorio</span>':(c.t===anchor?' <span class="pflag2">nivel obligatorio</span>':(nsec>=2?' <span class="pflag3">'+nsec+' secciones</span>':' <span class="pflag4">única sección</span>'));
-        var meta='Semestre '+c.t+' · '+(CR[c.id]||0)+' SCT';
+        var rep=(st[c.id]==="no")?' <span class="pflag">Repite · obligatorio</span>':(c.t===anchor?' <span class="pflag2">Nivel obligatorio</span>':'');
+        var meta='Semestre '+c.t+' · '+(CR[c.id]||0)+' SCT'+(nsec>=2?' · '+nsec+' secciones':(nsec===1?' · única sección':''));
         var horas='Horario por publicar';
         var altSecc='';
         if(o){
           var parts=o.label.split(" · ");
-          meta+=' · '+parts.slice(2).join(" · ");
+          var secTxt=parts.slice(2).join(" · ");
           horas=o.sessions.map(function(se){return DIAS[se[0]].slice(0,3)+' '+se[1]+'–'+se[2];}).join(" · ");
           var sala=o.sessions[0][4],profe=o.sessions[0][5];
           if(sala&&sala!=="—")horas+=" · "+sala;
@@ -500,31 +503,35 @@
               var dias=oo.sessions.map(function(se){return DIAS[se[0]].slice(0,3)+' '+se[1];}).join("/");
               return sec+' ('+dias+')';
             });
-            if(od.length)altSecc='<div class="palt">También disponible: '+od.join(" · ")+'</div>';
+            if(od.length)altSecc='<div class="palt">También: '+od.join(" · ")+'</div>';
           }
         }
-        h+='<div class="pcard '+tone+'"><div class="pn">'+c.n+rep+'</div><div class="pm">'+meta+'</div><div class="pt">'+horas+'</div>'+altSecc+'</div>';
+        h+='<div class="pcard '+tone+'"><div class="pn">'+c.n+rep+'</div><div class="pm">'+meta+'</div>'+
+           '<div class="popt popt-on">'+(o?'<div class="pm">'+secTxt+' <span class="pflag3">Propuesta</span></div>':'')+'<div class="pt">'+horas+'</div>'+altSecc+'</div></div>';
       });
+      h+=semNota;
       if(hasHor)h+='<div class="hgrp serif">Horario propuesto</div>'+buildTable([].concat.apply([],chosen.filter(function(x){return x.o;}).map(function(x){return x.o.sessions;})));
     }else{
-      h+='<div class="pcard">No hay ramos para proponer con las reglas actuales'+(hasHor?' y la oferta de este período':'')+'. Marca tu avance en Avance Curricular.</div>';
+      h+='<div class="u-vacio">'+(apCount===0
+        ? '<b>No hay ramos para proponer con las reglas actuales'+(hasHor?' y la oferta de este período':'')+'.</b><span>Marca tu avance en <b>Avance Curricular</b>.</span>'
+        : '<b>No hay ramos para proponer con tu avance'+(hasHor?' y la oferta de este período':'')+'.</b>'+
+          (hasHor?'<span>Revisa «Todos los horarios» en Horario o consulta en la Dirección de Carrera.</span>':''))+'</div>'+semNota;
     }
     if(noOfer.length){
-      h+='<div class="hgrp serif">Pendientes sin oferta este período</div>';
+      h+='<details class="u-plegable" open><summary>Pendientes sin oferta este período <span class="u-cuenta">'+noOfer.length+'</span></summary><ul class="u-lista">';
       noOfer.forEach(function(c){
-        var flag=isMand(c)?' <span class="pflag">'+(st[c.id]==="no"?'reprobado':'nivel más bajo')+'</span>':'';
-        var extra=altOnly[c.id]?' — se dicta solo en sección alterna (para quienes lo reprobaron o lo deben del nivel más bajo)':' — no aparece en el horario publicado; se inscribe cuando se dicte (art. 19)';
-        h+='<div class="pexc">• <b>'+c.n+'</b> (semestre '+c.t+')'+flag+extra+'</div>';
+        var flag=isMand(c)?' <span class="pflag">'+(st[c.id]==="no"?'Reprobado':'Nivel más bajo')+'</span>':'';
+        var extra=altOnly[c.id]?'se dicta solo en sección alterna (para quienes lo reprobaron o lo deben del nivel más bajo)':'no aparece en el horario publicado; se inscribe cuando se dicte (art. 19)';
+        h+='<li class="pexc"><b>'+c.n+flag+'</b><span>Semestre '+c.t+' · '+extra+'</span></li>';
       });
+      h+='</ul></details>';
     }
-    if(excl.length){h+='<div class="hgrp serif">No incluidos</div>';excl.forEach(function(x){h+='<div class="pexc">• <b>'+x.c.n+'</b> (semestre '+x.c.t+') — '+x.r+'</div>';});}
-    h+='<div class="hgrp serif">A tener en cuenta</div>';
-    var warn='';
-    if(crSum>capBase)warn=' <b style="color:#b3445a">⚠️ Los obligatorios superan el máximo de 30 SCT del período: debes regularizar con la Dirección de Carrera, ya que inscribir sobre 30 créditos requiere autorización.</b>';
-    h+='<div class="presum">Tu nivel más bajo pendiente es <b>semestre '+anchor+'</b>. El reglamento (Res. 009/2024, art. 17) permite cursar asignaturas de hasta <b>3 niveles consecutivos</b> desde ahí —hasta <b>semestre '+Math.min(anchor+maxDif,10)+'</b>—, inscribiendo <b>primero</b> las reprobadas y pendientes del nivel más bajo (las reprobadas son de inscripción obligatoria cuando se dictan). El máximo del período es <b>30 SCT</b>, sujeto a autorización de la Dirección de Carrera. Esta propuesta suma <b>'+crSum+' SCT</b>.'+warn+(apCount===0?'<br><span style="color:#b3445a">Aún no marcas ramos aprobados — hazlo en Avance Curricular para una propuesta real.</span>':'')+'</div>';
-    var semC=list.filter(function(c){return isSemn(c)&&st[c.id]!=="ok";})[0];
-    if(semC&&hasHor&&offById[semC.id])h+='<div class="pinfo">ℹ️ El <b>'+semC.n+'</b> (Seminario de Tesis) <b>lo inscribe la Carrera</b> mediante un formulario habilitado para ese efecto — no lo eliges tú.</div>';
+    if(excl.length){h+='<details class="u-plegable"><summary>No incluidos <span class="u-cuenta">'+excl.length+'</span></summary><ul class="u-lista">';excl.forEach(function(x){h+='<li class="pexc"><b>'+x.c.n+'</b><span>Semestre '+x.c.t+' · '+x.r+'</span></li>';});h+='</ul></details>';}
+    h+='<details class="u-plegable"><summary>Cómo se arma esta propuesta</summary>';
+    h+='<div class="pinfo">Propuesta según tu malla <b>'+(na?"no ajustada (Res. 135/2017)":"vigente (Res. 165/2022)")+'</b> y tu avance marcado en Avance Curricular.</div>';
+    h+='<div class="presum">Tu nivel más bajo pendiente es <b>semestre '+anchor+'</b>. El reglamento (Res. 009/2024, art. 17) permite cursar asignaturas de hasta <b>3 niveles consecutivos</b> desde ahí —hasta <b>semestre '+Math.min(anchor+maxDif,10)+'</b>—, inscribiendo <b>primero</b> las reprobadas y pendientes del nivel más bajo (las reprobadas son de inscripción obligatoria cuando se dictan). El máximo del período es <b>30 SCT</b>, sujeto a autorización de la Dirección de Carrera. Esta propuesta suma <b>'+crSum+' SCT</b>.</div>';
     if(hasHor)h+='<div class="pinfo">Coincidencias de horario: en tu jornada no se autorizan. El planificador nunca propone ramos que choquen.</div>';
+    h+='</details>';
     out.innerHTML=h;
     var _ub=document.getElementById("usarProp");
     if(_ub) _ub.onclick=function(){ if(window.__usarPropuesta) window.__usarPropuesta(chosen.filter(function(x){return x.o&&x.o.key;}).map(function(x){ return {id:x.o.idB, key:x.o.key, n:x.c.n}; })); };

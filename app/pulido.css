@@ -1,0 +1,173 @@
+/* ═════════════ UApp 2.15 · limpieza visual ═════════════
+   Va al final, después de diseno-a.css. Una sola regla de jerarquía para toda la app: el contenido (horarios, ramos,
+   fechas, notas) manda; lo que lo explica va pequeño, sin caja y, si es largo, plegado.
+
+   Texto de apoyo, en tres niveles:
+     · bajada (.lead, .msub): una línea bajo el título de la sección;
+     · nota (.u-nota, y .u-mas cuando trae detalle plegado): qué se está mostrando o cómo se usa;
+     · pie (.u-pie): al final de la sección: fuentes, normativa, dónde se guardan los datos.
+   Lo que pide una acción (.u-aviso) es lo único que conserva un borde de color.
+   Cuando no hay nada que mostrar (.u-vacio): una frase que lo dice y, en pequeño, qué hacer.
+   Las listas largas y las reglas de cálculo van plegadas (.u-plegable).
+
+   Solo usa las variables de color de la app (--ink, --muted, --card, --cb, --wine…), así sirve igual en el tema claro,
+   el oscuro, el de alto contraste y con la imagen de la marca UA. Prefijo de las clases nuevas: u- . */
+
+/* ── 1 · Bajada: una línea bajo el título ── */
+.lead,.msub{font-size:13px!important;line-height:1.45!important;font-weight:400!important;margin-top:2px!important;margin-bottom:14px!important}
+.i2-mural .msub{font-size:12.5px!important;margin:0 0 10px!important}
+.es-cab-lead{font-size:13px;line-height:1.45}
+
+/* ── 2 · Notas: pequeñas, sin caja ── */
+.u-nota,.boardhint,.cycle,.hnote,.fitnote,.pdesc,.pusar-t,#pru .inscbox .ititle{
+  font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--muted)!important;text-align:left!important}
+.u-nota{margin:8px 0 12px}
+.u-nota b,.boardhint b,.cycle b,.hnote b,.pdesc b,.u-mas b,#pru .inscbox .ititle b{font-weight:600;color:var(--ink)}
+.u-pie b{font-weight:600;color:inherit}
+.boardhint{margin:6px 0 10px!important}
+.hnote{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:6px 0 16px!important}
+.u-ocultos{margin:4px 0 0}
+#pru .inscbox{margin:0 0 10px!important}
+
+/* enlace dentro de una nota */
+.u-enlace{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:600;color:var(--wine);
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* nota con detalle plegado: se lee el resumen; el resto se abre al tocarlo */
+details.u-mas{margin:6px 0 12px;font-size:12px;line-height:1.5;color:var(--muted)}
+details.u-mas>summary,details.u-plegable>summary{list-style:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.u-mas>summary::-webkit-details-marker,details.u-plegable>summary::-webkit-details-marker{display:none}
+details.u-mas>summary{display:block;padding:7px 24px 7px 0}
+details.u-mas>summary::after,details.u-plegable>summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;margin-top:-6px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+details.u-mas[open]>summary::after,details.u-plegable[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+details.u-mas>p{margin:0 0 6px}
+details.u-mas.fitnote{margin:0 0 6px}
+
+/* ── 3 · Pie de sección ── */
+.u-pie{margin:20px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;
+  background:none!important;max-width:none!important;font-size:11.5px!important;line-height:1.55!important;font-weight:400;color:var(--muted)!important;text-align:left}
+/* display sin !important: el código oculta el enlace a la circular con style="display:none" en las jornadas que no la tienen */
+.u-pie .doclink{display:inline;background:none;border:0;border-radius:0;padding:0;font-size:inherit;font-weight:600;color:var(--wine);
+  text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.u-pie .doclink:hover{background:none;color:var(--wine)}
+.u-pie .doclink+.doclink::before{content:"·";display:inline-block;margin:0 .4em 0 .1em;color:var(--muted);text-decoration:none}
+details.u-mas+.u-pie{margin-top:6px!important}
+#planOut+.u-pie{margin-top:14px!important;padding-top:0!important;border-top:0!important}   /* ya lo separa la línea del último plegable */
+.bknote{font-size:11.5px!important;line-height:1.5}
+
+/* ── 4 · Aviso: lo único que pide una acción ── */
+.u-aviso{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--wine);border-radius:0 8px 8px 0;background:var(--card);
+  font-size:12.5px;line-height:1.45;color:var(--ink)}
+.u-aviso b{font-weight:650}
+.u-aviso .u-enlace{display:block;margin-top:2px;padding:6px 0;text-align:left}
+
+/* ── 4b · Estado vacío: lo que no hay, en una frase; qué hacer, en pequeño. Sin caja ── */
+.u-vacio{margin:16px 0 12px;font-size:12px;line-height:1.5;color:var(--muted)}
+.u-vacio>b{display:block;margin-bottom:2px;font-size:14px;line-height:1.4;font-weight:650;color:var(--ink)}
+.u-vacio>span{display:block;max-width:60ch}
+.u-vacio>span b{font-weight:600;color:var(--ink)}
+
+/* ── 5 · Fila con «Volver» y una acción a la derecha, y dato junto a un subtítulo ── */
+.u-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.u-cab .volver{margin:0}
+.u-cab .mSwBtn{flex:none}
+.u-cab+.mh{margin-top:6px!important}
+.hgrp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.u-dato{flex:none;font-family:var(--ua-texto,inherit);font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted)}
+
+/* ── 6 · Plegables: listas largas y reglas de cálculo ── */
+details.u-plegable{border-top:1px solid var(--cb)}
+details.u-plegable:first-of-type{margin-top:24px}
+details.u-plegable:last-of-type{border-bottom:1px solid var(--cb)}
+details.u-plegable>summary{display:block;padding:14px 28px 14px 0;font-size:14px;line-height:1.4;font-weight:650;color:var(--ink)}
+details.u-plegable>summary::after{color:var(--muted)}
+.u-cuenta{margin-left:4px;font-size:12px;font-weight:600;color:var(--muted)}
+details.u-plegable>:last-child:not(summary){margin-bottom:14px!important}
+details.u-plegable .presum,details.u-plegable .pinfo{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;margin:0 0 10px!important;font-size:12px!important;line-height:1.55!important;color:var(--muted)!important}
+details.u-plegable .presum b,details.u-plegable .pinfo b{font-weight:600;color:var(--ink)}
+.u-lista{list-style:none;margin:0;padding:0}
+.u-lista .pexc{display:flex;flex-direction:column;gap:1px;margin:0;padding:8px 0;border-top:1px solid var(--cb);font-size:12px;line-height:1.45;color:var(--muted)}
+.u-lista .pexc:first-child{border-top:0;padding-top:0}
+.u-lista .pexc b{font-size:13px;font-weight:600;color:var(--ink)}
+
+/* ── 7 · Horario ── */
+/* las acciones ocupan filas completas en el teléfono, en vez de quedar a medio llenar */
+@media (max-width:699px){
+  .horBtns .mSwBtn{flex:1 1 auto;justify-content:center;padding-left:10px!important;padding-right:10px!important;font-size:12.5px!important}
+  #hor .horBtns{display:grid!important;grid-template-columns:1fr 1fr}   /* cuatro acciones: dos y dos */
+}
+/* ramos sin horario de clases: un título corto y sus botones, sin caja */
+.autobox{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:4px 0 18px!important;
+  font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+.autobox>b{display:block;font-size:12.5px;font-weight:650;color:var(--ink)}
+.autobox-t{display:block}
+.autochip{background:var(--card)!important}
+/* marcado: borde de color y el visto dentro del botón (antes no se distinguía del resto, y el visto caía fuera) */
+.autochip.on{border-color:var(--wine)!important}
+.autochip .selck{position:static;display:inline;margin-right:2px;font-size:inherit;font-weight:700;color:var(--wine)}
+
+/* ── 8 · Planificador y tarjetas de ramos: una sola caja por ramo, sin cajas adentro ── */
+.pcard{border:1px solid var(--cb)!important;border-radius:16px!important;padding:14px 16px!important;margin-bottom:10px!important;background:var(--card)!important;
+  box-shadow:none!important;font-size:13px;line-height:1.5;color:var(--ink)}
+.pcard .pn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:15px!important;font-weight:700!important;line-height:1.3;color:var(--ink)!important}
+.pcard>.pm{font-size:12px!important;color:var(--muted)!important;margin:2px 0 0!important}
+.pcard:has(.popt){padding-bottom:4px!important}
+.pcard.pc-red,.pcard.pc-blue,.pcard.pc-green,.pcard-sol{border-left-color:var(--cb)!important}
+/* etiquetas: solo texto, en versalitas */
+.pflag,.pflag2,.pflag3,.pflag4{display:inline-block;background:none!important;border:0;border-radius:0!important;padding:0!important;margin:0!important;
+  font-size:10px!important;font-weight:700!important;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
+.pflag,.pflag2{color:var(--wine)!important}
+.pcard .pn .pflag,.pcard .pn .pflag2{flex-basis:100%}
+.pflag3,.pflag4{color:var(--muted)!important;margin-left:6px!important}
+/* secciones del ramo: filas con una marca, como una lista de opciones */
+.popt{position:relative;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;background:none!important;
+  padding:10px 0 10px 22px!important;margin:10px 0 0!important}
+.popt+.popt{margin-top:0!important}
+.popt::before{content:"";position:absolute;left:1px;top:14px;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--cb2);background:var(--card);box-sizing:border-box}
+.popt-on::before{border-color:var(--wine);background:var(--wine);box-shadow:inset 0 0 0 2px var(--card)}
+.popt .pm{font-size:12.5px!important;font-weight:600;color:var(--ink)!important;margin:0!important}
+.popt:not(.popt-on) .pm{font-weight:500;color:var(--muted)!important}
+.popt .pt,.pcard .pt{font-size:12px!important;line-height:1.45;color:var(--muted)!important;margin-top:2px!important}
+.pnrc{color:inherit!important;font-weight:inherit!important}
+.palt{font-size:11.5px!important;font-style:normal!important;color:var(--muted)!important;margin-top:4px!important}
+.pautor{background:none!important;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;padding:10px 0!important;margin:0!important;
+  font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+.pautor b{font-weight:600;color:var(--ink)}
+/* «Usar esta propuesta»: el botón principal de la pantalla, sin caja alrededor */
+.pusar{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 14px!important}
+.pusar-btn{width:100%;min-height:48px!important;border-radius:14px!important;background:var(--wine-fondo)!important;color:#fff!important;font-size:14.5px;font-weight:700!important}
+.pusar-btn:hover{background:var(--wine2)!important}
+.pusar-t{margin-top:6px!important;opacity:1!important}
+@media (min-width:700px){.pusar-btn{width:auto;padding:0 22px!important}}
+
+/* ── 9 · Calculadora y Fechas ── */
+#calc details.u-mas{margin-top:14px}
+/* Fechas: los dos recuadros con «Ver más» pasan a ser notas de una línea, que se abren al tocarlas (clase .abierto, inicio.js) */
+#pru .pinfo{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:7px 24px 7px 0!important;margin:0 0 8px!important;
+  max-height:32px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+#pru .pinfo b{font-weight:600;color:var(--ink)}
+#pru .pinfo::before{display:none!important}
+#pru .pinfo::after,#pru .pinfo.abierto::after{content:""!important;position:absolute!important;display:block!important;right:4px;top:16px;bottom:auto;width:7px;height:7px;
+  margin-top:-6px;padding:0!important;border-radius:0!important;background:none!important;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+  transform:rotate(45deg);transition:transform .2s ease}
+#pru .pinfo:not(.abierto) br{display:none}
+#pru .pinfo.abierto{max-height:640px;white-space:normal}
+#pru .pinfo.abierto::after{transform:rotate(-135deg);margin-top:-2px}
+#pru .pinfo+.ecard{margin-top:6px}
+
+/* con letra grande (A+ y A++), los nombres de las cinco pestañas siguen cabiendo en el teléfono */
+@media (max-width:899px){body.letra-grande .brandbar .tabbar .tab{font-size:10.5px;letter-spacing:-.01em}}
+
+/* ── 10 · Avance y Más ── */
+#malla .legend{gap:6px 12px!important;font-size:11.5px!important}
+/* qué malla se está viendo (plan 2017): una nota, sin caja */
+.mallaNote{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:6px 0 8px!important;max-width:none!important;
+  font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--muted)!important;text-align:left!important}
+.mallaNote b{font-weight:600;color:var(--ink)}
+/* Más: «Preferencias» con el mismo peso que el resto de los enlaces, y la nota de los horarios sin caja */
+.i2-pref{font-size:14px!important;font-weight:700!important}
+#info .note{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:8px 0 0!important;max-width:none!important;
+  font-size:11.5px!important;line-height:1.5!important;color:var(--muted)!important;text-align:left}
+.rs-txt{font-size:13px;color:var(--muted)}

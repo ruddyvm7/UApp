@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="app/complementos.css?v=3f51570cd653">
 <link rel="stylesheet" href="app/diseno-v2.css?v=fb191b1b36e6">
 <link rel="stylesheet" href="app/diseno-a.css?v=edef5094078e">
+<link rel="stylesheet" href="app/pulido.css?v=190bd939ba95">
 <link rel="stylesheet" href="estudiar/estudiar.css?v=0774906a5620">
 <link rel="stylesheet" href="respaldo/respaldo.css?v=bf82b5fb950c">
 <link rel="stylesheet" href="envivo/envivo.css?v=62d76a19738c">
@@ -158,8 +159,8 @@
     </div>
     <div id="convBox"></div>
     <div id="calcCards"></div>
-    <div class="note" style="margin-top:12px">Escribe las notas en formato <b>10 a 70</b> (10 = 1,0 · 55 = 5,5 · 70 = 7,0). El <b>parcial</b> es tu nota acumulativa (controles, presentaciones — cada profesor la arma a su criterio). No se ingresa nota de examen: la calculadora te dice si apruebas, quedas con derecho a examen o repruebas <b>solo con tus evaluaciones</b>.</div>
-    <div class="disc" style="margin-top:12px">⚠️ Herramienta de apoyo <b>referencial</b>, no oficial. Las ponderaciones y la relación créditos–horas están sujetas a confirmación con la Dirección de Carrera. Confirma siempre con tu profesor y el syllabus.</div>
+    <details class="u-mas"><summary>Cómo se escriben las notas</summary><p>Escribe las notas en formato <b>10 a 70</b> (10 = 1,0 · 55 = 5,5 · 70 = 7,0). El <b>parcial</b> es tu nota acumulativa (controles, presentaciones; cada profesor la arma a su criterio). No se ingresa nota de examen: la calculadora te dice si apruebas, quedas con derecho a examen o repruebas <b>solo con tus evaluaciones</b>.</p></details>
+    <p class="u-pie">Las ponderaciones y la relación créditos–horas están sujetas a confirmación con la Dirección de Carrera. Confirma siempre con tu profesor y el syllabus.</p>
   </div>
 </section>
 <section id="estudio" style="display:none"><div class="wrap">
@@ -186,23 +187,21 @@
     <button class="on" data-h="fit">Disponibles para mí</button>
     <button data-h="mine">Mi horario</button>
   </div>
-  <p class="boardhint" id="horHint">Toca los ramos que inscribiste para marcarlos. Luego revisa "Mi horario" y se reflejarán en Mis pruebas.</p>
+  <p class="boardhint" id="horHint">Toca los ramos que inscribiste para marcarlos: aparecerán en «Mi horario» y en Fechas.</p>
   <div id="horTally" class="hortally" role="status" aria-live="polite" style="display:none"></div>
   <div id="horList"></div>
 </div></section>
 
 <section id="plan" style="display:none"><div class="wrap">
-  <button type="button" class="volver" id="planVolver">← Volver a Horario</button>
-  <h1 class="mh serif">Planificador de carga</h1>
-  <div class="msub">Cruza tu avance con la oferta del trimestre y propone qué tomar, sin choques de horario.</div>
-  <div class="discrow">
-    <div class="disc" style="margin:0;flex:1">⚠️ Propuesta <b>referencial</b>, no es una inscripción oficial. Confirma siempre con tu malla y con Registro Curricular antes de inscribir.</div>
+  <div class="u-cab">
+    <button type="button" class="volver" id="planVolver">← Volver a Horario</button>
     <button type="button" class="mSwBtn pdfBtn" id="dlPlan" title="Generar el respaldo en PDF de tu toma de carga: avance declarado, ramos elegidos y verificaciones" aria-label="Generar el respaldo en PDF de tu toma de carga">PDF</button>
   </div>
+  <h1 class="mh serif">Planificador de carga</h1>
+  <div class="msub">Cruza tu avance con la oferta del período y propone qué tomar, sin choques de horario.</div>
   <div id="solicBox" style="display:none"></div>
   <div id="planOut" style="margin-top:6px"></div>
-  <div class="note" style="margin-top:12px"><b>📌 A tener en cuenta:</b> se priorizan los ramos <b>reprobados</b> y los del <b>nivel más bajo pendiente</b>, respetando prerrequisitos y los topes de <b id="planNivTope">4 niveles consecutivos</b> y <b>30 créditos</b>.</div>
-  <div class="note" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">La carga se rige por: <a class="doclink" id="lnkReg" href="javascript:void(0)">📖 Reglamento del Estudiante</a> <a class="doclink" id="lnkCirc" href="javascript:void(0)">📄 Circular N°05/2026</a></div>
+  <p class="u-pie">Se priorizan los ramos <b>reprobados</b> y los del <b>nivel más bajo pendiente</b>, respetando prerrequisitos y los topes de <b id="planNivTope">4 niveles consecutivos</b> y <b>30 créditos</b>. Normativa: <a class="doclink" id="lnkReg" href="javascript:void(0)">Reglamento del Estudiante</a> <a class="doclink" id="lnkCirc" href="javascript:void(0)">Circular N°05/2026</a></p>
 </div></section>
 
 <section id="pru" style="display:none"><div class="wrap">
@@ -216,8 +215,8 @@
   </div>
   <div id="inscBox" class="inscbox" style="display:none"></div>
   <div id="pruList"></div>
-  <div class="pinfo" style="margin-top:14px"><b>Fechas relevantes del 3er trimestre 2026.</b> Inicio de clases: lun 7 sep · Modificación de inscripción: 7–11 sep · Receso de Fiestas Patrias: 14–18 sep · Feriado: 12 oct · Solicitudes de rebaja de carga: 9–13 nov · Plazo 2ª evaluación regular: 6 nov · Última evaluación regular y fin del período lectivo: vie 4 dic · Examen de repetición: 9–11 dic.<br><span style="font-size:.72rem;opacity:.8">Fuente: Calendario Académico 2026, Resolución de Rectoría N°289/2025.</span></div>
-  <p class="note">Fechas oficiales de la Carrera (TECH · 3er trimestre 2026). Algunas asignaturas tienen distinta fecha según sección (S1/S2/S3); revisa la tuya. La actividad acumulativa no tiene fecha fija.</p>
+  <div class="pinfo" data-solo="tech" style="margin-top:14px"><b>Fechas relevantes del 3er trimestre 2026.</b> Inicio de clases: lun 7 sep · Modificación de inscripción: 7–11 sep · Receso de Fiestas Patrias: 14–18 sep · Feriado: 12 oct · Solicitudes de rebaja de carga: 9–13 nov · Plazo 2ª evaluación regular: 6 nov · Última evaluación regular y fin del período lectivo: vie 4 dic · Examen de repetición: 9–11 dic.<br><span style="font-size:.72rem;opacity:.8">Fuente: Calendario Académico 2026, Resolución de Rectoría N°289/2025.</span></div>
+  <p class="note u-pie" data-solo="tech">Fechas oficiales de la Carrera (TECH · 3er trimestre 2026). Algunas asignaturas tienen distinta fecha según sección (S1/S2/S3); revisa la tuya. La actividad acumulativa no tiene fecha fija.</p>
 </div></section>
 
 <section id="info" style="display:none"><div class="wrap">
@@ -463,13 +462,13 @@
 <script src="app/base.js?v=6342bcbb2631"></script>
 <script src="app/malla.js?v=95390007e013"></script>
 <script src="app/solicitud.js?v=9427f540179a"></script>
-<script src="app/horarios.js?v=98a592ef9ab7"></script>
-<script src="app/pruebas.js?v=ad4d84dc1c20"></script>
+<script src="app/horarios.js?v=2a7fea8dc9db"></script>
+<script src="app/pruebas.js?v=2e0fc029dcb8"></script>
 <script src="app/mural.js?v=ac71b8f6d149"></script>
 <script src="app/dona.js?v=df39d4f8029b"></script>
 <script src="app/sw-registro.js?v=85f19586b653"></script>
 <script src="app/accesibilidad.js?v=30dbc372b0d7"></script>
-<script src="app/jornadas.js?v=84956f30e03b"></script>
+<script src="app/jornadas.js?v=11aa7893a199"></script>
 <script src="app/cierre-periodo.js?v=93092fdf94f9"></script>
 <script src="app/evaluaciones.js?v=e186493ca958"></script>
 <script src="app/inicio.js?v=0d388562ac5b"></script>

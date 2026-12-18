@@ -259,9 +259,11 @@ function renderPru(mode,dest){
   if(!dest && typeof aplicaVisPru==="function")aplicaVisPru();
   if(!pruebasVisibles()){
     if(ib){ib.style.display="none";ib.innerHTML="";}
-    if(el)el.innerHTML='<div class="pcard"><b>📅 El calendario de evaluaciones de este período todavía no está publicado.</b><br>'+
-      'La Carrera lo dará a conocer más adelante y, cuando eso ocurra, aparecerá aquí con las fechas de cada ramo.<br>'+
-      'Mientras tanto, abajo tienes las <b>fechas generales del período</b> según el calendario académico oficial. Mantente atento al <b>Mural</b>.</div>';
+    /* v2.15 · estado vacío, sin caja. Las fechas generales del período solo están cargadas para el trimestre TECH */
+    if(el)el.innerHTML='<div class="u-vacio"><b>El calendario de evaluaciones de este período todavía no está publicado.</b>'+
+      '<span>La Carrera lo dará a conocer más adelante y, cuando eso ocurra, aparecerá aquí con las fechas de cada ramo. '+
+      (PRU_REG==="tri"?'Mientras tanto, abajo tienes las <b>fechas generales del período</b> según el calendario académico oficial. ':'')+
+      'Mantente atento al <b>Mural</b>.</span></div>';
     return;
   }
   if(!dest){
@@ -314,7 +316,7 @@ function renderPru(mode,dest){
     const vivas=orden.filter(x=>!x.t.term), listas=orden.filter(x=>x.t.term);
     cuerpo=vivas.map(x=>x.t.html).join("")+(listas.length?`<div class="eya-sep">Ya pasaron todas sus fechas</div>`+listas.map(x=>x.t.html).join(""):"");
   } else cuerpo=tarjetas.map(t=>t.html).join("");
-  el.innerHTML=(PRU_NOTE?`<div class="pinfo">📅 ${PRU_NOTE}</div>`:"")+cuerpo;
+  el.innerHTML=(PRU_NOTE?`<div class="pinfo">${PRU_NOTE}</div>`:"")+cuerpo;
 }
 /* ---------- Todas las pruebas (calendario completo, en ventana) ---------- */
 var allPruModal=document.getElementById("allPruModal");
@@ -342,6 +344,8 @@ function aplicaVisPru(){
   var barra=sec.querySelector(".horBtns"); if(barra)barra.style.display=on?"":"none";
   sec.querySelectorAll(".note").forEach(function(x){ x.style.display=on?"":"none"; });
   sec.querySelectorAll(".pinfo").forEach(function(x){ x.style.display=""; });   /* las fechas del período siempre se ven */
+  /* v2.15 · las notas escritas para el trimestre TECH no van en las jornadas semestrales, tengan o no publicado su calendario */
+  if(PRU_REG!=="tri")sec.querySelectorAll('[data-solo="tech"]').forEach(function(x){ x.style.display="none"; });
   var sub=sec.querySelector(".msub");
   if(sub){
     if(sub.textContent!==MSG_PRU_PEND)sub.dataset.orig=sub.textContent;

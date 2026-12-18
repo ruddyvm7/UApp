@@ -8,7 +8,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | Ruta | Qué es |
 |---|---|
 | `index.html` | La app: solo el HTML de las secciones (unas 460 líneas). Desde la v2.9 el diseño y el código están en `app/`. |
-| `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css`, `diseno-v2.css` y, desde la v2.11, `diseno-a.css` (estilo A «Granate sobrio»: letra Geist, granate `#8E1F24` sobre crema, Dona flotante y bienvenida con ilustración). Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
+| `app/` | El código de la app por sección, en el orden en que se carga: `base.js` (calendario por jornada, ayudas comunes), `malla.js` (malla, documentos PDF, qué se puede tomar), `solicitud.js` (formulario de toma de carga), `horarios.js` (normas, topes, planificador, rejillas), `pruebas.js` (evaluaciones y ponderaciones), `mural.js` (avisos y conexión con Supabase), `dona.js` (respaldo legal y chat), `sw-registro.js`, `accesibilidad.js`, `jornadas.js`, `cierre-periodo.js`, `evaluaciones.js`, `inicio.js`, `extras-horario.js` y `extras-avance.js`. El diseño: `base.css`, `complementos.css`, `diseno-v2.css`, desde la v2.11 `diseno-a.css` (estilo A «Granate sobrio»: letra Geist, granate `#8E1F24` sobre crema, Dona flotante y bienvenida con ilustración) y, desde la v2.15, `pulido.css` (limpieza visual: va al final y fija cómo se ve el texto de apoyo; ver la regla 9). Son scripts clásicos que comparten el ámbito global: una función se puede usar desde otro archivo, pero solo después de que ese archivo se cargó. |
 | `estudiar/estudiar.js` | Código de Estudiar, más el índice de los mazos (lo escribe `versionar.py`). |
 | `estudiar/estudiar.css` | Estilos de Estudiar. Todas sus clases empiezan con `es-`. |
 | `estudiar/lab.js` | Desde la v2.12: la conexión de Iuris Lab con Supabase (puntos, ranking del mes, apodo e invitaciones de Tres vidas). Se carga antes de `estudiar.js` y expone `window.__lab`. Sin conexión todo falla en silencio y los puntos quedan pendientes en el teléfono. |
@@ -22,7 +22,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `manifest.json`, íconos | Instalación como app. En la v2.8.2 se borraron cinco íconos que ya nadie usaba; en la v2.14, el logo del CCEE (UApp es institucional). |
 | `panel-admin.html`, `panel/panel.js` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa; desde la v2.9 su código está en `panel/panel.js` (un módulo) y el service worker no lo guarda. |
 | `carga-2026/` | Página aparte de la coordinación (carga académica), con su código en `carga.js`. El service worker no la guarda. Toma la malla y los horarios de `datos/tech.js`. |
-| `demo/` | Versión de prueba (miuapp.cl/demo, v2.13.6), para presentar UApp: la app real con datos ficticios (un estudiante de 3er año TECH o de 2º año Diurno), selectores de sede (Providencia, El Llano, Talca y Temuco; por ahora todas con los datos de Temuco), de jornada (Diurno o TECH) y del momento del año (toma de carga, día de clases, exámenes, vacaciones), y un recorrido guiado. `simulador.js` mueve el reloj, guarda todo en la pestaña (sessionStorage, nunca en los datos reales) y reemplaza la base por datos de ejemplo; Dona responde preguntas de ejemplo con el texto literal de los artículos; los formularios de la Carrera no se abren y la solicitud de toma de carga manual no se muestra. `guia.js` y `guia.css` son la franja, la bienvenida y el recorrido. Desde la v2.14 la prueba muestra además la propuesta de imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa: `marca-ua.css` (rojo `#DA291C`, gris `#3D3935`, letras Montserrat y Barlow Condensed de `fuentes/`, todo bajo `body.marca-ua`) y `marca-ua.js` (identificador en la cabecera y logo protocolar `ua-protocolar.png` en la bienvenida y el pie). `marca-ua.css` lo arma `_desarrollo/demo/marca/generar.py` traduciendo los colores de las hojas de la app (más `cabeza.css` y `mano.css`, a mano): si cambian las hojas, se vuelve a correr. **`demo/index.html` no se edita a mano:** lo arma `_desarrollo/demo/armar-demo.py` desde `index.html` (lo llama `versionar.py`). El service worker no la guarda. Los avisos y el ranking de ejemplo están en `simulador.js`; al cambiar los períodos de `datos/tech.js`, revisar las fechas de sus momentos (`MOMENTOS`). |
+| `demo/` | Versión de prueba (miuapp.cl/demo, v2.13.6), para presentar UApp: la app real con datos ficticios (un estudiante de 3er año TECH o de 2º año Diurno), selectores de sede (Providencia, El Llano, Talca y Temuco; por ahora todas con los datos de Temuco), de jornada (Diurno o TECH) y del momento del año (toma de carga, día de clases, exámenes, vacaciones), y un recorrido guiado. `simulador.js` mueve el reloj, guarda todo en la pestaña (sessionStorage, nunca en los datos reales) y reemplaza la base por datos de ejemplo; Dona responde preguntas de ejemplo con el texto literal de los artículos; los formularios de la Carrera no se abren y la solicitud de toma de carga manual no se muestra. `guia.js` y `guia.css` son la franja, la bienvenida y el recorrido. Desde la v2.14 la prueba muestra además la imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa: `marca-ua.css` (rojo `#DA291C`, gris `#3D3935`, letras Montserrat y Barlow Condensed de `fuentes/`, todo bajo `body.marca-ua`) y `marca-ua.js` (logo protocolar `ua-protocolar.png` en la cabecera, la bienvenida y el pie). Desde la v2.15, por pedido de la Facultad, el logo va en la cabecera **al lado del nombre de la app** («UApp · Carrera de Derecho»), completo, sin alterar y con su área de reserva (el ancho de la «U» del escudo a cada lado: Manual, págs. 14 a 19); en teléfonos angostos o con nombres de sede largos, la cabecera cede por partes (`ajustar()` en `marca-ua.js`). El 18 de diciembre de 2026 la Facultad informó que aplicar la marca según su manual no requiere autorización de otra área. `marca-ua.css` lo arma `_desarrollo/demo/marca/generar.py` traduciendo los colores de las hojas de la app (más `cabeza.css` y `mano.css`, a mano) y repitiendo completa `app/pulido.css`, para que la limpieza visual mande también dentro de la marca: si cambian las hojas, se vuelve a correr (`pip install tinycss2`). **`demo/index.html` no se edita a mano:** lo arma `_desarrollo/demo/armar-demo.py` desde `index.html` (lo llama `versionar.py`). El service worker no la guarda. Los avisos y el ranking de ejemplo están en `simulador.js`; al cambiar los períodos de `datos/tech.js`, revisar las fechas de sus momentos (`MOMENTOS`). |
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
@@ -97,7 +97,7 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
    cargados desde `index.html` con `?v=0` (luego `versionar.py` pone la versión real).
 2. **Prefijo por sección** en toda clase o id nuevo, para que no choquen: `es-` en Estudiar, `rs-` en Respaldo y `ev-` en
    el modo en vivo. Otros ya en uso: `jov-` (bienvenida), `es-cab` (cabecera de Iuris Lab), `i2-` (Inicio), `sem-` (Esta semana), `cv-` (conversor de puntaje), `pr-` (promedio),
-   `mv-` (malla), `guia-`, `dona-`.
+   `mv-` (malla), `guia-`, `dona-`, `u-` (texto de apoyo y plegables de toda la app, v2.15).
 3. **Separar lo que calcula de lo que dibuja.** Las funciones que calculan (próxima evaluación, repaso espaciado,
    promedios) no deben tocar la pantalla. Así se prueban solas y se podrían reutilizar si algún día la app pasa a un framework.
 4. **No cambiar las claves guardadas en el teléfono** (tabla de abajo) sin migrar lo guardado, o el estudiante pierde su avance.
@@ -117,6 +117,21 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
    se ejecuta. Por eso no se escribe `<script>` sin `src`, ni `onclick="…"`, ni enlaces `javascript:`: los botones se
    conectan desde el código (`boton.onclick = …`). `pruebas-csp.js` lo revisa. Un servicio nuevo (otra biblioteca u
    otro servidor de datos) hay que agregarlo a la política en la página.
+
+9. **El contenido manda; lo que lo explica va pequeño (v2.15, `app/pulido.css`).** Horarios, ramos, fechas y notas son
+   el contenido. El texto de apoyo tiene tres niveles y ninguno lleva caja: la **bajada** bajo el título (`.lead`, `.msub`),
+   la **nota** (`.u-nota`; si necesita detalle, un `<details class="u-mas">` que muestra el resumen y pliega el resto) y el
+   **pie** de la sección (`.u-pie`: fuentes, normativa, dónde se guardan los datos). Las listas largas y las reglas de
+   cálculo van plegadas (`<details class="u-plegable">`, con la cuenta en `.u-cuenta`). Lo único que conserva un borde de
+   color es lo que pide una acción (`.u-aviso`), y nunca va plegado. Cuando no hay nada que mostrar va un **estado
+   vacío** (`.u-vacio`): una frase en `<b>` que lo dice y, en un `<span>` pequeño, qué hacer; sin caja. Para llevar a la
+   oferta completa desde un texto está `enlaceTodosHor()` (`app/horarios.js`). Sin emojis en notas, botones ni etiquetas nuevas, y
+   sin advertencias genéricas del tipo «referencial, no oficial»: eso lo dicen los Términos. `pulido.css` solo usa las
+   variables de color de la app (`--ink`, `--muted`, `--card`, `--cb`, `--wine`…), así sirve en el tema claro, el oscuro,
+   el de alto contraste y con la imagen de la marca UA; `pruebas-pulido.js` lo revisa.
+   Una nota escrita para una sola jornada lo dice en el HTML: las de Fechas que hablan del trimestre TECH llevan
+   `data-solo="tech"` y `aplicaVisPru()` (`app/pruebas.js`) las oculta en las jornadas semestrales, tengan o no
+   publicado su calendario.
 
 ## Agregar o corregir tarjetas
 
@@ -233,6 +248,11 @@ primera clase; terminadas las clases muestra la semana de exámenes (TECH y Diur
 manifiesto, Términos y Privacidad, mazos, Dona y su función con IA, versión de prueba) y a quién llegan los reportes:
 en TECH Temuco, al CCEE; en las demás jornadas y en la versión de prueba, al equipo de UApp (`window.__canalCCEE`, en
 `app/base.js`).
+`pruebas-pulido.js` (v2.15) revisa la limpieza visual: que el Planificador no muestre la advertencia «propuesta
+referencial», que «No incluidos» y las reglas queden plegados y los avisos que piden una acción, a la vista; las notas de
+Horario, Fechas y Calculadora, los estados vacíos (Horario, «Mi horario», Planificador y Fechas sin calendario) y que
+`app/pulido.css` no traiga colores propios. También, dos arreglos de la misma versión: que Diurno y Vespertino regular no
+vean en Fechas las notas del trimestre TECH y que un ramo sin horario de clases marcado se distinga.
 `pruebas-demo.js` (v2.13.6) revisa la versión de prueba: que esté al día con `index.html`, que no se conecte a la base ni
 toque los datos reales del navegador, lo que muestra cada momento del año, la toma de carga con el Planificador y la
 solicitud (sin abrir el formulario) y que Dona cite los artículos con su texto literal. El recorrido guiado se revisa en

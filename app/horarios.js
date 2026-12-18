@@ -334,9 +334,10 @@ function renderAllHor(filtro,encabezado){
     if(filtro){ ses=ses.filter(se=>filtro(k,se)); if(!ses.length){ocultos++;return;} }
     h+=`<div class="hgrp serif">${HOR[k].l}</div>`+buildTable(ses,k,true)+notaAutonomos(k,ses)+(HOR[k].note?`<div class="hnote">${HOR[k].note}</div>`:"");
   });
-  if(filtro&&ocultos)h+=`<div class="hnote">Se ocultaron ${ocultos} bloque${ocultos===1?"":"s"} de horario que no corresponden a tu situación. Toca <b>“Todos los horarios”</b> para verlos.</div>`;
+  if(filtro&&ocultos)h+=`<p class="u-nota u-ocultos">${ocultos===1?"Hay 1 bloque de horario más que no corresponde":"Hay "+ocultos+" bloques de horario más que no corresponden"} a tu situación. <button type="button" class="u-enlace" id="verTodosHor">Ver todos los horarios</button></p>`;
   horList.innerHTML=h;
   bindHorCells(horList);
+  var _vt=document.getElementById("verTodosHor"); if(_vt)_vt.onclick=function(){ var b=document.getElementById("toAllHor"); if(b)b.click(); };
 }
 /* Ramos que se inscriben pero no tienen clase en sala: se listan aparte */
 function notaAutonomos(k,ses){
@@ -353,8 +354,7 @@ function notaAutonomos(k,ses){
       (cr?' <span class="ac-sct">'+cr+' SCT</span>':"")+'</button>');
   });
   if(!chips.length)return "";
-  return '<div class="autobox"><b>📌 Sin horario de clases</b> — se inscriben igual y <b>suman créditos</b>; '+
-         'son actividades que se realizan de forma autónoma. Tócalos para marcarlos.'+
+  return '<div class="autobox"><b>Sin horario de clases</b> <span class="autobox-t">Actividades autónomas: se inscriben igual y suman créditos. Tócalas para marcarlas.</span>'+
          '<div class="autochips">'+chips.join("")+'</div></div>';
 }
 function bindHorCells(root){
@@ -408,9 +408,19 @@ function bindHorCells(root){
     td.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();td.onclick();}};
   });
 }
+/* v2.15 · enlace «Todos los horarios» dentro de un texto: abre la misma ventana que el botón de arriba */
+function enlaceTodosHor(){ return '<button type="button" class="u-enlace" data-abre="todos-hor">Todos los horarios</button>'; }
+function atarEnlacesTodosHor(raiz){
+  (raiz||document).querySelectorAll('.u-enlace[data-abre="todos-hor"]').forEach(function(b){
+    b.onclick=function(){ var t=document.getElementById("toAllHor"); if(t)t.click(); };
+  });
+}
 function renderMineHor(){
   const ids=Object.keys(insc).map(Number);
-  if(!ids.length){horList.innerHTML=`<div class="pcard">Aún no marcas ramos. En <b>"Todos los horarios"</b> toca los ramos que inscribiste y aquí verás solo tu horario.</div>`;return;}
+  if(!ids.length){
+    horList.innerHTML='<div class="u-vacio"><b>Aún no marcas ramos.</b><span>Toca los que inscribiste en '+enlaceTodosHor()+' y aquí verás solo tu horario.</span></div>';
+    atarEnlacesTodosHor(horList); return;
+  }
   let ses=[];ids.forEach(id=>{const blk=HOR[insc[id]];if(!blk)return;blk.s.forEach(se=>{const sid=(se[6]!=null)?se[6]:OFER[se[3]];if(sid===id)ses.push(se);});});
   horList.innerHTML=`<div class="hgrp serif">Mi horario</div>`+buildTable(ses,null,false);
 }
@@ -427,21 +437,24 @@ function renderFitHor(){
   var cab, filtro;
 
   if(!conf){
-    cab='<div class="pcard fitnote">Mostrando la oferta del <b>'+etqPlan+'</b>, que es la malla que tienes activa. '+
-        'Para afinar por tu avance, revisa tu progreso en <b>Avance Curricular</b>.</div>';
+    cab='<p class="u-nota fitnote">Oferta del <b>'+etqPlan+'</b>, la malla que tienes activa. '+
+        'Para afinarla por tu avance, revisa tu progreso en <b>Avance Curricular</b>.</p>';
     filtro=function(k){ return soloPlan(k); };
   }else if(!a.hasAvance){
-    cab='<div class="pcard fitnote">Para mostrarte <b>solo lo que puedes tomar</b>, primero marca tu avance en <b>Avance Curricular</b>: toca los ramos que ya aprobaste.<br>'+
+    /* v2.15 · pide una acción: es un aviso (borde de color), con su enlace */
+    cab='<div class="u-aviso">Para mostrarte <b>solo lo que puedes tomar</b>, primero marca tu avance en <b>Avance Curricular</b>: toca los ramos que ya aprobaste. '+
         'Por ahora ves toda la oferta del <b>'+etqPlan+'</b>.'+notaPlan+
-        '<br><button type="button" class="mSwBtn" id="toMalla" style="margin-top:8px">📚 Ir a Avance Curricular</button></div>';
+        ' <button type="button" class="u-enlace" id="toMalla">Ir a Avance Curricular</button></div>';
     filtro=function(k){ return soloPlan(k); };
   }else{
     var hasta=(a.techo!=null?a.techo:(a.anchor+a.tope-1)), N=(a.pref==="S"?"semestre":"nivel");
     var rango=(a.anchor===hasta)?('el <b>'+N+' '+a.anchor+'</b>'):('desde el <b>'+N+' '+a.anchor+'</b> hasta el <b>'+N+' '+hasta+'</b>');
-    cab='<div class="pcard fitnote">Oferta del <b>'+etqPlan+'</b> que <b>puedes tomar</b> según tu avance: '+rango+'. '+
+    var rangoCorto=(a.anchor===hasta)?('<b>'+N+' '+a.anchor+'</b>'):('<b>'+(N==="semestre"?"semestres":"niveles")+' '+a.anchor+' a '+hasta+'</b>');
+    cab='<details class="u-mas fitnote"><summary>Oferta según tu avance: <b>'+etqPlan+'</b> · '+rangoCorto+'</summary><p>'+
+        'Ves la oferta del '+etqPlan+' que puedes tomar: '+rango+'. '+
         'Se ocultan los ramos aprobados y los que aún no tienen prerrequisitos cumplidos; los reprobados sí aparecen.'+
-        (a.limitado?' <b>No se ofrecen asignaturas de niveles superiores al que cursas</b>: el rango del art. 17 está previsto para recuperar lo pendiente, no para adelantar.':'')+
-        notaPlan+'</div>';
+        (a.limitado?' No se ofrecen asignaturas de niveles superiores al que cursas: el rango del art. 17 está previsto para recuperar lo pendiente, no para adelantar.':'')+
+        notaPlan+'</p></details>';
     filtro=function(k,se){ return soloPlan(k) && _porQueNo(k,se,a)===null; };
   }
 
@@ -454,11 +467,15 @@ function renderFitHor(){
       if(!HOR[k].s.length)return;
       if(_bloqueAdmitido(k))hayAlgo=true; else hayOtroPlan=true;
     });
+    /* v2.15 · estado vacío: lo que no hay, en una frase; qué hacer, en pequeño y con el enlace a la oferta completa */
     var msg = !hayAlgo && hayOtroPlan
-      ? 'Toda la oferta de este período corresponde al <b>'+(P.cur==="na"?"Plan Ajustado":"Plan No Ajustado")+'</b>, distinto al que tienes seleccionado.<br>'+
-        'Si ese es tu plan, cámbialo en <b>Avance Curricular</b> con el botón de malla. También puedes ver la oferta completa en <b>“Todos los horarios”</b>.'
-      : 'No quedan ramos disponibles con tu avance actual. Abre <b>“Todos los horarios”</b> arriba, o consulta en la Dirección de Carrera.';
-    horList.innerHTML=cab+'<div class="pcard fitnote">'+msg+'</div>';
+      ? '<b>Toda la oferta de este período corresponde al '+(P.cur==="na"?"Plan Ajustado":"Plan No Ajustado")+', distinto al que tienes seleccionado.</b>'+
+        '<span>Si ese es tu plan, cámbialo en <b>Avance Curricular</b> con el botón de malla. También puedes ver la oferta completa en '+enlaceTodosHor()+'.</span>'
+      : '<b>No quedan ramos disponibles con tu avance actual.</b>'+
+        '<span>Revisa la oferta completa en '+enlaceTodosHor()+' o consulta en la Dirección de Carrera.</span>';
+    horList.innerHTML=cab+'<div class="u-vacio">'+msg+'</div>';
+    var bm2=document.getElementById("toMalla"); if(bm2)bm2.onclick=function(){go("malla");};
+    atarEnlacesTodosHor(horList);
   }
   renderHorTally();
   renderMiniHor();
@@ -785,23 +802,26 @@ function planProposeTECH(){
   excl.sort((a,b)=>a.c.t-b.c.t);
   const apCount=C_.filter(c=>S_[c.id]==="ok").length;
   let h="";
+  const crSel=chosen.reduce((s,x)=>s+(creditsOf(x.c.id)||0),0);
+  /* v2.15 · lo que pide una acción queda a la vista, arriba; lo que solo explica va plegado al final */
+  if(apCount===0)h+=`<p class="u-aviso">Aún no marcas ramos aprobados. Hazlo en <b>Avance Curricular</b> para una propuesta real.</p>`;
   if(chosen.length){
-    h+=`<div class="hgrp serif">Ramos propuestos (${chosen.length})</div>`;
-    h+=`<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">✅ Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las ${chosen.length} secciones propuestas.${extra.length?" Las que requieren solicitud no se marcan.":""}</div></div>`;
+    h+=`<div class="hgrp serif">Ramos propuestos (${chosen.length})${crSel?`<span class="u-dato">${crSel} SCT</span>`:''}</div>`;
+    h+=`<div class="pusar"><button type="button" class="pusar-btn" id="usarProp">Usar esta propuesta en Mi horario</button><div class="pusar-t">Marca en Horario las ${chosen.length} secciones propuestas.${extra.length?" Las que requieren solicitud no se marcan.":""}</div></div>`;
     const pintaRamo=({c,o,topes})=>{
-      const rep=S_[c.id]==="no"?' <span class="pflag">repite · obligatorio</span>':(c.t===anchor?' <span class="pflag2">nivel obligatorio</span>':'');
+      const rep=S_[c.id]==="no"?' <span class="pflag">Repite · obligatorio</span>':(c.t===anchor?' <span class="pflag2">Nivel obligatorio</span>':'');
       const todas=offById[c.id]||[o];
       const pinta=(op,dest)=>{
         const horas=op.sessions.map(se=>`${DIAS[se[0]].slice(0,3)} ${se[1]}–${se[2]}`).join(" · ");
         const sala=op.sessions[0][4],profe=op.sessions[0][5];
         const nrcs=[...new Set(op.sessions.map(se=>se[7]).filter(Boolean))];
-        return `<div class="${dest?'popt popt-on':'popt'}"><div class="pm">${op.label.split(" · ").slice(-1)[0]}${nrcs.length?' · <span class="pnrc">NRC '+nrcs.join(" / ")+'</span>':''}${dest?' <span class="pflag3">propuesta</span>':''}</div><div class="pt">${horas}${sala&&sala!=="—"?" · "+sala:""}${profe&&profe!=="—"?" · "+profe:""}</div></div>`;
+        return `<div class="${dest?'popt popt-on':'popt'}"><div class="pm">${op.label.split(" · ").slice(-1)[0]}${nrcs.length?' · <span class="pnrc">NRC '+nrcs.join(" / ")+'</span>':''}${dest?' <span class="pflag3">Propuesta</span>':''}</div><div class="pt">${horas}${sala&&sala!=="—"?" · "+sala:""}${profe&&profe!=="—"?" · "+profe:""}</div></div>`;
       };
       const otras=topes?[]:todas.filter(x=>x!==o);
-      const av=topes?('<div class="pautor">📝 <b>Requiere toma de carga manual.</b> '+
+      const av=topes?('<div class="pautor"><b>Requiere toma de carga manual.</b> '+
         topes.map(function(t){return "Tope de <b>"+t.min+" min</b> con <b>"+t.con+"</b> ("+t.dias+" "+t.t0+"–"+t.t1+" · "+t.pct+"% de la asignatura).";}).join(" ")+
         ' Está dentro de lo que la normativa permite solicitar. Genera el <b>respaldo en PDF</b> y preséntalo con tu solicitud.</div>'):"";
-      h+=`<div class="pcard${topes?' pcard-sol':''}"><div class="pn">${c.n}${rep}</div><div class="pm" style="margin-bottom:4px">Nivel ${c.t}${otras.length?' · <b>'+todas.length+' secciones disponibles</b>, elige la que te acomode:':''}</div>`+
+      h+=`<div class="pcard${topes?' pcard-sol':''}"><div class="pn">${c.n}${rep}</div><div class="pm">Nivel ${c.t}${otras.length?' · '+todas.length+' secciones: elige la que te acomode':''}</div>`+
          pinta(o,true)+otras.map(x=>pinta(x,false)).join("")+av+`</div>`;
     };
     chosen.forEach(pintaRamo);
@@ -810,21 +830,28 @@ function planProposeTECH(){
          `<div class="pdesc">Estos ramos abren un tope de horario que <b>la normativa permite autorizar</b>: ocurren en bloques online y no superan el 50% de las horas semanales. No se inscriben en Banner: se piden por <b>toma de carga manual</b>.</div>`;
       extra.forEach(pintaRamo);
     }
+    if(offById[51]&&state[51]!=="ok")h+=`<p class="u-nota">El <b>Seminario de Investigación Jurídica</b> está en la oferta, pero lo inscribe la Carrera mediante formulario: no lo eliges tú.</p>`;
     h+=`<div class="hgrp serif">Horario propuesto</div>`+buildTable([].concat(...chosen.map(x=>x.o.sessions)));
-  }else h+=`<div class="pcard">No hay ramos para proponer con las reglas actuales. Marca tu avance en Avance Curricular.</div>`;
-  if(excl.length){h+=`<div class="hgrp serif">No incluidos</div>`;excl.forEach(({c,r})=>h+=`<div class="pexc">• <b>${c.n}</b> (nivel ${c.t}) — ${r}</div>`);}
-  h+=`<div class="hgrp serif">A tener en cuenta</div>`;
-  const crSel=chosen.reduce((s,x)=>s+(creditsOf(x.c.id)||0),0);
-  h+=`<div class="presum">Tu nivel más bajo pendiente es <b>nivel ${anchor}</b>. En régimen trimestral el reglamento (Res. 009/2024, art. 17) permite cursar hasta <b>4 niveles consecutivos</b> desde ahí —hasta <b>nivel ${anchor+maxDif}</b>— inscribiendo primero lo reprobado del nivel más bajo. El máximo del período es <b>30 SCT</b>, sujeto a autorización (Circular N°05/2026, art. 10).${crSel?` Esta propuesta suma <b>${crSel} SCT</b>.`:''}${apCount===0?'<br><span style="color:#b3445a">Aún no marcas ramos aprobados — hazlo en Avance Curricular para una propuesta real.</span>':''}</div>`;
-  if(offById[51]&&state[51]!=="ok")h+=`<div class="pinfo">ℹ️ El <b>Seminario de Investigación Jurídica</b> está en la oferta, pero <b>lo inscribe la Carrera</b> mediante formulario — no lo eliges tú.</div>`;
+  }else{
+    /* v2.15 · «Marca tu avance» solo si no lo ha marcado (ese aviso ya va arriba); con avance, el motivo es la oferta */
+    h+='<div class="u-vacio">'+(apCount===0
+      ? '<b>No hay ramos para proponer con las reglas actuales.</b><span>Marca tu avance en <b>Avance Curricular</b>.</span>'
+      : '<b>No hay ramos para proponer con tu avance y la oferta de este período.</b><span>Revisa «Todos los horarios» en Horario o consulta en la Dirección de Carrera.</span>')+'</div>';
+    if(offById[51]&&state[51]!=="ok")h+=`<p class="u-nota">El <b>Seminario de Investigación Jurídica</b> está en la oferta, pero lo inscribe la Carrera mediante formulario: no lo eliges tú.</p>`;
+  }
+  /* v2.15 · lo que explica la propuesta va plegado: primero se ven los ramos y el horario */
+  if(excl.length){h+=`<details class="u-plegable"><summary>No incluidos <span class="u-cuenta">${excl.length}</span></summary><ul class="u-lista">`;excl.forEach(({c,r})=>h+=`<li class="pexc"><b>${c.n}</b><span>Nivel ${c.t} · ${r}</span></li>`);h+=`</ul></details>`;}
+  h+=`<details class="u-plegable"><summary>Cómo se arma esta propuesta</summary>`;
+  h+=`<div class="presum">Tu nivel más bajo pendiente es <b>nivel ${anchor}</b>. En régimen trimestral el reglamento (Res. 009/2024, art. 17) permite cursar hasta <b>4 niveles consecutivos</b> desde ahí —hasta <b>nivel ${anchor+maxDif}</b>— inscribiendo primero lo reprobado del nivel más bajo. El máximo del período es <b>30 SCT</b>, sujeto a autorización (Circular N°05/2026, art. 10).${crSel?` Esta propuesta suma <b>${crSel} SCT</b>.`:''}</div>`;
   h+=`<div class="pinfo">Coincidencias (Circular N°05/2026, art. 7): se autoriza excepcionalmente <b>una</b>, presencial o sincrónica, hasta el 50% de las horas semanales de ambas asignaturas, y nunca en tercera oportunidad (art. 8). Cuando existe, el planificador la muestra aparte, en «Además puedes solicitar».</div>`;
+  h+=`</details>`;
   out.innerHTML=h;
   var _ub=document.getElementById("usarProp");
   if(_ub) _ub.onclick=function(){ _usarPropuesta(chosen.map(function(x){ return {id:x.o.idB, key:x.o.key, n:x.c.n}; })); };
 }
 function planPropose(){ var r;
   try{ var _lc=document.getElementById("lnkCirc"), _N=_normasJornada();
-       if(_lc){ _lc.style.display=_N.circLabel?"":"none"; _lc.textContent="📄 "+_N.circLabel; _lc.onclick=function(e){e.preventDefault(); if(window.openDoc)window.openDoc(_N.circDoc);}; } }catch(e){} if(window.__planSem){ try{ if(window.__planSem()){ try{pintaSolicitud();}catch(e){} return; } }catch(e){ console.error("planSem:",e); } } planProposeTECH(); try{pintaSolicitud();}catch(e){} }
+       if(_lc){ _lc.style.display=_N.circLabel?"":"none"; _lc.textContent=_N.circLabel; _lc.onclick=function(e){e.preventDefault(); if(window.openDoc)window.openDoc(_N.circDoc);}; } }catch(e){} if(window.__planSem){ try{ if(window.__planSem()){ try{pintaSolicitud();}catch(e){} return; } }catch(e){ console.error("planSem:",e); } } planProposeTECH(); try{pintaSolicitud();}catch(e){} }
 var _pb=document.getElementById("planBtn");if(_pb)_pb.onclick=planPropose;
 /* Pruebas ejemplo */
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
