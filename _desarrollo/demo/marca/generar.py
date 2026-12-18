@@ -27,6 +27,12 @@ HOJAS = ["app/base.css", "app/complementos.css", "app/diseno-v2.css", "app/disen
 VISUAL = re.compile(r"color|background|border|shadow|radius|font-family|outline|fill|stroke")
 COMPLETAS = {"app/pulido.css"}  # se repiten enteras (no solo los colores), para que manden sobre las hojas anteriores
 SRC = Path(__file__).resolve().parent  # cabeza.css y mano.css, junto a este archivo
+ADELANTO = APP / "demo" / "adelanto"   # si la prueba va una versión adelante (adelanto.py), sus hojas están aquí
+
+
+def hoja(h):
+    """La hoja que carga la versión de prueba: la del adelanto si está ahí; si no, la de la app."""
+    return ADELANTO / h if (ADELANTO / h).is_file() else APP / h
 ROJO, GRIS, GRIS2 = "#DA291C", "#3D3935", "#6B6763"
 HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
 RGBA = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)")
@@ -134,7 +140,7 @@ def reglas(nodos, salida, media=None, completa=False):
 def main():
     salida = []
     for h in HOJAS:
-        nodos = tinycss2.parse_stylesheet((APP / h).read_text(encoding="utf-8"), skip_whitespace=True, skip_comments=True)
+        nodos = tinycss2.parse_stylesheet(hoja(h).read_text(encoding="utf-8"), skip_whitespace=True, skip_comments=True)
         antes = len(salida)
         reglas(nodos, salida, completa=h in COMPLETAS)
         print(h, len(salida) - antes, "reglas" + (" (completa)" if h in COMPLETAS else ""))

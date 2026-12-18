@@ -5,8 +5,10 @@
 const fs=require('fs'),path=require('path');const {JSDOM}=require('jsdom');
 const R=[];const ok=(n,c)=>R.push((c?'✅':'❌')+' '+n);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const RAIZ=path.join(__dirname,'..','..'), leer=r=>fs.readFileSync(path.join(RAIZ,r),'utf8');
-const base=fs.readFileSync(process.argv[2]||'trabajo.html','utf8');
+/* Mientras la v2.15 esté solo en la versión de prueba (adelanto.py), estas pruebas corren sobre el adelanto */
+const AD=require('./adelanto.js'), leer=AD.leer;
+const base=fs.readFileSync(process.argv[2]||AD.pagina(),'utf8');
+if(AD.hay&&!process.argv[2])console.log('(sobre la versión adelantada que muestra la prueba)');
 const stub=`<script>window.supabase={createClient:()=>({from:()=>({select:()=>({eq:()=>({eq:()=>({order:()=>Promise.resolve({data:[],error:null})})})}),insert:()=>Promise.resolve({error:null})})})};<\/script>`;
 const html=base.replace(/<script src="https:\/\/cdn[^>]*supabase[^>]*><\/script>/,stub);
 function abrir(url){return new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url,

@@ -22,7 +22,7 @@ Las carpetas que empiezan con «_» (como esta) **no se publican** en miuapp.cl,
 | `manifest.json`, íconos | Instalación como app. En la v2.8.2 se borraron cinco íconos que ya nadie usaba; en la v2.14, el logo del CCEE (UApp es institucional). |
 | `panel-admin.html`, `panel/panel.js` | Panel de la directiva para publicar avisos y evaluaciones (Supabase). Desde la v2.8.2 borra del depósito el archivo de un aviso cuando ya ningún aviso lo usa; desde la v2.9 su código está en `panel/panel.js` (un módulo) y el service worker no lo guarda. |
 | `carga-2026/` | Página aparte de la coordinación (carga académica), con su código en `carga.js`. El service worker no la guarda. Toma la malla y los horarios de `datos/tech.js`. |
-| `demo/` | Versión de prueba (miuapp.cl/demo, v2.13.6), para presentar UApp: la app real con datos ficticios (un estudiante de 3er año TECH o de 2º año Diurno), selectores de sede (Providencia, El Llano, Talca y Temuco; por ahora todas con los datos de Temuco), de jornada (Diurno o TECH) y del momento del año (toma de carga, día de clases, exámenes, vacaciones), y un recorrido guiado. `simulador.js` mueve el reloj, guarda todo en la pestaña (sessionStorage, nunca en los datos reales) y reemplaza la base por datos de ejemplo; Dona responde preguntas de ejemplo con el texto literal de los artículos; los formularios de la Carrera no se abren y la solicitud de toma de carga manual no se muestra. `guia.js` y `guia.css` son la franja, la bienvenida y el recorrido. Desde la v2.14 la prueba muestra además la imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa: `marca-ua.css` (rojo `#DA291C`, gris `#3D3935`, letras Montserrat y Barlow Condensed de `fuentes/`, todo bajo `body.marca-ua`) y `marca-ua.js` (logo protocolar `ua-protocolar.png` en la cabecera, la bienvenida y el pie). Desde la v2.15, por pedido de la Facultad, el logo va en la cabecera **al lado del nombre de la app** («UApp · Carrera de Derecho»), completo, sin alterar y con su área de reserva (el ancho de la «U» del escudo a cada lado: Manual, págs. 14 a 19); en teléfonos angostos o con nombres de sede largos, la cabecera cede por partes (`ajustar()` en `marca-ua.js`). El 18 de diciembre de 2026 la Facultad informó que aplicar la marca según su manual no requiere autorización de otra área. `marca-ua.css` lo arma `_desarrollo/demo/marca/generar.py` traduciendo los colores de las hojas de la app (más `cabeza.css` y `mano.css`, a mano) y repitiendo completa `app/pulido.css`, para que la limpieza visual mande también dentro de la marca: si cambian las hojas, se vuelve a correr (`pip install tinycss2`). **`demo/index.html` no se edita a mano:** lo arma `_desarrollo/demo/armar-demo.py` desde `index.html` (lo llama `versionar.py`). El service worker no la guarda. Los avisos y el ranking de ejemplo están en `simulador.js`; al cambiar los períodos de `datos/tech.js`, revisar las fechas de sus momentos (`MOMENTOS`). |
+| `demo/` | Versión de prueba (miuapp.cl/demo, v2.13.6), para presentar UApp: la app real con datos ficticios (un estudiante de 3er año TECH o de 2º año Diurno), selectores de sede (Providencia, El Llano, Talca y Temuco; por ahora todas con los datos de Temuco), de jornada (Diurno o TECH) y del momento del año (toma de carga, día de clases, exámenes, vacaciones), y un recorrido guiado. `simulador.js` mueve el reloj, guarda todo en la pestaña (sessionStorage, nunca en los datos reales) y reemplaza la base por datos de ejemplo; Dona responde preguntas de ejemplo con el texto literal de los artículos; los formularios de la Carrera no se abren y la solicitud de toma de carga manual no se muestra. `guia.js` y `guia.css` son la franja, la bienvenida y el recorrido. Desde la v2.14 la prueba muestra además la imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa: `marca-ua.css` (rojo `#DA291C`, gris `#3D3935`, letras Montserrat y Barlow Condensed de `fuentes/`, todo bajo `body.marca-ua`) y `marca-ua.js` (logo protocolar `ua-protocolar.png` en la cabecera, la bienvenida y el pie). Desde la v2.15, por pedido de la Facultad, el logo va en la cabecera **al lado del nombre de la app** («UApp · Carrera de Derecho»), completo, sin alterar y con su área de reserva (el ancho de la «U» del escudo a cada lado: Manual, págs. 14 a 19); en teléfonos angostos o con nombres de sede largos, la cabecera cede por partes (`ajustar()` en `marca-ua.js`). El 18 de diciembre de 2026 la Facultad informó que aplicar la marca según su manual no requiere autorización de otra área. `marca-ua.css` lo arma `_desarrollo/demo/marca/generar.py` traduciendo los colores de las hojas de la app (más `cabeza.css` y `mano.css`, a mano) y repitiendo completa `app/pulido.css`, para que la limpieza visual mande también dentro de la marca: si cambian las hojas, se vuelve a correr (`pip install tinycss2`). **`demo/index.html` no se edita a mano:** lo arma `_desarrollo/demo/armar-demo.py` desde `index.html` (lo llama `versionar.py`) o, si la prueba va una versión adelante, desde la página de esa versión (ver «La versión de prueba, una versión adelante»). El service worker no la guarda. Los avisos y el ranking de ejemplo están en `simulador.js`; al cambiar los períodos de `datos/tech.js`, revisar las fechas de sus momentos (`MOMENTOS`). |
 | `prueba-diurno/` | Desde la v2.8.1 solo redirige a `/?derechodiurno` (antes era una copia vieja de la app). |
 | `_desarrollo/versionar.py` | Revisa los mazos y pone al día índice y versiones. **Correrlo antes de publicar.** |
 | `_desarrollo/envivo.sql` | Tablas y funciones del modo en vivo. Ya ejecutado en Supabase; al final trae la limpieza diaria opcional. |
@@ -89,6 +89,43 @@ al elegir una se elige la línea y después el ramo. Abajo sigue «O entra por l
    con un botón para actualizar, para no cortar un simulacro o una sala en vivo. En la primera visita no se recarga.
 5. El panel (`panel-admin.html`), `carga-2026/` y la versión de prueba (`demo/`) quedan fuera del service worker: siempre desde internet, sin copia.
    Las respuestas opacas, con error o redirigidas no se guardan.
+
+## La versión de prueba, una versión adelante (v2.15)
+
+La versión de prueba carga los mismos archivos que la app. Para mostrar ahí una versión nueva **antes** de que llegue a
+los estudiantes, lo que esa versión cambia en la app se guarda aparte, en un «adelanto» que solo la prueba carga:
+
+| Dónde | Qué |
+|---|---|
+| `_desarrollo/demo/adelanto/index.html` | La página de la versión siguiente. No se publica (GitHub Pages no sirve `_desarrollo/`). |
+| `_desarrollo/demo/adelanto/origen.json` | De qué rama y commit salió, y qué archivos trae. |
+| `demo/adelanto/<ruta>` | Cada archivo de la app que cambia (por ejemplo `demo/adelanto/app/horarios.js`). Estos sí se publican. |
+
+Con adelanto, `armar-demo.py` arma `demo/index.html` desde esa página y apunta esos archivos a `/demo/adelanto/…`; el
+resto sale de la app. `index.html`, `app/` y todo lo que reciben los estudiantes queda sin tocar. Sin adelanto (las dos
+carpetas no existen), la prueba muestra la app tal cual.
+
+La fuente es **la rama de la versión siguiente**, donde se trabaja con los archivos normales y corren todas las pruebas.
+El adelanto no se edita a mano: se rehace. Desde `main`, con todo guardado:
+
+```
+python3 _desarrollo/demo/adelanto.py tomar <rama>   # trae demo/, _desarrollo/, .github/ y .gitignore de la rama tal cual
+                                                    # y deja en el adelanto lo que la rama cambia en la app
+python3 _desarrollo/demo/adelanto.py aplicar        # la versión siguiente pasa a la app: copia el adelanto encima y lo borra
+python3 _desarrollo/demo/adelanto.py quitar         # descarta el adelanto: la prueba vuelve a mostrar la app
+python3 _desarrollo/demo/adelanto.py ver            # dice si hay adelanto y qué trae
+```
+
+Después de cada uno: `node correr-todas.js` y el commit. Cosas a saber:
+
+- Solo se adelanta lo que la página carga con versión (el código y las hojas de cada sección). Si la rama cambia un
+  mazo, una letra, una imagen o `sw.js`, «tomar» se detiene: eso se publica con la app.
+- Las pruebas de la versión nueva leen por `_desarrollo/pruebas/adelanto.js`: con adelanto corren sobre
+  `trabajo-adelanto.html` (lo arma `armar-prueba.js --adelanto`); sin él, sobre la app. Hoy lo usa `pruebas-pulido.js`.
+  Las demás pruebas siguen corriendo sobre la app que tienen los estudiantes.
+- Mientras haya adelanto, un arreglo urgente a un archivo de la app que también está en el adelanto hay que llevarlo a la
+  rama (cherry-pick) y volver a «tomar», o la prueba se queda sin ese arreglo.
+- «aplicar» deja el árbol igual al de la rama y lo dice. Si la rama siguió avanzando, primero «tomar» y después «aplicar».
 
 ## Reglas de trabajo
 
@@ -217,6 +254,8 @@ Se corren en un computador con [Node.js](https://nodejs.org), desde `_desarrollo
 npm install                       # una vez: instala jsdom
 node correr-todas.js              # arma trabajo.html y corre todas; sale con error si algo falla
 node pruebas-estudio.js           # o una sola (después de node armar-prueba.js)
+node armar-prueba.js --adelanto   # si la prueba va una versión adelante: arma trabajo-adelanto.html con esa versión
+node pruebas-estudio.js trabajo-adelanto.html   # y cualquier prueba se puede correr sobre ella
 ```
 
 GitHub las corre solas en cada cambio (`.github/workflows/pruebas.yml`), con la hora de Chile.
