@@ -1,0 +1,12 @@
+{
+  "rama": "v2-15-pulido",
+  "commit": "3aee7d33979a8d8af5b9a592e01068290ce1a240",
+  "tomado": "2026-12-18",
+  "archivos": [
+    "app/horarios.js",
+    "app/jornadas.js",
+    "app/pruebas.js",
+    "app/pulido.css"
+  ],
+  "borrados": []
+}

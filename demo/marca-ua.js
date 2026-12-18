@@ -1,6 +1,7 @@
-/* UApp · prototipo «Marca UA»: activa demo/marca-ua.css y agrega el identificador de la app en la cabecera,
-   y el logo protocolar en el pie y en la bienvenida. Solo en la versión de prueba (miuapp.cl/demo): es la propuesta
-   de imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa. */
+/* UApp · imagen de la marca UA: activa demo/marca-ua.css y pone el logo protocolar de la Universidad al lado del
+   nombre de la app en la cabecera (v2.15, pedido de la Facultad), en el pie y en la bienvenida. Solo en la versión de
+   prueba (miuapp.cl/demo): es la imagen según el Manual de Marca UA 2025 (pregrado), que la app real todavía no usa.
+   El logo va sin alterar y con su área de reserva (el ancho de la «U» del escudo, a cada lado). */
 (function () {
   "use strict";
   var yo = document.currentScript && document.currentScript.src;
@@ -9,9 +10,11 @@
     document.body.classList.add("marca-ua");
     var b = document.querySelector(".brand2");
     if (b && !b.querySelector(".ua-id")) {
+      var lg = new Image(); lg.src = LOGO; lg.className = "ua-cab-logo"; lg.alt = "Universidad Autónoma de Chile"; lg.width = 72; lg.height = 54;
       var id = document.createElement("span"); id.className = "ua-id"; id.setAttribute("aria-hidden", "true");
-      id.innerHTML = "<b>UApp</b><i>Carrera de Derecho</i><span>Universidad Autónoma de Chile</span>";
-      b.appendChild(id);
+      id.innerHTML = "<b>UApp</b><i>Carrera de Derecho</i>";
+      b.appendChild(lg); b.appendChild(id);
+      b.setAttribute("aria-label", "UApp, Universidad Autónoma de Chile: ir al inicio");
     }
     var f = document.querySelector("footer");
     if (f && !f.querySelector(".ua-pie-logo")) {
@@ -24,5 +27,29 @@
       c.insertBefore(i2, c.firstChild);
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+  /* En el teléfono, si el botón de sede y jornada no cabe entero (nombres largos, como «Providencia · Diurno»), la
+     cabecera cede por partes: primero se va «Carrera de Derecho» y después el logo pasa a su tamaño menor. */
+  function ajustar() {
+    var c = document.getElementById("jornadaChip"), B = document.body;
+    if (!c || !B) return;
+    B.classList.remove("ua-cab-1", "ua-cab-2");
+    if (c.scrollWidth > c.clientWidth + 1) {
+      B.classList.add("ua-cab-1");
+      if (c.scrollWidth > c.clientWidth + 1) B.classList.add("ua-cab-2");
+    }
+  }
+  function vigilar() {
+    ajustar();
+    window.addEventListener("resize", ajustar);
+    var c = document.getElementById("jornadaChip");
+    if (c && window.MutationObserver) {
+      new MutationObserver(ajustar).observe(c, { childList: true, characterData: true, subtree: true });
+      /* el tamaño de letra de Accesibilidad cambia el zoom del cuerpo (style), sin evento de cambio de tamaño */
+      new MutationObserver(ajustar).observe(document.body, { attributes: true, attributeFilter: ["style"] });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+    window.addEventListener("load", ajustar);
+  }
+  function todo() { iniciar(); vigilar(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", todo); else todo();
 })();

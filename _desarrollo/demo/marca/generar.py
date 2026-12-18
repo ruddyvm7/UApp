@@ -8,6 +8,10 @@ cremas, dorados, cafés), escribe la misma regla bajo body.marca-ua con el color
 Verdes (aprobado) y azules o morados de categorías (líneas de la malla) no se tocan. También pasa las letras
 Nunito y Geist a Montserrat y achica las esquinas grandes. Las reglas del tema oscuro y de alto contraste se saltan.
 
+La hoja de la limpieza visual (app/pulido.css, v2.15) se repite completa al final, también bajo body.marca-ua: es la
+última capa de la app y quita cajas y fondos que las hojas anteriores ponen. Si solo se tradujeran sus colores, las
+reglas traducidas de esas hojas (que llevan !important) volverían a dibujar las cajas dentro de la marca.
+
 Se usa solo en la versión de prueba (miuapp.cl/demo), que muestra la propuesta de imagen según el Manual de Marca UA 2025
 (pregrado). Si cambian las hojas de la app, hay que volver a correrlo y luego _desarrollo/versionar.py:
     pip install tinycss2
@@ -19,8 +23,16 @@ import tinycss2
 
 APP = Path(__file__).resolve().parents[3]  # raíz del repositorio
 HOJAS = ["app/base.css", "app/complementos.css", "app/diseno-v2.css", "app/diseno-a.css",
-         "estudiar/estudiar.css", "respaldo/respaldo.css", "envivo/envivo.css"]
+         "estudiar/estudiar.css", "respaldo/respaldo.css", "envivo/envivo.css", "app/pulido.css"]
+VISUAL = re.compile(r"color|background|border|shadow|radius|font-family|outline|fill|stroke")
+COMPLETAS = {"app/pulido.css"}  # se repiten enteras (no solo los colores), para que manden sobre las hojas anteriores
 SRC = Path(__file__).resolve().parent  # cabeza.css y mano.css, junto a este archivo
+ADELANTO = APP / "demo" / "adelanto"   # si la prueba va una versión adelante (adelanto.py), sus hojas están aquí
+
+
+def hoja(h):
+    """La hoja que carga la versión de prueba: la del adelanto si está ahí; si no, la de la app."""
+    return ADELANTO / h if (ADELANTO / h).is_file() else APP / h
 ROJO, GRIS, GRIS2 = "#DA291C", "#3D3935", "#6B6763"
 HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
 RGBA = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)")
@@ -99,7 +111,7 @@ def prefijar(sel):
     return ",".join(partes)
 
 
-def reglas(nodos, salida, media=None):
+def reglas(nodos, salida, media=None, completa=False):
     for n in nodos:
         if n.type == "qualified-rule":
             sel = prefijar(tinycss2.serialize(n.prelude).strip())
@@ -110,24 +122,28 @@ def reglas(nodos, salida, media=None):
                 if d.type != "declaration": continue
                 prop = d.lower_name
                 if prop.startswith("--"): continue
-                v = traducir(tinycss2.serialize(d.value).strip(), prop)
-                if v: nuevas.append(f"{prop}:{v}!important")
+                original = tinycss2.serialize(d.value).strip()
+                v = traducir(original, prop) or (original if completa else None)
+                # en una hoja completa, lo que no es color ni forma conserva su peso: así un display:none puesto
+                # por el código (style="…") sigue mandando sobre la hoja
+                fuerte = not completa or d.important or bool(VISUAL.search(prop))
+                if v: nuevas.append(f"{prop}:{v}" + ("!important" if fuerte else ""))
             if nuevas:
                 txt = f"{sel}{{{';'.join(nuevas)}}}"
                 salida.append(f"@media {media}{{{txt}}}" if media else txt)
         elif n.type == "at-rule" and n.lower_at_keyword == "media" and n.content:
             q = tinycss2.serialize(n.prelude).strip()
             if "prefers-color-scheme: dark" in q or "forced-colors" in q: continue
-            reglas(tinycss2.parse_rule_list(n.content, skip_whitespace=True, skip_comments=True), salida, q)
+            reglas(tinycss2.parse_rule_list(n.content, skip_whitespace=True, skip_comments=True), salida, q, completa)
 
 
 def main():
     salida = []
     for h in HOJAS:
-        nodos = tinycss2.parse_stylesheet((APP / h).read_text(encoding="utf-8"), skip_whitespace=True, skip_comments=True)
+        nodos = tinycss2.parse_stylesheet(hoja(h).read_text(encoding="utf-8"), skip_whitespace=True, skip_comments=True)
         antes = len(salida)
-        reglas(nodos, salida)
-        print(h, len(salida) - antes, "reglas")
+        reglas(nodos, salida, completa=h in COMPLETAS)
+        print(h, len(salida) - antes, "reglas" + (" (completa)" if h in COMPLETAS else ""))
     css = ((SRC / "cabeza.css").read_text(encoding="utf-8")
            + "\n/* ── Paleta de la app traducida a la marca (generada por generar.py) ── */\n" + "\n".join(salida) + "\n\n"
            + (SRC / "mano.css").read_text(encoding="utf-8"))

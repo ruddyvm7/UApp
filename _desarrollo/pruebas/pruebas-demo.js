@@ -9,18 +9,27 @@ const RAIZ = path.join(__dirname, '..', '..');
 const leer = r => fs.readFileSync(path.join(RAIZ, r), 'utf8');
 const T = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
 const ART = JSON.parse(leer('_desarrollo/dona-ia/articulos.json'));
+const AD = require('./adelanto.js');   /* v2.15 · la prueba puede ir una versión adelante de la app (adelanto.py) */
 
 /* ── La página ── */
 let alDia = true; try { execFileSync('python3', [path.join(RAIZ, '_desarrollo/demo/armar-demo.py'), '--revisar'], { stdio: 'pipe' }); } catch (e) { alDia = false; }
-ok('demo/index.html está al día con index.html (armar-demo.py --revisar)', alDia);
+ok('demo/index.html está al día con su página de origen: index.html o, si va adelantada, la de la versión siguiente (armar-demo.py --revisar)', alDia);
 const idx = leer('index.html'), demo = leer('demo/index.html');
 const csp = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(demo) || [])[1] || '';
 ok('La política de contenidos no deja conectarse a la base (connect-src \'self\')', /(?:^|;)\s*connect-src 'self';/.test(csp) && !/supabase/.test(csp));
 ok('Sin supabase-js, sin manifiesto (no se instala) y sin indexar', !/@supabase\//.test(demo) && !/rel="manifest"/.test(demo) && /<meta name="robots" content="noindex,nofollow">/.test(demo));
 const scr = h => [...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-const sDemo = scr(demo), sApp = scr(idx).filter(u => !/^https:/.test(u));
+const sDemo = scr(demo);
 ok('Carga el simulador antes que todo, y la guía y la marca UA al final', /^\/demo\/simulador\.js\?v=/.test(sDemo[0]) && /^\/demo\/guia\.js\?v=/.test(sDemo[sDemo.length - 2]) && /^\/demo\/marca-ua\.js\?v=/.test(sDemo[sDemo.length - 1]));
-ok('Carga los mismos archivos de la app, en el mismo orden y con la misma versión', JSON.stringify(sDemo.slice(1, -2)) === JSON.stringify(sApp.map(u => '/' + u.replace(/^\.\//, ''))));
+/* la página de origen es la de la app o, con adelanto, la de la versión siguiente; cada archivo sale del adelanto si viene ahí */
+const sOrigen = scr(AD.leer('index.html')).filter(u => !/^https:/.test(u)).map(u => u.replace(/^\.\//, '').replace(/\?v=.*$/, ''));
+ok('Carga los mismos archivos que su página de origen, en el mismo orden y con la versión (huella) de cada uno', sOrigen.length >= 15 && JSON.stringify(sDemo.slice(1, -2)) === JSON.stringify(sOrigen.map(r => (AD.trae(r) ? '/demo/adelanto/' : '/') + r + '?v=' + AD.huella(r))));
+if (AD.hay) {
+  const trae = AD.archivos(), origen = JSON.parse(leer('_desarrollo/demo/adelanto/origen.json'));
+  ok('Versión adelantada: la prueba carga desde /demo/adelanto/ los ' + trae.length + ' archivos de la app que cambian (' + origen.rama + ')', trae.length > 0 && trae.every(r => demo.includes('"/demo/adelanto/' + r + '?v=' + AD.huella(r) + '"')) && JSON.stringify(origen.archivos) === JSON.stringify(trae) && /^[0-9a-f]{40}$/.test(origen.commit));
+  ok('  ninguno pisa a la app: cada uno es distinto del que reciben los estudiantes, o nuevo', trae.every(r => !fs.existsSync(path.join(RAIZ, r)) || leer(r) !== AD.leer(r)) && !trae.includes('index.html'));
+  ok('  y la página de la app no los conoce', !/adelanto/.test(idx) && trae.filter(r => !fs.existsSync(path.join(RAIZ, r))).every(r => !idx.includes(r)));
+}
 /* v2.14 · imagen de la marca UA (Manual de Marca UA 2025, pregrado): solo en la versión de prueba */
 const cssMarca = leer('demo/marca-ua.css'), fuentesMarca = [...cssMarca.matchAll(/url\(\.\.\/(fuentes\/[^)]+)\)/g)].map(m => m[1]);
 ok('Marca UA: la prueba carga demo/marca-ua.css después de la guía, y la app real no la carga', /<link rel="stylesheet" href="\/demo\/guia\.css\?v=[^"]+">\n<link rel="stylesheet" href="\/demo\/marca-ua\.css\?v=[^"]+">/.test(demo) && !/marca-ua/.test(idx));
@@ -64,7 +73,11 @@ async function abrir(momento, real, extra) {
   ok('  el reloj avanza (Date.now) y Date sigue funcionando con fechas dadas', w.Date.now() >= ahora.getTime() && new w.Date(2026, 0, 2).getDate() === 2 && typeof w.Date.UTC === 'function');
   ok('  Inicio: está en clase de Procedimientos de Ejecución y Cautela', /Procedimientos de Ejecución y Cautela/.test(T(doc.getElementById('inicioBox'))) && /En curso/.test(T(doc.getElementById('inicioBox'))));
   ok('  Esta semana: mañana, la 1ª prueba de Derecho Mercantil', /Mañana/.test(T(doc.getElementById('semanaBox'))) && /Derecho Mercantil/.test(T(doc.getElementById('semanaBox'))));
-  ok('  Marca UA: identificador «UApp · Carrera de Derecho · Universidad Autónoma de Chile» en la cabecera y logo protocolar en el pie', doc.body.classList.contains('marca-ua') && /UApp\s*Carrera de Derecho\s*Universidad Autónoma de Chile/.test(T(doc.querySelector('.brand2 .ua-id'))) && /\/demo\/ua-protocolar\.png$/.test(doc.querySelector('footer .ua-pie-logo').src) && doc.querySelector('footer .ua-pie-logo').alt === 'Universidad Autónoma de Chile' && fs.existsSync(path.join(RAIZ, 'demo/ua-protocolar.png')));
+  /* v2.15 · pedido de la Facultad: el logo de la Universidad va al lado del nombre de la app */
+  const cabLogo = doc.querySelector('.brand2 .ua-cab-logo'), cabId = doc.querySelector('.brand2 .ua-id');
+  ok('  Marca UA: en la cabecera, el logo protocolar va al lado del nombre «UApp · Carrera de Derecho»', doc.body.classList.contains('marca-ua') && !!cabLogo && /\/demo\/ua-protocolar\.png$/.test(cabLogo.src) && cabLogo.alt === 'Universidad Autónoma de Chile' && cabLogo.nextElementSibling === cabId && /^UApp\s*Carrera de Derecho$/.test(T(cabId)) && /Universidad Autónoma de Chile/.test(doc.querySelector('.brand2').getAttribute('aria-label')));
+  ok('  el logo va completo y sin deformar (480 × 360, proporción 4:3) y con su área de reserva', (() => { const b = fs.readFileSync(path.join(RAIZ, 'demo/ua-protocolar.png')); const w = b.readUInt32BE(16), h = b.readUInt32BE(20); return w === 480 && h === 360 && cabLogo.width * 3 === cabLogo.height * 4 && /\.ua-cab-logo\{[^}]*width:72px;height:54px\}/.test(cssMarca) && /\.ua-id\{[^}]*margin-left:10px/.test(cssMarca) && /\.brandbar\{[^}]*padding:10px 12px!important/.test(cssMarca); })());
+  ok('  y sigue en el pie', /\/demo\/ua-protocolar\.png$/.test(doc.querySelector('footer .ua-pie-logo').src) && doc.querySelector('footer .ua-pie-logo').alt === 'Universidad Autónoma de Chile');
   const thAng = [...doc.querySelectorAll('.hortbl th.th-ang abbr')].map(a => a.textContent + '=' + a.title);
   ok('  Horario: los días sin clases van angostos y con el nombre abreviado («Vie», «Sáb»), sin montarse', thAng.includes('Vie=Viernes') && thAng.includes('Sáb=Sábado') && [...doc.querySelectorAll('.hortbl th:not(.th-ang)')].some(t => T(t) === 'Lunes'));
   ok('  Mi carrera: «Quitar año» va en su propia línea bajo el nivel en el computador', /@media \(min-width:700px\)\{\s*#malla \.lvl-h\{flex-wrap:wrap\}\s*#malla \.lvl-h \.yrbtn\{flex:1 0 100%/.test(leer('app/diseno-v2.css')) && !!doc.querySelector('#malla .lvl-h .yrbtn'));

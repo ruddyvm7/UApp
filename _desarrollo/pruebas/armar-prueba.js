@@ -1,9 +1,14 @@
 /* Arma una sola página para las pruebas en jsdom: mete adentro el CSS y el JS de cada sección (estudiar/, respaldo/…) y
    simula la red para los mazos (window.__sinRed = true simula estar sin conexión). */
 const fs=require('fs'), path=require('path');
-const repo=process.argv[2]||path.join(__dirname,'..','..'), out=process.argv[3]||path.join(__dirname,'trabajo.html');
-let html=fs.readFileSync(path.join(repo,'index.html'),'utf8');
-const leer=r=>fs.readFileSync(path.join(repo,r),'utf8');
+/* v2.15 · con --adelanto arma la versión que muestra la prueba cuando va adelantada (adelanto.py): su página y, de cada
+   archivo, la copia del adelanto si existe. Sale en trabajo-adelanto.html */
+const adelantada=process.argv.includes('--adelanto'), arg=process.argv.slice(2).filter(a=>a!=='--adelanto');
+const repo=arg[0]||path.join(__dirname,'..','..'), out=arg[1]||path.join(__dirname,adelantada?'trabajo-adelanto.html':'trabajo.html');
+const AD=path.join(repo,'demo','adelanto'), PAG=path.join(repo,'_desarrollo','demo','adelanto','index.html');
+if(adelantada&&!fs.existsSync(PAG)){ console.log('sin adelanto: no hay nada que armar'); process.exit(0); }
+let html=fs.readFileSync(adelantada?PAG:path.join(repo,'index.html'),'utf8');
+const leer=r=>fs.readFileSync(adelantada&&fs.existsSync(path.join(AD,r))?path.join(AD,r):path.join(repo,r),'utf8');
 let n=0;
 html=html.replace(/<link rel="stylesheet" href="([a-z][a-z0-9_-]*\/[^"?]+)\?v=[^"]+">/g,(m,r)=>{n++;return '<style>'+leer(r)+'</style>';});
 html=html.replace(/<script src="([a-z][a-z0-9_-]*\/[^"?]+)\?v=[^"]+"><\/script>/g,(m,r)=>{n++;const js=leer(r); if(/<\/script/i.test(js)) throw new Error('</script> dentro de '+r); return '<script>'+js+'</script>';});

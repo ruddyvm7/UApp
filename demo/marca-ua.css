@@ -324,6 +324,108 @@ body.marca-ua .ev-cod{border-radius:6px!important}
 body.marca-ua .ev-btn{border-radius:6px!important}
 body.marca-ua .ev-op{border-radius:6px!important}
 body.marca-ua .ev-por{border-radius:6px!important}
+body.marca-ua .lead,body.marca-ua .msub{font-size:13px!important;line-height:1.45!important;font-weight:400!important;margin-top:2px!important;margin-bottom:14px!important}
+body.marca-ua .i2-mural .msub{font-size:12.5px!important;margin:0 0 10px!important}
+body.marca-ua .es-cab-lead{font-size:13px;line-height:1.45}
+body.marca-ua .u-nota,body.marca-ua .boardhint,body.marca-ua .cycle,body.marca-ua .hnote,body.marca-ua .fitnote,body.marca-ua .pdesc,body.marca-ua .pusar-t,body.marca-ua #pru .inscbox .ititle{font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--muted)!important;text-align:left!important}
+body.marca-ua .u-nota{margin:8px 0 12px}
+body.marca-ua .u-nota b,body.marca-ua .boardhint b,body.marca-ua .cycle b,body.marca-ua .hnote b,body.marca-ua .pdesc b,body.marca-ua .u-mas b,body.marca-ua #pru .inscbox .ititle b{font-weight:600;color:var(--ink)!important}
+body.marca-ua .u-pie b{font-weight:600;color:inherit!important}
+body.marca-ua .boardhint{margin:6px 0 10px!important}
+body.marca-ua .hnote{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:6px 0 16px!important}
+body.marca-ua .u-ocultos{margin:4px 0 0}
+body.marca-ua #pru .inscbox{margin:0 0 10px!important}
+body.marca-ua .u-enlace{appearance:none;-webkit-appearance:none;background:none!important;border:0!important;padding:0;margin:0;font:inherit;font-weight:600;color:var(--wine)!important;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+body.marca-ua details.u-mas{margin:6px 0 12px;font-size:12px;line-height:1.5;color:var(--muted)!important}
+body.marca-ua details.u-mas>summary,body.marca-ua details.u-plegable>summary{list-style:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent!important}
+body.marca-ua details.u-mas>summary::-webkit-details-marker,body.marca-ua details.u-plegable>summary::-webkit-details-marker{display:none}
+body.marca-ua details.u-mas>summary{display:block;padding:7px 24px 7px 0}
+body.marca-ua details.u-mas>summary::after,body.marca-ua details.u-plegable>summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg);transition:transform .2s ease}
+body.marca-ua details.u-mas[open]>summary::after,body.marca-ua details.u-plegable[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+body.marca-ua details.u-mas>p{margin:0 0 6px}
+body.marca-ua details.u-mas.fitnote{margin:0 0 6px}
+body.marca-ua .u-pie{margin:20px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;background:none!important;max-width:none!important;font-size:11.5px!important;line-height:1.55!important;font-weight:400;color:var(--muted)!important;text-align:left}
+body.marca-ua .u-pie .doclink{display:inline;background:none!important;border:0!important;border-radius:0!important;padding:0;font-size:inherit;font-weight:600;color:var(--wine)!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+body.marca-ua .u-pie .doclink:hover{background:none!important;color:var(--wine)!important}
+body.marca-ua .u-pie .doclink+.doclink::before{content:"·";display:inline-block;margin:0 .4em 0 .1em;color:var(--muted)!important;text-decoration:none}
+body.marca-ua details.u-mas+.u-pie{margin-top:6px!important}
+body.marca-ua #planOut+.u-pie{margin-top:14px!important;padding-top:0!important;border-top:0!important}
+body.marca-ua .bknote{font-size:11.5px!important;line-height:1.5}
+body.marca-ua .u-aviso{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--wine)!important;border-radius:0 8px 8px 0!important;background:var(--card)!important;font-size:12.5px;line-height:1.45;color:var(--ink)!important}
+body.marca-ua .u-aviso b{font-weight:650}
+body.marca-ua .u-aviso .u-enlace{display:block;margin-top:2px;padding:6px 0;text-align:left}
+body.marca-ua .u-vacio{margin:16px 0 12px;font-size:12px;line-height:1.5;color:var(--muted)!important}
+body.marca-ua .u-vacio>b{display:block;margin-bottom:2px;font-size:14px;line-height:1.4;font-weight:650;color:var(--ink)!important}
+body.marca-ua .u-vacio>span{display:block;max-width:60ch}
+body.marca-ua .u-vacio>span b{font-weight:600;color:var(--ink)!important}
+body.marca-ua .u-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+body.marca-ua .u-cab .volver{margin:0}
+body.marca-ua .u-cab .mSwBtn{flex:none}
+body.marca-ua .u-cab+.mh{margin-top:6px!important}
+body.marca-ua .hgrp{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+body.marca-ua .u-dato{flex:none;font-family:var(--ua-texto,inherit)!important;font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted)!important}
+body.marca-ua details.u-plegable{border-top:1px solid var(--cb)!important}
+body.marca-ua details.u-plegable:first-of-type{margin-top:24px}
+body.marca-ua details.u-plegable:last-of-type{border-bottom:1px solid var(--cb)!important}
+body.marca-ua details.u-plegable>summary{display:block;padding:14px 28px 14px 0;font-size:14px;line-height:1.4;font-weight:650;color:var(--ink)!important}
+body.marca-ua details.u-plegable>summary::after{color:var(--muted)!important}
+body.marca-ua .u-cuenta{margin-left:4px;font-size:12px;font-weight:600;color:var(--muted)!important}
+body.marca-ua details.u-plegable>:last-child:not(summary){margin-bottom:14px!important}
+body.marca-ua details.u-plegable .presum,body.marca-ua details.u-plegable .pinfo{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 10px!important;font-size:12px!important;line-height:1.55!important;color:var(--muted)!important}
+body.marca-ua details.u-plegable .presum b,body.marca-ua details.u-plegable .pinfo b{font-weight:600;color:var(--ink)!important}
+body.marca-ua .u-lista{list-style:none;margin:0;padding:0}
+body.marca-ua .u-lista .pexc{display:flex;flex-direction:column;gap:1px;margin:0;padding:8px 0;border-top:1px solid var(--cb)!important;font-size:12px;line-height:1.45;color:var(--muted)!important}
+body.marca-ua .u-lista .pexc:first-child{border-top:0!important;padding-top:0}
+body.marca-ua .u-lista .pexc b{font-size:13px;font-weight:600;color:var(--ink)!important}
+@media (max-width:699px){body.marca-ua .horBtns .mSwBtn{flex:1 1 auto;justify-content:center;padding-left:10px!important;padding-right:10px!important;font-size:12.5px!important}}
+@media (max-width:699px){body.marca-ua #hor .horBtns{display:grid!important;grid-template-columns:1fr 1fr}}
+body.marca-ua .autobox{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:4px 0 18px!important;font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+body.marca-ua .autobox>b{display:block;font-size:12.5px;font-weight:650;color:var(--ink)!important}
+body.marca-ua .autobox-t{display:block}
+body.marca-ua .autochip{background:var(--card)!important}
+body.marca-ua .autochip.on{border-color:var(--wine)!important}
+body.marca-ua .autochip .selck{position:static;display:inline;margin-right:2px;font-size:inherit;font-weight:700;color:var(--wine)!important}
+body.marca-ua .pcard{border:1px solid var(--cb)!important;border-radius:6px!important;padding:14px 16px!important;margin-bottom:10px!important;background:var(--card)!important;box-shadow:none!important;font-size:13px;line-height:1.5;color:var(--ink)!important}
+body.marca-ua .pcard .pn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:15px!important;font-weight:700!important;line-height:1.3;color:var(--ink)!important}
+body.marca-ua .pcard>.pm{font-size:12px!important;color:var(--muted)!important;margin:2px 0 0!important}
+body.marca-ua .pcard:has(.popt){padding-bottom:4px!important}
+body.marca-ua .pcard.pc-red,body.marca-ua .pcard.pc-blue,body.marca-ua .pcard.pc-green,body.marca-ua .pcard-sol{border-left-color:var(--cb)!important}
+body.marca-ua .pflag,body.marca-ua .pflag2,body.marca-ua .pflag3,body.marca-ua .pflag4{display:inline-block;background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;font-size:10px!important;font-weight:700!important;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
+body.marca-ua .pflag,body.marca-ua .pflag2{color:var(--wine)!important}
+body.marca-ua .pcard .pn .pflag,body.marca-ua .pcard .pn .pflag2{flex-basis:100%}
+body.marca-ua .pflag3,body.marca-ua .pflag4{color:var(--muted)!important;margin-left:6px!important}
+body.marca-ua .popt{position:relative;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;background:none!important;padding:10px 0 10px 22px!important;margin:10px 0 0!important}
+body.marca-ua .popt+.popt{margin-top:0!important}
+body.marca-ua .popt::before{content:"";position:absolute;left:1px;top:14px;width:11px;height:11px;border-radius:50%!important;border:1.5px solid var(--cb2)!important;background:var(--card)!important;box-sizing:border-box}
+body.marca-ua .popt-on::before{border-color:var(--wine)!important;background:var(--wine)!important;box-shadow:inset 0 0 0 2px var(--card)!important}
+body.marca-ua .popt .pm{font-size:12.5px!important;font-weight:600;color:var(--ink)!important;margin:0!important}
+body.marca-ua .popt:not(.popt-on) .pm{font-weight:500;color:var(--muted)!important}
+body.marca-ua .popt .pt,body.marca-ua .pcard .pt{font-size:12px!important;line-height:1.45;color:var(--muted)!important;margin-top:2px!important}
+body.marca-ua .pnrc{color:inherit!important;font-weight:inherit!important}
+body.marca-ua .palt{font-size:11.5px!important;font-style:normal!important;color:var(--muted)!important;margin-top:4px!important}
+body.marca-ua .pautor{background:none!important;border:0!important;border-top:1px solid var(--cb)!important;border-radius:0!important;padding:10px 0!important;margin:0!important;font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+body.marca-ua .pautor b{font-weight:600;color:var(--ink)!important}
+body.marca-ua .pusar{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 14px!important}
+body.marca-ua .pusar-btn{width:100%;min-height:48px!important;border-radius:6px!important;background:var(--wine-fondo)!important;color:#fff!important;font-size:14.5px;font-weight:700!important}
+body.marca-ua .pusar-btn:hover{background:var(--wine2)!important}
+body.marca-ua .pusar-t{margin-top:6px!important;opacity:1!important}
+@media (min-width:700px){body.marca-ua .pusar-btn{width:auto;padding:0 22px!important}}
+body.marca-ua #calc details.u-mas{margin-top:14px}
+body.marca-ua #pru .pinfo{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:7px 24px 7px 0!important;margin:0 0 8px!important;max-height:32px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px!important;line-height:1.5!important;color:var(--muted)!important}
+body.marca-ua #pru .pinfo b{font-weight:600;color:var(--ink)!important}
+body.marca-ua #pru .pinfo::before{display:none!important}
+body.marca-ua #pru .pinfo::after,body.marca-ua #pru .pinfo.abierto::after{content:""!important;position:absolute!important;display:block!important;right:4px;top:16px;bottom:auto;width:7px;height:7px;margin-top:-6px;padding:0!important;border-radius:0!important;background:none!important;border-right:1.5px solid var(--muted)!important;border-bottom:1.5px solid var(--muted)!important;transform:rotate(45deg);transition:transform .2s ease}
+body.marca-ua #pru .pinfo:not(.abierto) br{display:none}
+body.marca-ua #pru .pinfo.abierto{max-height:640px;white-space:normal}
+body.marca-ua #pru .pinfo.abierto::after{transform:rotate(-135deg);margin-top:-2px}
+body.marca-ua #pru .pinfo+.ecard{margin-top:6px}
+@media (max-width:899px){body.marca-ua.letra-grande .brandbar .tabbar .tab{font-size:10.5px;letter-spacing:-.01em}}
+body.marca-ua #malla .legend{gap:6px 12px!important;font-size:11.5px!important}
+body.marca-ua .mallaNote{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:6px 0 8px!important;max-width:none!important;font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--muted)!important;text-align:left!important}
+body.marca-ua .mallaNote b{font-weight:600;color:var(--ink)!important}
+body.marca-ua .i2-pref{font-size:14px!important;font-weight:700!important}
+body.marca-ua #info .note{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:8px 0 0!important;max-width:none!important;font-size:11.5px!important;line-height:1.5!important;color:var(--muted)!important;text-align:left}
+body.marca-ua .rs-txt{font-size:13px;color:var(--muted)!important}
 
 /* ── Letra: Montserrat para leer, Barlow Condensed Bold para titular ── */
 body.marca-ua{font-family:var(--ua-texto);color:var(--ink);background:var(--bg);letter-spacing:0}
@@ -342,14 +444,26 @@ body.marca-ua .card,body.marca-ua .es-card,body.marca-ua .es-form,body.marca-ua 
 body.marca-ua .mcard{border-left:4px solid var(--ua-gris)!important}
 body.marca-ua .mcard.m-importante,body.marca-ua .mcard[data-nivel="importante"]{border-left-color:var(--ua-rojo)!important}
 
-/* ── Cabecera: blanca, con el identificador de la app al estilo de los identificadores internos ── */
-body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none}
+/* ── Cabecera: blanca, con el logo protocolar de la Universidad al lado del nombre de la app (v2.15) ──
+   El logo va completo y sin alterar (escudo, «Duc in altum» y nombre: Manual, págs. 14 a 19) y con su área de reserva:
+   el ancho de la «U» del escudo, unos 9 px a este tamaño, queda libre a cada lado. A su derecha, el nombre de la app al
+   estilo de los identificadores de carrera (barra roja, Barlow Condensed Bold y Montserrat: pág. 32). El nombre de la
+   Universidad ya lo dice el logo, así que el identificador no lo repite. */
+body.marca-ua .brandbar{background:#fff!important;border-bottom:1px solid var(--cb);box-shadow:none;padding:10px 12px!important;gap:8px!important}
+body.marca-ua .brand2{display:flex!important;align-items:center;flex:none;background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
 body.marca-ua .brand2 svg{display:none!important}
-body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--ua-rojo);padding:1px 0 1px 9px;line-height:1;text-align:left}
+body.marca-ua .ua-cab-logo{flex:none;display:block;width:72px;height:54px}
+body.marca-ua .ua-id{display:flex;flex-direction:column;justify-content:center;min-width:0;margin-left:10px;border-left:3px solid var(--ua-rojo);padding:3px 0 3px 9px;line-height:1;text-align:left}
 body.marca-ua .ua-id b{font-family:var(--ua-titulo);font-weight:700;font-size:30px;color:var(--ua-gris);letter-spacing:.005em;line-height:.95}
-body.marca-ua .ua-id span{font-family:var(--ua-texto);font-weight:800;font-size:8.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--ua-rojo);margin-top:3px;white-space:nowrap}
-body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9px;color:var(--ua-gris);margin-top:2px;white-space:nowrap}
-body.marca-ua .brand2{background:none!important;padding:0!important;border:0!important;width:auto!important;line-height:1!important}
+body.marca-ua .ua-id i{font-style:normal;font-family:var(--ua-texto);font-weight:500;font-size:9.5px;color:var(--ua-gris);margin-top:3px;white-space:nowrap}
+@media (max-width:379px){
+  body.marca-ua .brandbar{padding:9px 10px!important;gap:6px!important}
+  body.marca-ua .ua-cab-logo{width:60px;height:45px}
+  body.marca-ua .ua-id{margin-left:8px;padding-left:8px}
+  body.marca-ua .ua-id b{font-size:26px}
+  body.marca-ua .ua-id i{font-size:8.5px}
+}
+@media (max-width:359px){body.marca-ua .ua-id i{display:none}}
 
 /* pestañas: en el computador, texto con una barra roja debajo; en el teléfono, ícono rojo con una barra arriba */
 body.marca-ua .brandbar .tabbar .tab{font-family:var(--ua-texto);font-weight:600!important;color:var(--ua-gris)}
@@ -361,11 +475,23 @@ body.marca-ua .brandbar .tabbar .tab.active .ti{background:none!important;color:
   body.marca-ua .brandbar .tabbar .tab.active::before{content:"";position:absolute;top:-8px;left:22%;right:22%;height:3px;background:var(--ua-rojo)}
 }
 @media (min-width:900px){
-  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:64px!important;border-bottom:3px solid transparent!important}
+  body.marca-ua .brandbar .tabbar .tab{border-radius:0!important;background:none!important;padding:0 14px!important;min-height:88px!important;border-bottom:3px solid transparent!important}
   body.marca-ua .brandbar .tabbar .tab.active{background:none!important;border-bottom-color:var(--ua-rojo)!important}
-  body.marca-ua .brandbar{padding-top:0!important;padding-bottom:0!important}
+  body.marca-ua .brandbar{padding:0 max(32px,calc((100vw - 1180px)/2))!important;gap:12px!important}
 }
 body.marca-ua .jchip{border-radius:4px!important;background:#fff!important;border:1px solid var(--cb2)!important;color:var(--ua-gris)!important;font-family:var(--ua-texto);font-weight:800}
+/* en el teléfono, el botón de sede y jornada cede antes que el logo: si el nombre es largo («Providencia · Diurno»), se corta con puntos */
+@media (max-width:899px){
+  body.marca-ua .jchip{flex:0 1 auto;min-width:0;padding:0 10px!important;font-size:12.5px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.marca-ua .jchip-ic{flex:none;padding:0!important}
+}
+body.marca-ua.ua-cab-1 .ua-id i{display:none}
+@media (max-width:899px){body.marca-ua.ua-cab-2 .ua-cab-logo{width:60px;height:45px}}
+@media (max-width:399px){
+  body.marca-ua .brandbar{gap:6px!important}
+  body.marca-ua .jchip{padding:0 8px!important;font-size:12px!important}
+  body.marca-ua .jchip-ic{padding:0!important}
+}
 
 /* ── Inicio: la clase del día como una señalética (fondo rojo, texto blanco) ── */
 body.marca-ua .i2-noche{background:var(--ua-rojo)!important;border-radius:6px!important;box-shadow:none!important}
@@ -412,10 +538,22 @@ body.marca-ua .seg2-b{border-radius:4px!important}
 body.marca-ua .seg2-b.on{box-shadow:none!important;color:var(--ua-rojo)!important;font-weight:800!important}
 @media (min-width:900px){
   body.marca-ua .brand2{margin-right:26px!important}
-  body.marca-ua .ua-id{padding-left:11px}
+  body.marca-ua .ua-cab-logo{width:88px;height:66px}
+  body.marca-ua .ua-id{margin-left:12px;padding:4px 0 4px 11px}
   body.marca-ua .ua-id b{font-size:36px}
-  body.marca-ua .ua-id i{font-size:11px;margin-top:3px}
-  body.marca-ua .ua-id span{font-size:10px;margin-top:3px}
+  body.marca-ua .ua-id i{font-size:11px;margin-top:4px}
+}
+/* computadores angostos y tabletas apaisadas: todo un poco más junto, para que el logo no se monte sobre las pestañas */
+@media (min-width:900px) and (max-width:1179px){
+  body.marca-ua .brandbar{padding:0 16px!important;gap:8px!important}
+  body.marca-ua .brand2{margin-right:8px!important}
+  body.marca-ua .ua-cab-logo{width:76px;height:57px}
+  body.marca-ua .ua-id b{font-size:32px}
+  body.marca-ua .brandbar .tabbar .tab{padding:0 9px!important;font-size:14px!important;gap:6px!important}
+}
+@media (min-width:900px) and (max-width:999px){
+  body.marca-ua .ua-id i{display:none}
+  body.marca-ua .brandbar .tabbar .tab{padding:0 6px!important;font-size:13.5px!important;gap:5px!important}
 }
 
 /* ── Franja de la versión de prueba, bienvenida y recorrido guiado ── */
